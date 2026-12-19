@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoKare — %100 Tarayıcı İçi Ücretsiz Video &amp; Medya Araçları</title>
+  <meta name="description" content="Videodan kare çıkar, MP3/WAV sese dönüştür, GIF yap, video kırp/döndür/sıkıştır, görsellerden video oluştur ve renk paleti analiz et. %100 tarayıcı içi ve ücretsiz." />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Güvenilir CDN Kütüphaneleri: JSZip & LameJS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js" defer></script>
+
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.55);
+    }
+    details summary::-webkit-details-marker {
+      display: none;
+    }
+    .tool-panel {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Bildirim Alanı -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+  <!-- Büyük Kare Önizleme Modalı -->
+  <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-4xl w-full bg-slate-900 border border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+        <span id="modalTitle" class="text-sm font-semibold text-white">Kare Önizleme</span>
+        <div class="flex items-center gap-2">
+          <a id="modalDownloadBtn" href="#" download="kare.jpg" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition-colors">
+            İndir
+          </a>
+          <button id="closeModalBtn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="p-4 flex items-center justify-center bg-black max-h-[80vh] overflow-auto">
+        <img id="modalImage" src="" alt="Önizleme" class="max-w-full max-h-[72vh] object-contain rounded-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Üst Sabit Navigasyon Çubuğu -->
+  <header class="sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/85 dark:bg-slate-950/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Marka Logosu -->
+      <a href="#top" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-emerald-500 flex items-center justify-center shadow-md shadow-indigo-500/20 text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-base sm:text-lg tracking-tight block leading-none">VideoKare</span>
+          <span class="text-[10px] font-medium text-slate-500 dark:text-slate-400 hidden sm:block">Medya Araç Kutusu</span>
+        </div>
+      </a>
+
+      <!-- Hızlı Araç Geçiş Menüsü (Desktop) -->
+      <nav class="hidden lg:flex items-center gap-1 text-xs font-medium">
+        <button data-nav-tool="frames" class="nav-tool-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">Kare Çıkar</button>
+        <button data-nav-tool="audio" class="nav-tool-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">MP3/WAV</button>
+        <button data-nav-tool="gif" class="nav-tool-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">GIF Yap</button>
+        <button data-nav-tool="editor" class="nav-tool-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">Düzenle</button>
+        <button data-nav-tool="slideshow" class="nav-tool-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">Slayt Video</button>
+        <button data-nav-tool="analyzer" class="nav-tool-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">Bilgi &amp; Renk</button>
+      </nav>
+
+      <!-- Gizlilik Rozeti + Tema Butonu -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          %100 Tarayıcı İçi • Ücretsiz
+        </span>
+
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Karanlık / Aydınlık Tema Değiştir"
+          class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 hover:bg-slate-200/80 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+    <!-- Hero Başlık -->
+    <section class="text-center max-w-3xl mx-auto mb-7">
+      <div class="inline-flex sm:hidden items-center gap-1.5 px-3 py-1 mb-3 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+        %100 Tarayıcı İçi • Ücretsiz
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-2.5">
+        Hepsi Bir Arada Video &amp; Medya Araçları
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        Sunucuya yükleme yok, bekleme yok, gizlilik %100. Tüm işlemler doğrudan cihazınızda çalışır.
+      </p>
+    </section>
+
+    <!-- 6 Araç Seçici Kart Barı -->
+    <section aria-label="Araç Seçici" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 mb-6">
+      <button type="button" data-tool="frames" class="tool-tab-btn group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-1.5 bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        </span>
+        <span class="text-xs font-bold leading-tight">Kare Çıkar</span>
+        <span class="text-[10px] opacity-70 mt-0.5">Video → JPG/PNG</span>
+      </button>
+
+      <button type="button" data-tool="audio" class="tool-tab-btn group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-1.5 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+        </span>
+        <span class="text-xs font-bold leading-tight">Sese Dönüştür</span>
+        <span class="text-[10px] opacity-70 mt-0.5">Video → MP3/WAV</span>
+      </button>
+
+      <button type="button" data-tool="gif" class="tool-tab-btn group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-1.5 bg-amber-500/15 text-amber-600 dark:text-amber-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        </span>
+        <span class="text-xs font-bold leading-tight">GIF Yap</span>
+        <span class="text-[10px] opacity-70 mt-0.5">Video → GIF89a</span>
+      </button>
+
+      <button type="button" data-tool="editor" class="tool-tab-btn group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-1.5 bg-rose-500/15 text-rose-600 dark:text-rose-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/></svg>
+        </span>
+        <span class="text-xs font-bold leading-tight">Video Düzenle</span>
+        <span class="text-[10px] opacity-70 mt-0.5">Kırp, Döndür, Sıkıştır</span>
+      </button>
+
+      <button type="button" data-tool="slideshow" class="tool-tab-btn group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-1.5 bg-purple-500/15 text-purple-600 dark:text-purple-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+        </span>
+        <span class="text-xs font-bold leading-tight">Slayt Video</span>
+        <span class="text-[10px] opacity-70 mt-0.5">Görseller → Video</span>
+      </button>
+
+      <button type="button" data-tool="analyzer" class="tool-tab-btn group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-1.5 bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+        </span>
+        <span class="text-xs font-bold leading-tight">Bilgi &amp; Renk</span>
+        <span class="text-[10px] opacity-70 mt-0.5">Analiz &amp; Palet</span>
+      </button>
+    </section>
+
+    <!-- Ortak Video Aktarım Çubuğu -->
+    <div id="sharedVideoBanner" class="hidden mb-5 p-3.5 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 text-sm">
+        <span class="w-8 h-8 rounded-xl bg-indigo-600 text-white flex items-center justify-center shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        </span>
+        <div>
+          <p class="font-semibold text-indigo-900 dark:text-indigo-200 text-xs sm:text-sm">Diğer araçta yüklü bir videonuz var:</p>
+          <p id="sharedVideoName" class="text-xs text-indigo-700 dark:text-indigo-300 font-mono break-all">video.mp4</p>
+        </div>
+      </div>
+      <button id="useSharedVideoBtn" type="button" class="shrink-0 px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm transition-colors cursor-pointer">
+        Yüklü videoyu bu araçta kullan
+      </button>
+    </div>
+
+    <!-- ANA ÇALIŞMA ALANI KARTI -->
+    <div class="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-xl shadow-slate-200/50 dark:shadow-black/30 p-5 sm:p-8">
+
+      <!-- ========================================================= -->
+      <!-- ARAÇ 1: VİDEODAN KARE ÇIKAR (FRAMES)                      -->
+      <!-- ========================================================= -->
+      <section id="panel-frames" class="tool-panel space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Videodan Kare Çıkar (Frames)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Aralıklı, eşit dağılımlı veya manuel tek kare yakalama; ZIP olarak toplu indirme.</p>
+        </div>
+
+        <!-- Yükleme Alanı -->
+        <div id="f-upload">
+          <label id="f-dropZone" for="f-input" class="flex flex-col items-center justify-center w-full min-h-[210px] p-6 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl bg-slate-50/70 dark:bg-slate-950/50 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/20 transition-all cursor-pointer text-center">
+            <input id="f-input" type="file" accept="video/*,.mp4,.webm,.mov,.mkv,.m4v" class="sr-only" />
+            <div class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+            </div>
+            <p class="font-semibold text-slate-900 dark:text-white">Video dosyasını sürükleyip bırakın veya seçin</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">MP4, WebM, MOV, MKV desteklenir</p>
+          </label>
+        </div>
+
+        <!-- Çalışma Alanı -->
+        <div id="f-workspace" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Video Oynatıcı + Manuel Gezinme -->
+            <div class="lg:col-span-6 space-y-3">
+              <video id="f-video" controls playsinline class="w-full max-h-64 rounded-2xl bg-black object-contain"></video>
+              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
+                <span id="f-fileName" class="font-medium text-slate-800 dark:text-slate-200 truncate max-w-[65%]">video.mp4</span>
+                <button id="f-changeBtn" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium cursor-pointer">Video Değiştir</button>
+              </div>
+              <!-- Hassas Adım Butonları -->
+              <div class="p-3 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="font-semibold text-slate-600 dark:text-slate-300">Kare Hassasiyetinde Gezin</span>
+                  <span id="f-currentTime" class="font-mono text-indigo-600 dark:text-indigo-400">00:00.0</span>
+                </div>
+                <div class="grid grid-cols-6 gap-1.5">
+                  <button type="button" data-seek="-5" class="f-seek-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 cursor-pointer">-5sn</button>
+                  <button type="button" data-seek="-1" class="f-seek-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 cursor-pointer">-1sn</button>
+                  <button type="button" data-seek="-0.1" class="f-seek-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 cursor-pointer">-0.1sn</button>
+                  <button type="button" data-seek="0.1" class="f-seek-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 cursor-pointer">+0.1sn</button>
+                  <button type="button" data-seek="1" class="f-seek-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 cursor-pointer">+1sn</button>
+                  <button type="button" data-seek="5" class="f-seek-btn py-1.5 rounded-lg text-xs font-mono font-semibold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 hover:border-indigo-500 cursor-pointer">+5sn</button>
+                </div>
+                <button id="f-captureSingleBtn" type="button" class="w-full py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition-colors cursor-pointer">
+                  Bu Kareyi Yakala
+                </button>
+              </div>
+            </div>
+
+            <!-- Ayarlar Paneli -->
+            <div class="lg:col-span-6 space-y-4">
+              <!-- Çıkarma Modu -->
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/50 border border-slate-200 dark:border-slate-800 space-y-3">
+                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Çıkarma Modu</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" data-fmode="interval" class="f-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border cursor-pointer bg-indigo-600 text-white border-indigo-600">Aralıklı</button>
+                  <button type="button" data-fmode="count" class="f-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700">Eşit Adet</button>
+                  <button type="button" data-fmode="manual" class="f-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700">Manuel</button>
+                </div>
+
+                <!-- Aralıklı Ayarı -->
+                <div id="f-mode-interval" class="grid grid-cols-2 gap-2.5 pt-1">
+                  <div>
+                    <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Yöntem</label>
+                    <select id="f-intervalType" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                      <option value="every">Her X saniyede 1 kare</option>
+                      <option value="fps">Saniyede X kare (FPS)</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Değer</label>
+                    <input id="f-intervalValue" type="number" min="0.1" step="0.5" value="2" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                  </div>
+                </div>
+
+                <!-- Eşit Dağılımlı Ayarı -->
+                <div id="f-mode-count" class="hidden pt-1">
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Toplam Kare Sayısı (N)</label>
+                  <input id="f-totalCount" type="number" min="2" max="300" value="12" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                </div>
+
+                <!-- Manuel Açıklama -->
+                <div id="f-mode-manual" class="hidden pt-1 text-xs text-slate-500 dark:text-slate-400">
+                  Soldaki video oynatıcıda istediğiniz ana gidin ve <strong>"Bu Kareyi Yakala"</strong> butonuna tıklayın.
+                </div>
+              </div>
+
+              <!-- Zaman Aralığı & Format -->
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Başlangıç (sn)</label>
+                  <input id="f-start" type="number" min="0" step="0.1" value="0" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Bitiş (sn)</label>
+                  <input id="f-end" type="number" min="0" step="0.1" value="0" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 items-center">
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Çıktı Formatı</label>
+                  <select id="f-format" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <option value="image/jpeg">JPG (Önerilen)</option>
+                    <option value="image/png">PNG (Kayıpsız)</option>
+                    <option value="image/webp">WebP (Hafif)</option>
+                  </select>
+                </div>
+                <div id="f-qualityWrap">
+                  <label class="flex justify-between text-xs text-slate-500 dark:text-slate-400 mb-1">
+                    <span>Kalite</span>
+                    <span id="f-qualityVal" class="font-mono">90%</span>
+                  </label>
+                  <input id="f-quality" type="range" min="10" max="100" value="90" class="w-full accent-indigo-600" />
+                </div>
+              </div>
+
+              <button id="f-extractBtn" type="button" class="w-full py-3 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-indigo-600 to-emerald-600 hover:from-indigo-500 hover:to-emerald-500 shadow-lg shadow-indigo-600/20 transition-all cursor-pointer">
+                Kareleri Çıkar
+              </button>
+            </div>
+          </div>
+
+          <!-- İlerleme Çubuğu -->
+          <div id="f-progressWrap" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+            <div class="flex items-center justify-between text-xs font-semibold">
+              <span id="f-progressText">Kareler çıkarılıyor...</span>
+              <div class="flex items-center gap-3">
+                <span id="f-progressPct" class="font-mono text-indigo-600 dark:text-indigo-400">%0</span>
+                <button id="f-cancelBtn" type="button" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 hover:bg-rose-500/25 cursor-pointer">İptal Et</button>
+              </div>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="f-progressBar" class="h-full w-0 bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-100"></div>
+            </div>
+          </div>
+
+          <!-- Galeri -->
+          <div id="f-galleryWrap" class="hidden space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                Çıkarılan Kareler (<span id="f-countBadge">0</span>)
+              </h3>
+              <div class="flex items-center gap-2">
+                <button id="f-clearGalleryBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 cursor-pointer">Temizle</button>
+                <button id="f-zipBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm cursor-pointer">
+                  Tümünü ZIP Olarak İndir
+                </button>
+              </div>
+            </div>
+            <div id="f-gallery" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ARAÇ 2: VİDEODAN SESE DÖNÜŞTÜR (MP3 / WAV)                -->
+      <!-- ========================================================= -->
+      <section id="panel-audio" class="tool-panel hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Videodan Sese Dönüştür (MP3 / WAV)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Web Audio API ile sesi ayrıştırın; MP3 (128-320 kbps) veya kayıpsız WAV indirin.</p>
+        </div>
+
+        <div id="a-upload">
+          <label id="a-dropZone" for="a-input" class="flex flex-col items-center justify-center w-full min-h-[210px] p-6 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl bg-slate-50/70 dark:bg-slate-950/50 hover:bg-emerald-50/30 dark:hover:bg-emerald-950/20 transition-all cursor-pointer text-center">
+            <input id="a-input" type="file" accept="video/*,.mp4,.webm,.mov,.mkv,.m4v" class="sr-only" />
+            <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+            </div>
+            <p class="font-semibold text-slate-900 dark:text-white">Sese dönüştürülecek videoyu sürükleyin veya seçin</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">MP4, WebM, MOV, MKV desteklenir</p>
+          </label>
+        </div>
+
+        <div id="a-workspace" class="hidden space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <div class="md:col-span-5">
+              <video id="a-video" controls playsinline class="w-full max-h-44 rounded-xl bg-black object-contain"></video>
+            </div>
+            <div class="md:col-span-7 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <h3 id="a-fileName" class="font-semibold text-sm break-all">video.mp4</h3>
+                <button id="a-changeBtn" type="button" class="text-xs text-indigo-600 dark:text-indigo-400 hover:underline shrink-0 cursor-pointer">Değiştir</button>
+              </div>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800">Boyut: <strong id="a-fileSize">0 MB</strong></span>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800">Süre: <strong id="a-duration">--:--</strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Format</label>
+              <select id="a-format" class="w-full px-3 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <option value="mp3">MP3 (Sıkıştırılmış)</option>
+                <option value="wav">WAV (Kayıpsız)</option>
+              </select>
+            </div>
+            <div id="a-bitrateWrap">
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">MP3 Kalitesi</label>
+              <select id="a-bitrate" class="w-full px-3 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <option value="128">128 kbps (Düşük Boyut)</option>
+                <option value="192" selected>192 kbps (Önerilen)</option>
+                <option value="320">320 kbps (En Yüksek)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5">Kanal</label>
+              <select id="a-channel" class="w-full px-3 py-2.5 rounded-xl text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <option value="stereo">Stereo (Orijinal)</option>
+                <option value="mono">Mono (Daha Küçük)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Başlangıç (sn)</label>
+              <input id="a-start" type="number" min="0" step="0.1" value="0" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Bitiş (sn)</label>
+              <input id="a-end" type="number" min="0" step="0.1" value="0" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            </div>
+          </div>
+
+          <button id="a-convertBtn" type="button" class="w-full py-3.5 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-emerald-600 to-indigo-600 hover:from-emerald-500 hover:to-indigo-500 shadow-lg transition-all cursor-pointer">
+            Sese Dönüştür
+          </button>
+
+          <!-- İlerleme -->
+          <div id="a-progressWrap" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span id="a-progressText">Hazırlanıyor...</span>
+              <span id="a-progressPct" class="font-mono text-emerald-500">%0</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="a-progressBar" class="h-full w-0 bg-gradient-to-r from-emerald-500 to-indigo-500 transition-all duration-100"></div>
+            </div>
+          </div>
+
+          <!-- Sonuç -->
+          <div id="a-result" class="hidden space-y-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+            <div class="w-full h-24">
+              <canvas id="a-waveform" class="w-full h-full block rounded-xl"></canvas>
+            </div>
+            <audio id="a-player" controls class="w-full"></audio>
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">Video Boyutu</p>
+                <p id="a-origSize" class="font-bold text-sm mt-0.5">0 MB</p>
+              </div>
+              <div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">Ses Boyutu</p>
+                <p id="a-outSize" class="font-bold text-sm text-indigo-500 mt-0.5">0 MB</p>
+              </div>
+              <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                <p class="text-[11px] text-emerald-600 dark:text-emerald-400">Tasarruf</p>
+                <p id="a-savings" class="font-bold text-sm text-emerald-600 dark:text-emerald-400 mt-0.5">%0</p>
+              </div>
+            </div>
+            <a id="a-downloadBtn" href="#" download="ses.mp3" class="block w-full py-3 rounded-xl font-bold text-sm text-center text-white bg-indigo-600 hover:bg-indigo-500 transition-colors">
+              Ses Dosyasını İndir
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ARAÇ 3: VİDEODAN GIF YAP (DAHİLİ GIF89a + LZW)            -->
+      <!-- ========================================================= -->
+      <section id="panel-gif" class="tool-panel hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Videodan GIF Yap (GIF89a)</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Harici worker olmadan saf JavaScript LZW kodlayıcı ile anında animasyonlu GIF oluşturun.</p>
+        </div>
+
+        <div id="g-upload">
+          <label id="g-dropZone" for="g-input" class="flex flex-col items-center justify-center w-full min-h-[210px] p-6 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-amber-500 rounded-2xl bg-slate-50/70 dark:bg-slate-950/50 hover:bg-amber-50/30 dark:hover:bg-amber-950/20 transition-all cursor-pointer text-center">
+            <input id="g-input" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" class="sr-only" />
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <p class="font-semibold text-slate-900 dark:text-white">GIF yapılacak videoyu sürükleyin veya seçin</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">En iyi performans için 15 saniyeye kadar aralıklar önerilir</p>
+          </label>
+        </div>
+
+        <div id="g-workspace" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 space-y-2">
+              <video id="g-video" controls playsinline class="w-full max-h-60 rounded-2xl bg-black object-contain"></video>
+              <div class="flex justify-between text-xs px-1">
+                <span id="g-fileName" class="font-medium truncate max-w-[70%]">video.mp4</span>
+                <button id="g-changeBtn" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Değiştir</button>
+              </div>
+            </div>
+            <div class="lg:col-span-6 space-y-4">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Başlangıç (sn)</label>
+                  <input id="g-start" type="number" min="0" step="0.1" value="0" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Bitiş (sn)</label>
+                  <input id="g-end" type="number" min="0" step="0.1" value="5" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                </div>
+              </div>
+              <p id="g-durationWarn" class="hidden text-xs text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20 rounded-xl p-2.5">
+                Uyarı: Seçilen aralık 15 saniyeden uzun. Tarayıcı performansını korumak için daha kısa bir aralık veya düşük FPS önerilir.
+              </p>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">FPS (Kare/sn)</label>
+                  <select id="g-fps" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <option value="5">5 FPS (Çok Hafif)</option>
+                    <option value="8">8 FPS</option>
+                    <option value="10" selected>10 FPS (Dengeli)</option>
+                    <option value="12">12 FPS</option>
+                    <option value="15">15 FPS (Akıcı)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Genişlik</label>
+                  <select id="g-width" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <option value="320">320 px (Küçük)</option>
+                    <option value="480" selected>480 px (Önerilen)</option>
+                    <option value="640">640 px (Büyük)</option>
+                  </select>
+                </div>
+              </div>
+              <button id="g-createBtn" type="button" class="w-full py-3 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-amber-500 to-rose-500 hover:from-amber-400 hover:to-rose-400 shadow-lg transition-all cursor-pointer">
+                GIF Oluştur
+              </button>
+            </div>
+          </div>
+
+          <div id="g-progressWrap" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span id="g-progressText">GIF kareleri hazırlanıyor...</span>
+              <span id="g-progressPct" class="font-mono text-amber-500">%0</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="g-progressBar" class="h-full w-0 bg-gradient-to-r from-amber-500 to-rose-500 transition-all duration-100"></div>
+            </div>
+          </div>
+
+          <div id="g-result" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-4 text-center">
+            <img id="g-previewImg" src="" alt="Oluşturulan GIF" class="mx-auto max-h-72 rounded-xl border border-slate-200 dark:border-slate-800" />
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <span id="g-sizeBadge" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-200/70 dark:bg-slate-800">0 KB</span>
+              <a id="g-downloadBtn" href="#" download="animasyon.gif" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm">
+                GIF İndir (.gif)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ARAÇ 4: VİDEO KIRP, DÖNDÜR, SESSİZE AL & SIKIŞTIR         -->
+      <!-- ========================================================= -->
+      <section id="panel-editor" class="tool-panel hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Video Kırp, Döndür, Sessize Al &amp; Sıkıştır</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Videoyu yeniden boyutlandırın, döndürün, yatay aynalayın, sesini kapatın ve sıkıştırın.</p>
+        </div>
+
+        <div id="e-upload">
+          <label id="e-dropZone" for="e-input" class="flex flex-col items-center justify-center w-full min-h-[210px] p-6 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-rose-500 rounded-2xl bg-slate-50/70 dark:bg-slate-950/50 hover:bg-rose-50/30 dark:hover:bg-rose-950/20 transition-all cursor-pointer text-center">
+            <input id="e-input" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" class="sr-only" />
+            <div class="w-14 h-14 rounded-2xl bg-rose-500/10 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.121 14.121L19 19m-7-7l7-7m-7 7l-2.879 2.879M12 12L9.121 9.121m0 5.758a3 3 0 10-4.243 4.243 3 3 0 004.243-4.243zm0-5.758a3 3 0 10-4.243-4.243 3 3 0 004.243 4.243z"/></svg>
+            </div>
+            <p class="font-semibold text-slate-900 dark:text-white">Düzenlenecek videoyu sürükleyin veya seçin</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Canlı döndürme ve aynalama önizlemesi ile</p>
+          </label>
+        </div>
+
+        <div id="e-workspace" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="lg:col-span-6 space-y-2">
+              <div class="w-full h-64 rounded-2xl bg-black flex items-center justify-center overflow-hidden">
+                <video id="e-video" controls playsinline class="max-w-full max-h-full transition-transform duration-200"></video>
+              </div>
+              <div class="flex justify-between text-xs px-1">
+                <span id="e-fileName" class="font-medium truncate max-w-[70%]">video.mp4</span>
+                <button id="e-changeBtn" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Değiştir</button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-3.5">
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Başlangıç (sn)</label>
+                  <input id="e-start" type="number" min="0" step="0.1" value="0" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Bitiş (sn)</label>
+                  <input id="e-end" type="number" min="0" step="0.1" value="0" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Döndür</label>
+                  <select id="e-rotate" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <option value="0">0° (Orijinal)</option>
+                    <option value="90">90° Saat Yönü</option>
+                    <option value="180">180° Ters</option>
+                    <option value="270">270° Saat Yönü Tersi</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Çözünürlük</label>
+                  <select id="e-res" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <option value="orig">Orijinal</option>
+                    <option value="1080">1080p (Full HD)</option>
+                    <option value="720" selected>720p (HD)</option>
+                    <option value="480">480p (Hafif)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 items-center">
+                <div>
+                  <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Kalite / Sıkıştırma</label>
+                  <select id="e-quality" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                    <option value="5000000">Yüksek (5 Mbps)</option>
+                    <option value="2500000" selected>Orta (2.5 Mbps)</option>
+                    <option value="1000000">Düşük / Sıkıştır (1 Mbps)</option>
+                  </select>
+                </div>
+                <div class="space-y-2 pt-3">
+                  <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
+                    <input id="e-flip" type="checkbox" class="rounded accent-indigo-600 w-4 h-4" />
+                    <span>Yatay Aynala (Flip)</span>
+                  </label>
+                  <label class="flex items-center gap-2 text-xs font-medium cursor-pointer">
+                    <input id="e-mute" type="checkbox" class="rounded accent-rose-600 w-4 h-4" />
+                    <span>Sesi Kaldır (Sessiz Video)</span>
+                  </label>
+                </div>
+              </div>
+
+              <button id="e-processBtn" type="button" class="w-full py-3 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-rose-600 to-indigo-600 hover:from-rose-500 hover:to-indigo-500 shadow-lg transition-all cursor-pointer">
+                Videoyu İşle
+              </button>
+            </div>
+          </div>
+
+          <div id="e-progressWrap" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span id="e-progressText">Video gerçek zamanlı işleniyor...</span>
+              <span id="e-progressPct" class="font-mono text-rose-500">%0</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="e-progressBar" class="h-full w-0 bg-gradient-to-r from-rose-500 to-indigo-500 transition-all duration-150"></div>
+            </div>
+          </div>
+
+          <div id="e-result" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-4">
+            <video id="e-resultVideo" controls playsinline class="w-full max-h-72 rounded-xl bg-black"></video>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="flex gap-2 text-xs">
+                <span class="px-2.5 py-1 rounded-lg bg-slate-200/70 dark:bg-slate-800">Orijinal: <strong id="e-origSize">0 MB</strong></span>
+                <span class="px-2.5 py-1 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400">Yeni: <strong id="e-newSize">0 MB</strong></span>
+              </div>
+              <a id="e-downloadBtn" href="#" download="duzenlenmis-video.webm" class="px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-sm">
+                Videoyu İndir
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ARAÇ 5: GÖRSELLERDEN VİDEO / SLAYT YAP                    -->
+      <!-- ========================================================= -->
+      <section id="panel-slideshow" class="tool-panel hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Görsellerden Video / Slayt Yap</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Fotoğraflarınızı sıralayın, geçiş efekti ve çözünürlük seçerek videoya dönüştürün.</p>
+        </div>
+
+        <label id="s-dropZone" for="s-input" class="flex flex-col items-center justify-center w-full min-h-[160px] p-5 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-purple-500 rounded-2xl bg-slate-50/70 dark:bg-slate-950/50 hover:bg-purple-50/30 dark:hover:bg-purple-950/20 transition-all cursor-pointer text-center">
+          <input id="s-input" type="file" accept="image/jpeg,image/png,image/webp" multiple class="sr-only" />
+          <p class="font-semibold text-sm text-slate-900 dark:text-white">Birden fazla görsel seçin veya buraya sürükleyin</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">JPG, PNG, WebP desteklenir</p>
+        </label>
+
+        <div id="s-workspace" class="hidden space-y-5">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div>
+              <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Kare Süresi (sn)</label>
+              <input id="s-duration" type="number" min="0.2" max="5" step="0.2" value="1.5" class="w-full px-3 py-2 rounded-xl text-xs font-mono bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Çözünürlük</label>
+              <select id="s-res" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <option value="1280x720">1280×720 (Yatay HD)</option>
+                <option value="1920x1080">1920×1080 (Full HD)</option>
+                <option value="1080x1080">1080×1080 (Kare)</option>
+                <option value="720x1280">720×1280 (Dikey/Reels)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Geçiş Efekti</label>
+              <select id="s-transition" class="w-full px-3 py-2 rounded-xl text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
+                <option value="fade">Yumuşak Geçiş (Fade)</option>
+                <option value="cut">Keskin Geçiş</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs text-slate-500 dark:text-slate-400 mb-1">Arka Plan Rengi</label>
+              <input id="s-bgColor" type="color" value="#0f172a" class="w-full h-9 rounded-xl cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 p-1" />
+            </div>
+          </div>
+
+          <!-- Görsel Listesi -->
+          <div id="s-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+
+          <button id="s-createBtn" type="button" class="w-full py-3.5 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 shadow-lg transition-all cursor-pointer">
+            Slayt Videoyu Oluştur
+          </button>
+
+          <div id="s-progressWrap" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+            <div class="flex justify-between text-xs font-semibold">
+              <span>Slayt video kaydediliyor...</span>
+              <span id="s-progressPct" class="font-mono text-purple-500">%0</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+              <div id="s-progressBar" class="h-full w-0 bg-gradient-to-r from-purple-500 to-indigo-500 transition-all duration-150"></div>
+            </div>
+          </div>
+
+          <div id="s-result" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-4">
+            <video id="s-resultVideo" controls playsinline class="w-full max-h-72 rounded-xl bg-black"></video>
+            <div class="text-right">
+              <a id="s-downloadBtn" href="#" download="slayt-video.webm" class="inline-block px-5 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white">
+                Slayt Videoyu İndir
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- ARAÇ 6: VİDEO BİLGİSİ & RENK PALETİ ANALİZİ               -->
+      <!-- ========================================================= -->
+      <section id="panel-analyzer" class="tool-panel hidden space-y-6">
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-4">
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">Video Bilgisi &amp; Renk Paleti Analizi</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Videonun teknik özelliklerini inceleyin ve herhangi bir kareden baskın 6 rengi kopyalayın.</p>
+        </div>
+
+        <div id="n-upload">
+          <label id="n-dropZone" for="n-input" class="flex flex-col items-center justify-center w-full min-h-[210px] p-6 border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-cyan-500 rounded-2xl bg-slate-50/70 dark:bg-slate-950/50 hover:bg-cyan-50/30 dark:hover:bg-cyan-950/20 transition-all cursor-pointer text-center">
+            <input id="n-input" type="file" accept="video/*,.mp4,.webm,.mov,.mkv" class="sr-only" />
+            <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-3">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+            </div>
+            <p class="font-semibold text-slate-900 dark:text-white">Analiz edilecek videoyu sürükleyin veya seçin</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Çözünürlük, bitrate, en-boy oranı ve renk paleti</p>
+          </label>
+        </div>
+
+        <div id="n-workspace" class="hidden space-y-6">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-6 space-y-3">
+              <video id="n-video" controls playsinline class="w-full max-h-64 rounded-2xl bg-black object-contain"></video>
+              <div class="flex items-center justify-between text-xs px-1">
+                <span id="n-fileName" class="font-medium truncate max-w-[65%]">video.mp4</span>
+                <button id="n-changeBtn" type="button" class="text-indigo-600 dark:text-indigo-400 hover:underline cursor-pointer">Değiştir</button>
+              </div>
+              <button id="n-extractColorsBtn" type="button" class="w-full py-2.5 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white transition-colors cursor-pointer">
+                Bu Kareden Baskın 6 Rengi Çıkar
+              </button>
+            </div>
+
+            <div class="lg:col-span-6 grid grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">Çözünürlük</p>
+                <p id="n-res" class="text-base font-bold mt-0.5">-</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">En-Boy Oranı</p>
+                <p id="n-aspect" class="text-base font-bold mt-0.5">-</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">Süre</p>
+                <p id="n-duration" class="text-base font-bold mt-0.5">-</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">Dosya Boyutu</p>
+                <p id="n-size" class="text-base font-bold mt-0.5">-</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">Tahmini Bitrate</p>
+                <p id="n-bitrate" class="text-base font-bold mt-0.5">-</p>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                <p class="text-[11px] text-slate-500">MIME Türü</p>
+                <p id="n-mime" class="text-sm font-bold mt-0.5 truncate">-</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Renk Paleti -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white">Kare Renk Paleti <span class="text-xs font-normal text-slate-500">(Kopyalamak için renge tıklayın)</span></h3>
+            <div id="n-palette" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3"></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ALT BÖLÜMLER: NASIL ÇALIŞIR, ÖZELLİKLER, SSS, FOOTER      -->
+    <!-- ========================================================= -->
+    <section class="mt-14 space-y-12">
+      <!-- Nasıl Çalışır -->
+      <div>
+        <h2 class="text-xl sm:text-2xl font-bold text-center mb-6">Nasıl Çalışır?</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold text-sm items-center justify-center mb-3">1</span>
+            <h3 class="font-bold text-sm mb-1">Aracı ve Dosyayı Seçin</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">İhtiyacınız olan aracı seçip videonuzu veya görsellerinizi sürükleyip bırakın. Aynı videoyu diğer araçlara tek tıkla aktarabilirsiniz.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-sm items-center justify-center mb-3">2</span>
+            <h3 class="font-bold text-sm mb-1">Ayarları Özelleştirin</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Format, çözünürlük, kalite, FPS veya kırpma aralığını ihtiyacınıza göre ayarlayıp işlemi başlatın.</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800">
+            <span class="inline-flex w-8 h-8 rounded-lg bg-purple-500/15 text-purple-600 dark:text-purple-400 font-bold text-sm items-center justify-center mb-3">3</span>
+            <h3 class="font-bold text-sm mb-1">Anında İndirin</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Tüm işlem cihazınızda tamamlandığı için sunucu beklemesi olmadan çıktınızı doğrudan indirin.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Özellikler & Gizlilik -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-500/10 via-transparent to-emerald-500/10 border border-slate-200 dark:border-slate-800">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div>
+            <h3 class="font-bold text-sm mb-1.5 text-slate-900 dark:text-white">%100 Gizlilik Garantisi</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Dosyalarınız hiçbir sunucuya gönderilmez, kaydedilmez veya üçüncü taraflarla paylaşılmaz.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm mb-1.5 text-slate-900 dark:text-white">Tamamen Ücretsiz &amp; Sınırsız</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Üyelik, filigran veya günlük kullanım limiti olmadan tüm araçları özgürce kullanabilirsiniz.</p>
+          </div>
+          <div>
+            <h3 class="font-bold text-sm mb-1.5 text-slate-900 dark:text-white">Modern Tarayıcı Teknolojisi</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Web Audio API, Canvas, MediaRecorder ve dahili GIF89a/LZW motoru ile yüksek hızda çalışır.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sıkça Sorulan Sorular -->
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-xl sm:text-2xl font-bold text-center mb-6">Sıkça Sorulan Sorular (SSS)</h2>
+        <div class="space-y-3">
+          <details class="group p-4 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <summary class="flex items-center justify-between font-semibold text-sm cursor-pointer list-none">
+              <span>Videolarım bir sunucuya yükleniyor mu?</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Hayır. VideoKare %100 tarayıcı içi çalışır. Seçtiğiniz dosyalar yalnızca kendi bilgisayarınızın veya telefonunuzun belleğinde işlenir.</p>
+          </details>
+          <details class="group p-4 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <summary class="flex items-center justify-between font-semibold text-sm cursor-pointer list-none">
+              <span>Hangi video formatları destekleniyor?</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Tarayıcınızın yerel olarak oynatabildiği MP4 (H.264/AAC), WebM, MOV ve M4V formatlarının tamamı desteklenir.</p>
+          </details>
+          <details class="group p-4 rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800">
+            <summary class="flex items-center justify-between font-semibold text-sm cursor-pointer list-none">
+              <span>Video Düzenle ve Slayt Video neden gerçek zamanlı işleniyor?</span>
+              <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
+            </summary>
+            <p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">Sunucusuz ve kurulumsuz çalışmak için tarayıcının yerleşik MediaRecorder API'si kullanılır; bu sayede ek indirme gerektirmeden yüksek kaliteli video kaydı yapılır.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <footer class="mt-14 pt-6 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+      VideoKare • %100 Tarayıcı İçi, Gizli ve Ücretsiz Video &amp; Medya Araçları
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      /* =====================================================================
+         GENEL YARDIMCILAR, TEMA, TOAST VE ORTAK VİDEO AKTARIMI
+         ===================================================================== */
+      const htmlEl = document.documentElement;
+      const savedTheme = localStorage.getItem('videokare_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
+      else htmlEl.classList.add('dark');
+
+      document.getElementById('themeToggleBtn').addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('videokare_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        if (audioState.waveformData) drawAudioWaveform(audioState.waveformData);
+      });
+
+      function showToast(msg, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const el = document.createElement('div');
+        const colors = {
+          info: 'bg-slate-900 dark:bg-slate-800 text-white border-slate-700',
+          success: 'bg-emerald-600 text-white border-emerald-500',
+          warning: 'bg-amber-500 text-slate-950 border-amber-400',
+          error: 'bg-rose-600 text-white border-rose-500'
+        };
+        el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold flex items-center justify-between gap-2 transition-all ${colors[type] || colors.info}`;
+        el.innerHTML = `<span>${msg}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 250);
+        }, 3800);
+      }
+
+      function formatBytes(bytes) {
+        if (!bytes) return '0 B';
+        const k = 1024, sizes = ['B', 'KB', 'MB', 'GB'];
+        const i = Math.floor(Math.log(bytes) / Math.log(k));
+        return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+      }
+
+      function formatTime(sec, withMs = false) {
+        if (!isFinite(sec) || sec < 0) return withMs ? '00:00.0' : '00:00';
+        const m = Math.floor(sec / 60);
+        const s = Math.floor(sec % 60);
+        const base = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        if (!withMs) return base;
+        const ms = Math.floor((sec % 1) * 10);
+        return `${base}.${ms}`;
+      }
+
+      function copyText(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(`${text} kopyalandı!`, 'success');
+        } catch {
+          showToast('Kopyalama başarısız oldu.', 'error');
+        }
+        ta.remove();
+      }
+
+      function bindDropZone(zoneEl, onFiles) {
+        ['dragenter', 'dragover'].forEach(ev => {
+          zoneEl.addEventListener(ev, e => {
+            e.preventDefault(); e.stopPropagation();
+            zoneEl.classList.add('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+          });
+        });
+        ['dragleave', 'drop'].forEach(ev => {
+          zoneEl.addEventListener(ev, e => {
+            e.preventDefault(); e.stopPropagation();
+            zoneEl.classList.remove('border-indigo-500', 'bg-indigo-50/50', 'dark:bg-indigo-950/30');
+          });
+        });
+        zoneEl.addEventListener('drop', e => {
+          if (e.dataTransfer?.files?.length) onFiles(e.dataTransfer.files);
+        });
+      }
+
+      function getBestVideoMime() {
+        const candidates = [
+          'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+          'video/mp4',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm'
+        ];
+        for (const m of candidates) {
+          if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(m)) return m;
+        }
+        return 'video/webm';
+      }
+
+      // Ortak Video Paylaşımı
+      let activeTool = 'frames';
+      let sharedVideoFile = null;
+      const toolLoadedFile = { frames: null, audio: null, gif: null, editor: null, analyzer: null };
+
+      function registerSharedVideo(tool, file) {
+        sharedVideoFile = file;
+        toolLoadedFile[tool] = file;
+        updateSharedBanner();
+      }
+
+      function updateSharedBanner() {
+        const banner = document.getElementById('sharedVideoBanner');
+        const nameEl = document.getElementById('sharedVideoName');
+        const isVideoTool = ['frames', 'audio', 'gif', 'editor', 'analyzer'].includes(activeTool);
+        if (isVideoTool && sharedVideoFile && toolLoadedFile[activeTool] !== sharedVideoFile) {
+          nameEl.textContent = `${sharedVideoFile.name} (${formatBytes(sharedVideoFile.size)})`;
+          banner.classList.remove('hidden');
+        } else {
+          banner.classList.add('hidden');
+        }
+      }
+
+      document.getElementById('useSharedVideoBtn').addEventListener('click', () => {
+        if (!sharedVideoFile) return;
+        if (activeTool === 'frames') loadFramesVideo(sharedVideoFile);
+        else if (activeTool === 'audio') loadAudioVideo(sharedVideoFile);
+        else if (activeTool === 'gif') loadGifVideo(sharedVideoFile);
+        else if (activeTool === 'editor') loadEditorVideo(sharedVideoFile);
+        else if (activeTool === 'analyzer') loadAnalyzerVideo(sharedVideoFile);
+        updateSharedBanner();
+        showToast('Video bu araca aktarıldı.', 'success');
+      });
+
+      // Sekme Yönetimi
+      const tabBtns = document.querySelectorAll('.tool-tab-btn');
+      const navBtns = document.querySelectorAll('.nav-tool-btn');
+      const panels = {
+        frames: document.getElementById('panel-frames'),
+        audio: document.getElementById('panel-audio'),
+        gif: document.getElementById('panel-gif'),
+        editor: document.getElementById('panel-editor'),
+        slideshow: document.getElementById('panel-slideshow'),
+        analyzer: document.getElementById('panel-analyzer')
+      };
+
+      function switchTool(toolName) {
+        activeTool = toolName;
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== toolName));
+        tabBtns.forEach(btn => {
+          const active = btn.dataset.tool === toolName;
+          btn.className = active
+            ? 'tool-tab-btn group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-600/20'
+            : 'tool-tab-btn group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400';
+        });
+        navBtns.forEach(btn => {
+          const active = btn.dataset.navTool === toolName;
+          btn.classList.toggle('text-indigo-600', active);
+          btn.classList.toggle('dark:text-indigo-400', active);
+          btn.classList.toggle('font-bold', active);
+        });
+        updateSharedBanner();
+      }
+
+      tabBtns.forEach(b => b.addEventListener('click', () => switchTool(b.dataset.tool)));
+      navBtns.forEach(b => b.addEventListener('click', () => {
+        switchTool(b.dataset.navTool);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }));
+      switchTool('frames');
+
+      // Modal
+      const imageModal = document.getElementById('imageModal');
+      const modalImage = document.getElementById('modalImage');
+      const modalTitle = document.getElementById('modalTitle');
+      const modalDownloadBtn = document.getElementById('modalDownloadBtn');
+      document.getElementById('closeModalBtn').addEventListener('click', () => imageModal.classList.add('hidden'));
+      imageModal.addEventListener('click', e => { if (e.target === imageModal) imageModal.classList.add('hidden'); });
+
+      /* =====================================================================
+         ARAÇ 1: VİDEODAN KARE ÇIKAR (FRAMES)
+         ===================================================================== */
+      const fState = { file: null, url: null, mode: 'interval', frames: [], cancel: false };
+      const fVideo = document.getElementById('f-video');
+      const fInput = document.getElementById('f-input');
+      const fFormat = document.getElementById('f-format');
+      const fQuality = document.getElementById('f-quality');
+
+      function loadFramesVideo(file) {
+        if (fState.url) URL.revokeObjectURL(fState.url);
+        fState.file = file;
+        fState.url = URL.createObjectURL(file);
+        registerSharedVideo('frames', file);
+        document.getElementById('f-fileName').textContent = file.name;
+        fVideo.src = fState.url;
+        fVideo.onloadedmetadata = () => {
+          document.getElementById('f-start').value = '0';
+          document.getElementById('f-end').value = fVideo.duration.toFixed(1);
+        };
+        document.getElementById('f-upload').classList.add('hidden');
+        document.getElementById('f-workspace').classList.remove('hidden');
+      }
+
+      fInput.addEventListener('change', e => e.target.files[0] && loadFramesVideo(e.target.files[0]));
+      bindDropZone(document.getElementById('f-dropZone'), files => loadFramesVideo(files[0]));
+      document.getElementById('f-changeBtn').addEventListener('click', () => { fInput.value = ''; fInput.click(); });
+
+      fVideo.addEventListener('timeupdate', () => {
+        document.getElementById('f-currentTime').textContent = formatTime(fVideo.currentTime, true);
+      });
+
+      document.querySelectorAll('.f-seek-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (!fVideo.duration) return;
+          fVideo.pause();
+          const delta = parseFloat(btn.dataset.seek);
+          fVideo.currentTime = Math.max(0, Math.min(fVideo.duration, fVideo.currentTime + delta));
+        });
+      });
+
+      document.querySelectorAll('.f-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          fState.mode = btn.dataset.fmode;
+          document.querySelectorAll('.f-mode-btn').forEach(b => {
+            const active = b.dataset.fmode === fState.mode;
+            b.className = active
+              ? 'f-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border cursor-pointer bg-indigo-600 text-white border-indigo-600'
+              : 'f-mode-btn py-2 px-2 rounded-xl text-xs font-semibold border cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700';
+          });
+          document.getElementById('f-mode-interval').classList.toggle('hidden', fState.mode !== 'interval');
+          document.getElementById('f-mode-count').classList.toggle('hidden', fState.mode !== 'count');
+          document.getElementById('f-mode-manual').classList.toggle('hidden', fState.mode !== 'manual');
+        });
+      });
+
+      fQuality.addEventListener('input', () => {
+        document.getElementById('f-qualityVal').textContent = fQuality.value + '%';
+      });
+      fFormat.addEventListener('change', () => {
+        document.getElementById('f-qualityWrap').classList.toggle('hidden', fFormat.value === 'image/png');
+      });
+
+      function addFrameToGallery(blob, timeSec) {
+        const url = URL.createObjectURL(blob);
+        const ext = fFormat.value === 'image/png' ? 'png' : fFormat.value === 'image/webp' ? 'webp' : 'jpg';
+        const idx = fState.frames.length + 1;
+        const name = `kare_${String(idx).padStart(3, '0')}_${timeSec.toFixed(2)}s.${ext}`;
+        fState.frames.push({ blob, url, name, timeSec });
+
+        document.getElementById('f-galleryWrap').classList.remove('hidden');
+        document.getElementById('f-countBadge').textContent = fState.frames.length;
+
+        const card = document.createElement('div');
+        card.className = 'group rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col';
+        card.innerHTML = `
+          <div class="relative aspect-video bg-black cursor-pointer overflow-hidden">
+            <img src="${url}" alt="${name}" class="w-full h-full object-contain group-hover:scale-105 transition-transform" />
+            <span class="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-mono text-white">${formatTime(timeSec, true)}</span>
+          </div>
+          <div class="p-2 flex items-center justify-between gap-1 text-[11px]">
+            <span class="truncate text-slate-500 font-mono">#${idx}</span>
+            <a href="${url}" download="${name}" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">İndir</a>
+          </div>
+        `;
+        card.querySelector('img').addEventListener('click', () => {
+          modalImage.src = url;
+          modalTitle.textContent = `${name} (${formatTime(timeSec, true)})`;
+          modalDownloadBtn.href = url;
+          modalDownloadBtn.download = name;
+          imageModal.classList.remove('hidden');
+        });
+        document.getElementById('f-gallery').appendChild(card);
+      }
+
+      function captureVideoFrameToBlob(videoEl, mime, quality) {
+        return new Promise((resolve, reject) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = videoEl.videoWidth || 640;
+          canvas.height = videoEl.videoHeight || 360;
+          canvas.getContext('2d').drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+          canvas.toBlob(b => b ? resolve(b) : reject(new Error('Kare yakalanamadı')), mime, quality);
+        });
+      }
+
+      document.getElementById('f-captureSingleBtn').addEventListener('click', async () => {
+        if (!fVideo.videoWidth) return;
+        const blob = await captureVideoFrameToBlob(fVideo, fFormat.value, parseInt(fQuality.value, 10) / 100);
+        addFrameToGallery(blob, fVideo.currentTime);
+        showToast('Kare yakalandı!', 'success');
+      });
+
+      document.getElementById('f-clearGalleryBtn').addEventListener('click', () => {
+        fState.frames.forEach(f => URL.revokeObjectURL(f.url));
+        fState.frames = [];
+        document.getElementById('f-gallery').innerHTML = '';
+        document.getElementById('f-galleryWrap').classList.add('hidden');
+      });
+
+      document.getElementById('f-cancelBtn').addEventListener('click', () => { fState.cancel = true; });
+
+      document.getElementById('f-extractBtn').addEventListener('click', async () => {
+        if (!fState.file || !fVideo.duration) return;
+        if (fState.mode === 'manual') {
+          showToast('Manuel moddasınız. Soldaki "Bu Kareyi Yakala" butonunu kullanın.', 'info');
+          return;
+        }
+        const start = Math.max(0, parseFloat(document.getElementById('f-start').value) || 0);
+        const end = Math.min(fVideo.duration, parseFloat(document.getElementById('f-end').value) || fVideo.duration);
+        if (end <= start) return showToast('Bitiş zamanı başlangıçtan büyük olmalıdır.', 'error');
+
+        let times = [];
+        if (fState.mode === 'interval') {
+          const type = document.getElementById('f-intervalType').value;
+          const val = parseFloat(document.getElementById('f-intervalValue').value) || 1;
+          const step = type === 'fps' ? (1 / Math.max(0.1, val)) : Math.max(0.1, val);
+          for (let t = start; t <= end + 0.001; t += step) times.push(Math.min(t, end));
+        } else {
+          const n = Math.max(2, Math.min(300, parseInt(document.getElementById('f-totalCount').value, 10) || 10));
+          for (let i = 0; i < n; i++) times.push(start + ((end - start) * i) / (n - 1));
+        }
+        if (times.length > 300) {
+          times = times.slice(0, 300);
+          showToast('Performans için en fazla 300 kare çıkarılır.', 'warning');
+        }
+
+        fState.cancel = false;
+        const progWrap = document.getElementById('f-progressWrap');
+        const progBar = document.getElementById('f-progressBar');
+        const progPct = document.getElementById('f-progressPct');
+        progWrap.classList.remove('hidden');
+
+        // Ayrı gizli video elemanı ile güvenli seek
+        const hiddenVid = document.createElement('video');
+        hiddenVid.src = fState.url;
+        hiddenVid.muted = true;
+        hiddenVid.playsInline = true;
+        await new Promise(r => { hiddenVid.onloadedmetadata = r; hiddenVid.load(); });
+
+        const mime = fFormat.value;
+        const qual = parseInt(fQuality.value, 10) / 100;
+
+        for (let i = 0; i < times.length; i++) {
+          if (fState.cancel) {
+            showToast('Kare çıkarma iptal edildi.', 'warning');
+            break;
+          }
+          await new Promise(resolve => {
+            hiddenVid.onseeked = resolve;
+            hiddenVid.currentTime = times[i];
+          });
+          const blob = await captureVideoFrameToBlob(hiddenVid, mime, qual);
+          addFrameToGallery(blob, times[i]);
+          const pct = Math.round(((i + 1) / times.length) * 100);
+          progBar.style.width = pct + '%';
+          progPct.textContent = '%' + pct;
+        }
+        progWrap.classList.add('hidden');
+        if (!fState.cancel) showToast(`${times.length} kare başarıyla çıkarıldı!`, 'success');
+      });
+
+      document.getElementById('f-zipBtn').addEventListener('click', async () => {
+        if (!fState.frames.length) return;
+        if (typeof JSZip === 'undefined') return showToast('JSZip kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin.', 'error');
+        showToast('ZIP arşivi hazırlanıyor...', 'info');
+        const zip = new JSZip();
+        fState.frames.forEach(f => zip.file(f.name, f.blob));
+        const content = await zip.generateAsync({ type: 'blob' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(content);
+        a.download = 'videokare_kareler.zip';
+        a.click();
+        showToast('ZIP dosyası indiriliyor!', 'success');
+      });
+
+      /* =====================================================================
+         ARAÇ 2: VİDEODAN SESE DÖNÜŞTÜR (MP3 / WAV)
+         ===================================================================== */
+      const audioState = { file: null, url: null, outUrl: null, waveformData: null };
+      const aVideo = document.getElementById('a-video');
+      const aInput = document.getElementById('a-input');
+
+      function loadAudioVideo(file) {
+        if (audioState.url) URL.revokeObjectURL(audioState.url);
+        audioState.file = file;
+        audioState.url = URL.createObjectURL(file);
+        registerSharedVideo('audio', file);
+        document.getElementById('a-fileName').textContent = file.name;
+        document.getElementById('a-fileSize').textContent = formatBytes(file.size);
+        aVideo.src = audioState.url;
+        aVideo.onloadedmetadata = () => {
+          document.getElementById('a-duration').textContent = formatTime(aVideo.duration);
+          document.getElementById('a-start').value = '0';
+          document.getElementById('a-end').value = aVideo.duration.toFixed(1);
+        };
+        document.getElementById('a-upload').classList.add('hidden');
+        document.getElementById('a-workspace').classList.remove('hidden');
+        document.getElementById('a-result').classList.add('hidden');
+      }
+
+      aInput.addEventListener('change', e => e.target.files[0] && loadAudioVideo(e.target.files[0]));
+      bindDropZone(document.getElementById('a-dropZone'), files => loadAudioVideo(files[0]));
+      document.getElementById('a-changeBtn').addEventListener('click', () => { aInput.value = ''; aInput.click(); });
+      document.getElementById('a-format').addEventListener('change', e => {
+        document.getElementById('a-bitrateWrap').classList.toggle('hidden', e.target.value === 'wav');
+      });
+
+      function floatTo16BitPCM(arr) {
+        const out = new Int16Array(arr.length);
+        for (let i = 0; i < arr.length; i++) {
+          const s = Math.max(-1, Math.min(1, arr[i]));
+          out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+        }
+        return out;
+      }
+
+      function encodeWAV(channels, sampleRate) {
+        const numCh = channels.length, len = channels[0].length;
+        const dataSize = len * numCh * 2;
+        const buf = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(buf);
+        const ws = (off, str) => { for (let i = 0; i < str.length; i++) view.setUint8(off + i, str.charCodeAt(i)); };
+        ws(0, 'RIFF'); view.setUint32(4, 36 + dataSize, true); ws(8, 'WAVE');
+        ws(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+        view.setUint16(22, numCh, true); view.setUint32(24, sampleRate, true);
+        view.setUint32(28, sampleRate * numCh * 2, true); view.setUint16(32, numCh * 2, true);
+        view.setUint16(34, 16, true); ws(36, 'data'); view.setUint32(40, dataSize, true);
+        let offset = 44;
+        for (let i = 0; i < len; i++) {
+          for (let c = 0; c < numCh; c++) {
+            const s = Math.max(-1, Math.min(1, channels[c][i]));
+            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        return new Blob([buf], { type: 'audio/wav' });
+      }
+
+      function encodeMP3Async(channels, sampleRate, bitrate, onProg) {
+        return new Promise((resolve, reject) => {
+          if (typeof lamejs === 'undefined' || !lamejs.Mp3Encoder) {
+            return reject(new Error('LameJS kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin veya WAV seçin.'));
+          }
+          const numCh = channels.length;
+          const enc = new lamejs.Mp3Encoder(numCh, sampleRate, bitrate);
+          const chunks = [];
+          const left = floatTo16BitPCM(channels[0]);
+          const right = numCh === 2 ? floatTo16BitPCM(channels[1]) : null;
+          const block = 1152 * 20;
+          let off = 0;
+          function step() {
+            const end = Math.min(off + block, left.length);
+            const buf = numCh === 2 ? enc.encodeBuffer(left.subarray(off, end), right.subarray(off, end)) : enc.encodeBuffer(left.subarray(off, end));
+            if (buf.length) chunks.push(new Int8Array(buf));
+            off = end;
+            onProg(off / left.length);
+            if (off < left.length) setTimeout(step, 0);
+            else {
+              const fl = enc.flush();
+              if (fl.length) chunks.push(new Int8Array(fl));
+              resolve(new Blob(chunks, { type: 'audio/mpeg' }));
+            }
+          }
+          setTimeout(step, 0);
+        });
+      }
+
+      function drawAudioWaveform(samples) {
+        const canvas = document.getElementById('a-waveform');
+        const dpr = window.devicePixelRatio || 1;
+        const w = canvas.parentElement.clientWidth || 500;
+        const h = canvas.parentElement.clientHeight || 96;
+        canvas.width = w * dpr; canvas.height = h * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, w, h);
+        const bars = Math.floor(w / 5);
+        const step = Math.max(1, Math.floor(samples.length / bars));
+        const grad = ctx.createLinearGradient(0, 0, w, 0);
+        grad.addColorStop(0, '#6366f1'); grad.addColorStop(1, '#10b981');
+        ctx.fillStyle = grad;
+        for (let i = 0; i < bars; i++) {
+          let max = 0;
+          for (let j = i * step; j < Math.min((i + 1) * step, samples.length); j++) {
+            const v = Math.abs(samples[j]);
+            if (v > max) max = v;
+          }
+          const bh = Math.max(3, max * h * 0.88);
+          ctx.fillRect(i * 5, (h - bh) / 2, 3, bh);
+        }
+      }
+
+      document.getElementById('a-convertBtn').addEventListener('click', async () => {
+        if (!audioState.file) return;
+        const format = document.getElementById('a-format').value;
+        const bitrate = parseInt(document.getElementById('a-bitrate').value, 10);
+        const chMode = document.getElementById('a-channel').value;
+        const startSec = Math.max(0, parseFloat(document.getElementById('a-start').value) || 0);
+        const endSecInput = parseFloat(document.getElementById('a-end').value) || 0;
+
+        const progWrap = document.getElementById('a-progressWrap');
+        const progBar = document.getElementById('a-progressBar');
+        const progPct = document.getElementById('a-progressPct');
+        const progTxt = document.getElementById('a-progressText');
+        progWrap.classList.remove('hidden');
+        document.getElementById('a-result').classList.add('hidden');
+
+        const setP = (p, t) => { progBar.style.width = p + '%'; progPct.textContent = '%' + Math.round(p); if (t) progTxt.textContent = t; };
+        setP(10, 'Video okunuyor...');
+
+        let ctx;
+        try {
+          const ab = await audioState.file.arrayBuffer();
+          setP(25, 'Ses kanalı çözülüyor...');
+          ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const audioBuf = await ctx.decodeAudioData(ab);
+          const sr = audioBuf.sampleRate;
+          const endSec = endSecInput > startSec ? Math.min(endSecInput, audioBuf.duration) : audioBuf.duration;
+          const s0 = Math.floor(startSec * sr);
+          const s1 = Math.min(audioBuf.length, Math.floor(endSec * sr));
+
+          let channels = [];
+          if (chMode === 'mono' || audioBuf.numberOfChannels === 1) {
+            const mono = new Float32Array(s1 - s0);
+            if (audioBuf.numberOfChannels === 1) mono.set(audioBuf.getChannelData(0).subarray(s0, s1));
+            else {
+              const l = audioBuf.getChannelData(0), r = audioBuf.getChannelData(1);
+              for (let i = 0; i < mono.length; i++) mono[i] = (l[s0 + i] + r[s0 + i]) * 0.5;
+            }
+            channels = [mono];
+          } else {
+            channels = [audioBuf.getChannelData(0).subarray(s0, s1), audioBuf.getChannelData(1).subarray(s0, s1)];
+          }
+          audioState.waveformData = channels[0];
+
+          let outBlob;
+          if (format === 'wav') {
+            setP(70, 'WAV oluşturuluyor...');
+            outBlob = encodeWAV(channels, sr);
+            setP(100, 'Tamamlandı!');
+          } else {
+            outBlob = await encodeMP3Async(channels, sr, bitrate, r => setP(35 + r * 65, `MP3 kodlanıyor %${Math.round(r * 100)}...`));
+          }
+
+          if (audioState.outUrl) URL.revokeObjectURL(audioState.outUrl);
+          audioState.outUrl = URL.createObjectURL(outBlob);
+          const base = audioState.file.name.replace(/\.[^/.]+$/, '');
+          document.getElementById('a-player').src = audioState.outUrl;
+          const dl = document.getElementById('a-downloadBtn');
+          dl.href = audioState.outUrl;
+          dl.download = `${base}.${format}`;
+          document.getElementById('a-origSize').textContent = formatBytes(audioState.file.size);
+          document.getElementById('a-outSize').textContent = formatBytes(outBlob.size);
+          const sav = ((audioState.file.size - outBlob.size) / audioState.file.size) * 100;
+          document.getElementById('a-savings').textContent = sav >= 0 ? `%${sav.toFixed(1)} küçük` : `%${Math.abs(sav).toFixed(1)} büyük`;
+
+          progWrap.classList.add('hidden');
+          document.getElementById('a-result').classList.remove('hidden');
+          requestAnimationFrame(() => drawAudioWaveform(audioState.waveformData));
+          showToast('Ses dönüşümü tamamlandı!', 'success');
+        } catch (err) {
+          progWrap.classList.add('hidden');
+          showToast(err.message || 'Videodaki ses çözülemedi.', 'error');
+        } finally {
+          if (ctx) ctx.close().catch(() => {});
+        }
+      });
+
+      /* =====================================================================
+         ARAÇ 3: VİDEODAN GIF YAP (SAF JS GIF89a + LZW KODLAYICI)
+         ===================================================================== */
+      // 3-3-2 RGB Sabit 256 Renk Paleti + Bayer 4x4 Dithering + LZW GIF89a Encoder
+      const GIFEncoder = (function () {
+        const bayer4 = [
+          [ 0,  8,  2, 10],
+          [12,  4, 14,  6],
+          [ 3, 11,  1,  9],
+          [15,  7, 13,  5]
+        ];
+
+        function buildPalette332() {
+          const pal = new Uint8Array(256 * 3);
+          for (let i = 0; i < 256; i++) {
+            const r = (i >> 5) & 7;
+            const g = (i >> 2) & 7;
+            const b = i & 3;
+            pal[i * 3] = Math.round((r * 255) / 7);
+            pal[i * 3 + 1] = Math.round((g * 255) / 7);
+            pal[i * 3 + 2] = Math.round((b * 255) / 3);
+          }
+          return pal;
+        }
+
+        function quantizeFrame(rgba, w, h) {
+          const out = new Uint8Array(w * h);
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const p = (y * w + x) * 4;
+              const d = (bayer4[y & 3][x & 3] - 7.5) * 1.6;
+              const r = Math.max(0, Math.min(255, rgba[p] + d));
+              const g = Math.max(0, Math.min(255, rgba[p + 1] + d));
+              const b = Math.max(0, Math.min(255, rgba[p + 2] + d));
+              const ri = (r * 7 / 255 + 0.5) | 0;
+              const gi = (g * 7 / 255 + 0.5) | 0;
+              const bi = (b * 3 / 255 + 0.5) | 0;
+              out[y * w + x] = (ri << 5) | (gi << 2) | bi;
+            }
+          }
+          return out;
+        }
+
+        function lzwEncode(indices, minCodeSize) {
+          const clearCode = 1 << minCodeSize;
+          const eoiCode = clearCode + 1;
+          const bytes = [];
+          let bitBuf = 0, bitCount = 0;
+
+          function writeBits(code, size) {
+            bitBuf |= (code << bitCount);
+            bitCount += size;
+            while (bitCount >= 8) {
+              bytes.push(bitBuf & 0xff);
+              bitBuf >>= 8;
+              bitCount -= 8;
+            }
+          }
+
+          let codeSize = minCodeSize + 1;
+          let nextCode = eoiCode + 1;
+          let dict = new Map();
+
+          writeBits(clearCode, codeSize);
+          let prefix = indices[0];
+
+          for (let i = 1; i < indices.length; i++) {
+            const k = indices[i];
+            const key = (prefix << 8) | k;
+            const found = dict.get(key);
+            if (found !== undefined) {
+              prefix = found;
+            } else {
+              writeBits(prefix, codeSize);
+              if (nextCode < 4096) {
+                dict.set(key, nextCode++);
+                if (nextCode > (1 << codeSize) && codeSize < 12) codeSize++;
+              } else {
+                writeBits(clearCode, codeSize);
+                dict.clear();
+                codeSize = minCodeSize + 1;
+                nextCode = eoiCode + 1;
+              }
+              prefix = k;
+            }
+          }
+          writeBits(prefix, codeSize);
+          writeBits(eoiCode, codeSize);
+          if (bitCount > 0) bytes.push(bitBuf & 0xff);
+          return bytes;
+        }
+
+        function encode(framesRgba, w, h, delayCs) {
+          const out = [];
+          const pushStr = s => { for (let i = 0; i < s.length; i++) out.push(s.charCodeAt(i)); };
+          const push16 = v => { out.push(v & 0xff, (v >> 8) & 0xff); };
+
+          // Header
+          pushStr('GIF89a');
+          push16(w); push16(h);
+          out.push(0xf7, 0x00, 0x00); // Global Color Table (256 colors)
+          const pal = buildPalette332();
+          for (let i = 0; i < pal.length; i++) out.push(pal[i]);
+
+          // Netscape Loop Extension (sonsuz döngü)
+          out.push(0x21, 0xff, 0x0b);
+          pushStr('NETSCAPE2.0');
+          out.push(0x03, 0x01, 0x00, 0x00, 0x00);
+
+          for (let f = 0; f < framesRgba.length; f++) {
+            // Graphic Control Extension
+            out.push(0x21, 0xf9, 0x04, 0x04);
+            push16(delayCs);
+            out.push(0x00, 0x00);
+
+            // Image Descriptor
+            out.push(0x2c);
+            push16(0); push16(0); push16(w); push16(h);
+            out.push(0x00);
+
+            // LZW Image Data
+            const minCodeSize = 8;
+            out.push(minCodeSize);
+            const indices = quantizeFrame(framesRgba[f], w, h);
+            const lzw = lzwEncode(indices, minCodeSize);
+            for (let i = 0; i < lzw.length; i += 255) {
+              const chunkLen = Math.min(255, lzw.length - i);
+              out.push(chunkLen);
+              for (let j = 0; j < chunkLen; j++) out.push(lzw[i + j]);
+            }
+            out.push(0x00);
+          }
+          out.push(0x3b); // Trailer
+          return new Blob([new Uint8Array(out)], { type: 'image/gif' });
+        }
+
+        return { encode };
+      })();
+
+      const gState = { file: null, url: null, outUrl: null };
+      const gVideo = document.getElementById('g-video');
+      const gInput = document.getElementById('g-input');
+
+      function checkGifDurationWarn() {
+        const s = parseFloat(document.getElementById('g-start').value) || 0;
+        const e = parseFloat(document.getElementById('g-end').value) || 0;
+        document.getElementById('g-durationWarn').classList.toggle('hidden', (e - s) <= 15);
+      }
+
+      function loadGifVideo(file) {
+        if (gState.url) URL.revokeObjectURL(gState.url);
+        gState.file = file;
+        gState.url = URL.createObjectURL(file);
+        registerSharedVideo('gif', file);
+        document.getElementById('g-fileName').textContent = file.name;
+        gVideo.src = gState.url;
+        gVideo.onloadedmetadata = () => {
+          document.getElementById('g-start').value = '0';
+          document.getElementById('g-end').value = Math.min(5, gVideo.duration).toFixed(1);
+          checkGifDurationWarn();
+        };
+        document.getElementById('g-upload').classList.add('hidden');
+        document.getElementById('g-workspace').classList.remove('hidden');
+        document.getElementById('g-result').classList.add('hidden');
+      }
+
+      gInput.addEventListener('change', e => e.target.files[0] && loadGifVideo(e.target.files[0]));
+      bindDropZone(document.getElementById('g-dropZone'), files => loadGifVideo(files[0]));
+      document.getElementById('g-changeBtn').addEventListener('click', () => { gInput.value = ''; gInput.click(); });
+      document.getElementById('g-start').addEventListener('input', checkGifDurationWarn);
+      document.getElementById('g-end').addEventListener('input', checkGifDurationWarn);
+
+      document.getElementById('g-createBtn').addEventListener('click', async () => {
+        if (!gState.file || !gVideo.duration) return;
+        const start = Math.max(0, parseFloat(document.getElementById('g-start').value) || 0);
+        const end = Math.min(gVideo.duration, parseFloat(document.getElementById('g-end').value) || 5);
+        if (end <= start) return showToast('Bitiş zamanı başlangıçtan büyük olmalıdır.', 'error');
+
+        const fps = parseInt(document.getElementById('g-fps').value, 10);
+        const targetW = parseInt(document.getElementById('g-width').value, 10);
+        const ratio = (gVideo.videoHeight || 360) / (gVideo.videoWidth || 640);
+        const targetH = Math.max(2, Math.round(targetW * ratio));
+
+        const progWrap = document.getElementById('g-progressWrap');
+        const progBar = document.getElementById('g-progressBar');
+        const progPct = document.getElementById('g-progressPct');
+        const progTxt = document.getElementById('g-progressText');
+        progWrap.classList.remove('hidden');
+        document.getElementById('g-result').classList.add('hidden');
+
+        const hiddenVid = document.createElement('video');
+        hiddenVid.src = gState.url;
+        hiddenVid.muted = true;
+        hiddenVid.playsInline = true;
+        await new Promise(r => { hiddenVid.onloadedmetadata = r; hiddenVid.load(); });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = targetW; canvas.height = targetH;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+        const step = 1 / fps;
+        const totalFrames = Math.max(2, Math.floor((end - start) * fps));
+        const framesRgba = [];
+
+        for (let i = 0; i < totalFrames; i++) {
+          const t = Math.min(end, start + i * step);
+          await new Promise(resolve => { hiddenVid.onseeked = resolve; hiddenVid.currentTime = t; });
+          ctx.drawImage(hiddenVid, 0, 0, targetW, targetH);
+          framesRgba.push(new Uint8ClampedArray(ctx.getImageData(0, 0, targetW, targetH).data));
+          const pct = Math.round(((i + 1) / totalFrames) * 80);
+          progBar.style.width = pct + '%';
+          progPct.textContent = '%' + pct;
+          progTxt.textContent = `Kare yakalanıyor (${i + 1}/${totalFrames})...`;
+        }
+
+        progTxt.textContent = 'GIF89a + LZW kodlanıyor...';
+        await new Promise(r => setTimeout(r, 30));
+
+        const delayCs = Math.max(2, Math.round(100 / fps));
+        const gifBlob = GIFEncoder.encode(framesRgba, targetW, targetH, delayCs);
+
+        if (gState.outUrl) URL.revokeObjectURL(gState.outUrl);
+        gState.outUrl = URL.createObjectURL(gifBlob);
+        document.getElementById('g-previewImg').src = gState.outUrl;
+        document.getElementById('g-sizeBadge').textContent = `${formatBytes(gifBlob.size)} • ${targetW}×${targetH} • ${fps} FPS`;
+        const dl = document.getElementById('g-downloadBtn');
+        dl.href = gState.outUrl;
+        dl.download = gState.file.name.replace(/\.[^/.]+$/, '') + '.gif';
+
+        progBar.style.width = '100%';
+        progPct.textContent = '%100';
+        progWrap.classList.add('hidden');
+        document.getElementById('g-result').classList.remove('hidden');
+        showToast('Animasyonlu GIF hazır!', 'success');
+      });
+
+      /* =====================================================================
+         ARAÇ 4: VİDEO KIRP, DÖNDÜR, SESSİZE AL & SIKIŞTIR
+         ===================================================================== */
+      const eState = { file: null, url: null, outUrl: null };
+      const eVideo = document.getElementById('e-video');
+      const eInput = document.getElementById('e-input');
+
+      function updateEditorPreviewTransform() {
+        const deg = parseInt(document.getElementById('e-rotate').value, 10);
+        const flip = document.getElementById('e-flip').checked ? -1 : 1;
+        eVideo.style.transform = `rotate(${deg}deg) scaleX(${flip})`;
+      }
+
+      function loadEditorVideo(file) {
+        if (eState.url) URL.revokeObjectURL(eState.url);
+        eState.file = file;
+        eState.url = URL.createObjectURL(file);
+        registerSharedVideo('editor', file);
+        document.getElementById('e-fileName').textContent = file.name;
+        eVideo.src = eState.url;
+        eVideo.onloadedmetadata = () => {
+          document.getElementById('e-start').value = '0';
+          document.getElementById('e-end').value = eVideo.duration.toFixed(1);
+        };
+        document.getElementById('e-upload').classList.add('hidden');
+        document.getElementById('e-workspace').classList.remove('hidden');
+        document.getElementById('e-result').classList.add('hidden');
+      }
+
+      eInput.addEventListener('change', e => e.target.files[0] && loadEditorVideo(e.target.files[0]));
+      bindDropZone(document.getElementById('e-dropZone'), files => loadEditorVideo(files[0]));
+      document.getElementById('e-changeBtn').addEventListener('click', () => { eInput.value = ''; eInput.click(); });
+      document.getElementById('e-rotate').addEventListener('change', updateEditorPreviewTransform);
+      document.getElementById('e-flip').addEventListener('change', updateEditorPreviewTransform);
+
+      document.getElementById('e-processBtn').addEventListener('click', async () => {
+        if (!eState.file || !eVideo.duration) return;
+        const start = Math.max(0, parseFloat(document.getElementById('e-start').value) || 0);
+        const end = Math.min(eVideo.duration, parseFloat(document.getElementById('e-end').value) || eVideo.duration);
+        if (end <= start) return showToast('Bitiş zamanı başlangıçtan büyük olmalıdır.', 'error');
+
+        const deg = parseInt(document.getElementById('e-rotate').value, 10);
+        const flip = document.getElementById('e-flip').checked;
+        const mute = document.getElementById('e-mute').checked;
+        const resSetting = document.getElementById('e-res').value;
+        const bitrate = parseInt(document.getElementById('e-quality').value, 10);
+
+        const progWrap = document.getElementById('e-progressWrap');
+        const progBar = document.getElementById('e-progressBar');
+        const progPct = document.getElementById('e-progressPct');
+        progWrap.classList.remove('hidden');
+        document.getElementById('e-result').classList.add('hidden');
+
+        // Ayrı video elemanı ile oynatarak kaydet
+        const procVid = document.createElement('video');
+        procVid.src = eState.url;
+        procVid.playsInline = true;
+        procVid.muted = mute;
+        await new Promise(r => { procVid.onloadedmetadata = r; procVid.load(); });
+
+        let vw = procVid.videoWidth || 640;
+        let vh = procVid.videoHeight || 360;
+        if (resSetting !== 'orig') {
+          const targetH = parseInt(resSetting, 10);
+          if (vh > targetH) {
+            vw = Math.round((vw * targetH) / vh);
+            vh = targetH;
+          }
+        }
+        const swapped = deg === 90 || deg === 270;
+        const cw = swapped ? vh : vw;
+        const ch = swapped ? vw : vh;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = cw; canvas.height = ch;
+        const ctx = canvas.getContext('2d');
+
+        const canvasStream = canvas.captureStream(30);
+        let audioCtx = null;
+        if (!mute) {
+          try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const srcNode = audioCtx.createMediaElementSource(procVid);
+            const dest = audioCtx.createMediaStreamDestination();
+            srcNode.connect(dest);
+            dest.stream.getAudioTracks().forEach(t => canvasStream.addTrack(t));
+          } catch {
+            // Ses kanalı yoksa sessiz devam et
+          }
+        }
+
+        const mime = getBestVideoMime();
+        const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+        const recorder = new MediaRecorder(canvasStream, { mimeType: mime, videoBitsPerSecond: bitrate });
+        const chunks = [];
+        recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+
+        const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
+
+        procVid.currentTime = start;
+        await new Promise(r => { procVid.onseeked = r; });
+
+        recorder.start(200);
+        await procVid.play();
+
+        function renderLoop() {
+          if (procVid.paused || procVid.ended || procVid.currentTime >= end) {
+            procVid.pause();
+            if (recorder.state !== 'inactive') recorder.stop();
+            return;
+          }
+          ctx.save();
+          ctx.clearRect(0, 0, cw, ch);
+          ctx.translate(cw / 2, ch / 2);
+          ctx.rotate((deg * Math.PI) / 180);
+          if (flip) ctx.scale(-1, 1);
+          ctx.drawImage(procVid, -vw / 2, -vh / 2, vw, vh);
+          ctx.restore();
+
+          const pct = Math.min(100, Math.round(((procVid.currentTime - start) / (end - start)) * 100));
+          progBar.style.width = pct + '%';
+          progPct.textContent = '%' + pct;
+          requestAnimationFrame(renderLoop);
+        }
+        requestAnimationFrame(renderLoop);
+
+        await donePromise;
+        if (audioCtx) audioCtx.close().catch(() => {});
+
+        const outBlob = new Blob(chunks, { type: mime });
+        if (eState.outUrl) URL.revokeObjectURL(eState.outUrl);
+        eState.outUrl = URL.createObjectURL(outBlob);
+
+        document.getElementById('e-resultVideo').src = eState.outUrl;
+        document.getElementById('e-origSize').textContent = formatBytes(eState.file.size);
+        document.getElementById('e-newSize').textContent = formatBytes(outBlob.size);
+        const dl = document.getElementById('e-downloadBtn');
+        dl.href = eState.outUrl;
+        dl.download = `${eState.file.name.replace(/\.[^/.]+$/, '')}_duzenli.${ext}`;
+
+        progWrap.classList.add('hidden');
+        document.getElementById('e-result').classList.remove('hidden');
+        showToast('Video düzenleme tamamlandı!', 'success');
+      });
+
+      /* =====================================================================
+         ARAÇ 5: GÖRSELLERDEN VİDEO / SLAYT YAP
+         ===================================================================== */
+      const sState = { items: [], outUrl: null };
+      const sInput = document.getElementById('s-input');
+
+      function renderSlideshowList() {
+        const list = document.getElementById('s-list');
+        list.innerHTML = '';
+        document.getElementById('s-workspace').classList.toggle('hidden', sState.items.length === 0);
+
+        sState.items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col';
+          card.innerHTML = `
+            <div class="relative aspect-video bg-black">
+              <img src="${item.url}" class="w-full h-full object-contain" />
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/75 text-[10px] font-bold text-white">#${idx + 1}</span>
+            </div>
+            <div class="p-1.5 flex items-center justify-between gap-1 text-[11px]">
+              <div class="flex gap-1">
+                <button type="button" class="s-up px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white cursor-pointer" title="Yukarı">↑</button>
+                <button type="button" class="s-down px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 hover:bg-indigo-500 hover:text-white cursor-pointer" title="Aşağı">↓</button>
+              </div>
+              <button type="button" class="s-del px-1.5 py-0.5 rounded text-rose-500 hover:bg-rose-500/15 cursor-pointer">Sil</button>
+            </div>
+          `;
+          card.querySelector('.s-up').addEventListener('click', () => {
+            if (idx === 0) return;
+            [sState.items[idx - 1], sState.items[idx]] = [sState.items[idx], sState.items[idx - 1]];
+            renderSlideshowList();
+          });
+          card.querySelector('.s-down').addEventListener('click', () => {
+            if (idx === sState.items.length - 1) return;
+            [sState.items[idx + 1], sState.items[idx]] = [sState.items[idx], sState.items[idx + 1]];
+            renderSlideshowList();
+          });
+          card.querySelector('.s-del').addEventListener('click', () => {
+            URL.revokeObjectURL(item.url);
+            sState.items.splice(idx, 1);
+            renderSlideshowList();
+          });
+          list.appendChild(card);
+        });
+      }
+
+      function addSlideImages(fileList) {
+        Array.from(fileList).forEach(file => {
+          if (!file.type.startsWith('image/')) return;
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.src = url;
+          sState.items.push({ file, url, img });
+        });
+        renderSlideshowList();
+      }
+
+      sInput.addEventListener('change', e => e.target.files.length && addSlideImages(e.target.files));
+      bindDropZone(document.getElementById('s-dropZone'), files => addSlideImages(files));
+
+      document.getElementById('s-createBtn').addEventListener('click', async () => {
+        if (!sState.items.length) return showToast('Lütfen en az 1 görsel ekleyin.', 'error');
+        const slideDur = Math.max(0.2, parseFloat(document.getElementById('s-duration').value) || 1.5);
+        const [cw, ch] = document.getElementById('s-res').value.split('x').map(Number);
+        const transition = document.getElementById('s-transition').value;
+        const bgColor = document.getElementById('s-bgColor').value;
+
+        // Tüm görsellerin yüklendiğinden emin ol
+        await Promise.all(sState.items.map(it => it.img.complete ? Promise.resolve() : new Promise(r => { it.img.onload = r; })));
+
+        const progWrap = document.getElementById('s-progressWrap');
+        const progBar = document.getElementById('s-progressBar');
+        const progPct = document.getElementById('s-progressPct');
+        progWrap.classList.remove('hidden');
+        document.getElementById('s-result').classList.add('hidden');
+
+        const canvas = document.createElement('canvas');
+        canvas.width = cw; canvas.height = ch;
+        const ctx = canvas.getContext('2d');
+
+        function drawContain(img, alpha = 1) {
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          const scale = Math.min(cw / img.width, ch / img.height);
+          const dw = img.width * scale;
+          const dh = img.height * scale;
+          ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+          ctx.restore();
+        }
+
+        const mime = getBestVideoMime();
+        const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+        const stream = canvas.captureStream(30);
+        const recorder = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 4000000 });
+        const chunks = [];
+        recorder.ondataavailable = e => e.data.size && chunks.push(e.data);
+        const donePromise = new Promise(resolve => { recorder.onstop = resolve; });
+
+        recorder.start(200);
+        const totalMs = sState.items.length * slideDur * 1000;
+        const fadeMs = transition === 'fade' ? Math.min(350, slideDur * 300) : 0;
+        const startTime = performance.now();
+
+        function animateSlide(now) {
+          const elapsed = now - startTime;
+          if (elapsed >= totalMs) {
+            if (recorder.state !== 'inactive') recorder.stop();
+            return;
+          }
+          const idx = Math.min(sState.items.length - 1, Math.floor(elapsed / (slideDur * 1000)));
+          const localMs = elapsed - idx * slideDur * 1000;
+
+          ctx.fillStyle = bgColor;
+          ctx.fillRect(0, 0, cw, ch);
+
+          if (fadeMs > 0 && idx > 0 && localMs < fadeMs) {
+            const t = localMs / fadeMs;
+            drawContain(sState.items[idx - 1].img, 1 - t);
+            drawContain(sState.items[idx].img, t);
+          } else {
+            drawContain(sState.items[idx].img, 1);
+          }
+
+          const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
+          progBar.style.width = pct + '%';
+          progPct.textContent = '%' + pct;
+          requestAnimationFrame(animateSlide);
+        }
+        requestAnimationFrame(animateSlide);
+
+        await donePromise;
+        const blob = new Blob(chunks, { type: mime });
+        if (sState.outUrl) URL.revokeObjectURL(sState.outUrl);
+        sState.outUrl = URL.createObjectURL(blob);
+
+        document.getElementById('s-resultVideo').src = sState.outUrl;
+        const dl = document.getElementById('s-downloadBtn');
+        dl.href = sState.outUrl;
+        dl.download = `videokare_slayt.${ext}`;
+
+        progWrap.classList.add('hidden');
+        document.getElementById('s-result').classList.remove('hidden');
+        showToast('Slayt video oluşturuldu!', 'success');
+      });
+
+      /* =====================================================================
+         ARAÇ 6: VİDEO BİLGİSİ & RENK PALETİ ANALİZİ
+         ===================================================================== */
+      const nState = { file: null, url: null };
+      const nVideo = document.getElementById('n-video');
+      const nInput = document.getElementById('n-input');
+
+      function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
+
+      function extractDominantColors(videoEl) {
+        if (!videoEl.videoWidth) return;
+        const c = document.createElement('canvas');
+        c.width = 96; c.height = 54;
+        const ctx = c.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(videoEl, 0, 0, c.width, c.height);
+        const data = ctx.getImageData(0, 0, c.width, c.height).data;
+
+        const buckets = new Map();
+        for (let i = 0; i < data.length; i += 4) {
+          const r = (data[i] >> 4) << 4;
+          const g = (data[i + 1] >> 4) << 4;
+          const b = (data[i + 2] >> 4) << 4;
+          const key = (r << 16) | (g << 8) | b;
+          buckets.set(key, (buckets.get(key) || 0) + 1);
+        }
+
+        const sorted = Array.from(buckets.entries()).sort((a, b) => b[1] - a[1]);
+        const picked = [];
+        for (const [key] of sorted) {
+          const r = (key >> 16) & 255, g = (key >> 8) & 255, b = key & 255;
+          const tooClose = picked.some(p => Math.hypot(p.r - r, p.g - g, p.b - b) < 55);
+          if (!tooClose) picked.push({ r, g, b });
+          if (picked.length === 6) break;
+        }
+
+        const palEl = document.getElementById('n-palette');
+        palEl.innerHTML = '';
+        picked.forEach(({ r, g, b }) => {
+          const hex = '#' + [r, g, b].map(v => v.toString(16).padStart(2, '0')).join('').toUpperCase();
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'group rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-left hover:scale-[1.03] transition-transform cursor-pointer';
+          btn.innerHTML = `
+            <div class="h-16 w-full" style="background:${hex}"></div>
+            <div class="p-2 text-center font-mono text-xs font-bold">${hex}</div>
+          `;
+          btn.addEventListener('click', () => copyText(hex));
+          palEl.appendChild(btn);
+        });
+      }
+
+      function loadAnalyzerVideo(file) {
+        if (nState.url) URL.revokeObjectURL(nState.url);
+        nState.file = file;
+        nState.url = URL.createObjectURL(file);
+        registerSharedVideo('analyzer', file);
+        document.getElementById('n-fileName').textContent = file.name;
+        document.getElementById('n-size').textContent = formatBytes(file.size);
+        document.getElementById('n-mime').textContent = file.type || 'Bilinmiyor';
+
+        nVideo.src = nState.url;
+        nVideo.onloadedmetadata = () => {
+          const w = nVideo.videoWidth, h = nVideo.videoHeight;
+          const d = gcd(w, h) || 1;
+          document.getElementById('n-res').textContent = `${w} × ${h}`;
+          document.getElementById('n-aspect').textContent = `${w / d}:${h / d}`;
+          document.getElementById('n-duration').textContent = formatTime(nVideo.duration, true);
+          const kbps = nVideo.duration > 0 ? Math.round((file.size * 8) / nVideo.duration / 1000) : 0;
+          document.getElementById('n-bitrate').textContent = kbps > 1000 ? `${(kbps / 1000).toFixed(2)} Mbps` : `${kbps} kbps`;
+          nVideo.currentTime = Math.min(1, nVideo.duration * 0.1);
+        };
+        nVideo.onseeked = () => {
+          extractDominantColors(nVideo);
+          nVideo.onseeked = null;
+        };
+
+        document.getElementById('n-upload').classList.add('hidden');
+        document.getElementById('n-workspace').classList.remove('hidden');
+      }
+
+      nInput.addEventListener('change', e => e.target.files[0] && loadAnalyzerVideo(e.target.files[0]));
+      bindDropZone(document.getElementById('n-dropZone'), files => loadAnalyzerVideo(files[0]));
+      document.getElementById('n-changeBtn').addEventListener('click', () => { nInput.value = ''; nInput.click(); });
+      document.getElementById('n-extractColorsBtn').addEventListener('click', () => {
+        extractDominantColors(nVideo);
+        showToast('Renk paleti güncellendi!', 'success');
+      });
+    })();
+  </script>
+</body>
+</html>
