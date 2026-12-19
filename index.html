@@ -1549,7 +1549,7 @@
       }
 
       // Ortak Video Paylaşımı
-      let activeTool = 'frames';
+      let activeTool = 'audio';
       let sharedVideoFile = null;
       const toolLoadedFile = { frames: null, audio: null, gif: null, editor: null, analyzer: null };
 
@@ -1617,7 +1617,7 @@
         switchTool(b.dataset.navTool);
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }));
-      switchTool('frames');
+      switchTool('audio');
 
       // Modal
       const imageModal = document.getElementById('imageModal');
