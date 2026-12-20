@@ -1,42 +1,49 @@
 {
-  "name": "VideoKare — Video, PDF ve Görsel Araçları",
+  "name": "VideoKare — Tarayıcı İçi Video, PDF, Görsel, QR & MP3 Araçları",
   "short_name": "VideoKare",
-  "description": "%100 tarayıcı içi ücretsiz videodan MP3 dönüştürme, PDF ve görsel araçları.",
+  "description": "%100 tarayıcı içi, sunucusuz ve ücretsiz Video, PDF, Görsel, QR ve MP3/Ses araçları.",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
   "background_color": "#020617",
   "theme_color": "#020617",
-  "lang": "tr",
   "icons": [
     {
       "src": "/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     },
     {
       "src": "/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ],
   "shortcuts": [
     {
-      "name": "Video & MP3",
-      "short_name": "MP3",
-      "url": "/"
-    },
-    {
       "name": "PDF Araçları",
       "short_name": "PDF",
-      "url": "/pdf"
+      "url": "/pdf",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
       "name": "Görsel Araçları",
       "short_name": "Görsel",
-      "url": "/gorsel"
+      "url": "/gorsel",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "QR Kod Oluştur & Oku",
+      "short_name": "QR",
+      "url": "/qr",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "MP3 Kes & Birleştir",
+      "short_name": "MP3",
+      "url": "/ses",
+      "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }
