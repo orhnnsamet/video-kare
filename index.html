@@ -170,26 +170,26 @@
         <button data-nav-tool="analyzer" data-i18n="nav_analyzer" class="nav-tool-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">Bilgi &amp; Renk</button>
       </nav>
       <!-- Gizlilik Rozeti + TR/EN Dil Seçici + Tema Butonu -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <span class="hidden xl:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
           <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
           </svg>
           <span data-i18n="privacy_badge_short">%100 Tarayıcı İçi • Ücretsiz</span>
         </span>
-      <a href="/pdf" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition shrink-0">
-  <span>📄</span>
-  <span>PDF Araçları</span>
-</a>
-        <a href="/gorsel" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition shrink-0">
-  <span>🖼️</span>
-  <span>Görsel</span>
-</a>
+        <a href="/pdf" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition shrink-0">
+          <span class="hidden sm:inline">📄</span>
+          <span>PDF<span class="hidden sm:inline"> Araçları</span></span>
+        </a>
+        <a href="/gorsel" class="inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition shrink-0">
+          <span class="hidden sm:inline">🖼️</span>
+          <span>Görsel</span>
+        </a>
 
         <!-- TR | EN Dil Seçici Pill -->
         <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
-          <button id="langBtnTr" type="button" data-lang="tr" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">TR</button>
-          <button id="langBtnEn" type="button" data-lang="en" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
+          <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
         </div>
 
         <button
