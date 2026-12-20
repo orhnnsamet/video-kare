@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VideoKare PDF — Ücretsiz PDF Birleştir, Böl, Fotoğraftan PDF ve PDF'den Görsel</title>
+  <title>Ücretsiz PDF Araçları — Birleştir, Böl, Düzenle, Sıkıştır | VideoKare</title>
   <link rel="canonical" href="https://videokare.pages.dev/pdf" />
-  <meta name="description" content="Sunucuya yüklemeden %100 tarayıcı içi ücretsiz PDF birleştirme, PDF bölme, fotoğrafları PDF yapma ve PDF sayfalarını JPG/PNG'ye çevirme araçları. Filigran ve sınır yok." />
+  <meta name="description" content="PDF birleştir, böl, sayfaları sırala ve döndür, sayfa numarası ekle, PDF boyutunu küçült veya JPG/PNG'ye dönüştür. Dosyalar tarayıcında işlenir." />
   <meta name="robots" content="index, follow" />
 
   <meta property="og:url" content="https://videokare.pages.dev/pdf" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="VideoKare PDF — %100 Tarayıcı İçi Ücretsiz PDF Araçları" />
-  <meta property="og:description" content="Belgeleriniz cihazınızdan çıkmadan PDF birleştirin, bölün, görsellerden PDF oluşturun veya PDF sayfalarını resme çevirin." />
+  <meta property="og:description" content="PDF birleştirin, bölün, sayfa sıralayın, döndürün, numaralandırın ve sıkıştırın. Belgeleriniz tarayıcınızda işlenir." />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -37,7 +37,7 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free 100% client-side PDF tools to merge PDFs, split pages, convert images to PDF, and export PDF pages to JPG or PNG without uploading files."
+        "description": "Free client-side PDF tools: merge, split, reorder, rotate, number, compress and convert PDF pages in your browser."
       },
       {
         "@type": "FAQPage",
@@ -112,6 +112,14 @@
       });
     }
   </script>
+  <style>
+    @media (max-width: 480px) {
+      header > div { height: auto !important; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      header > div > div:last-child { flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+    }
+    #vkOrgPages button { min-height: 36px; min-width: 36px; }
+    #panel-organize button:focus-visible, #panel-compress button:focus-visible { outline: 2px solid #818cf8; outline-offset: 3px; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
@@ -172,12 +180,12 @@
         Ücretsiz PDF Dönüştürme ve Düzenleme
       </h1>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">
-        Sunucuya yükleme yok, bekleme yok, filigran yok. PDF birleştirin, bölün, fotoğraflardan PDF oluşturun veya PDF sayfalarını görsele çevirin.
+        PDF dosyalarını birleştirin, bölün, sayfaları düzenleyin, numaralandırın, sıkıştırın ve dönüştürün. Dosyalar tarayıcınızda işlenir.
       </p>
     </section>
 
     <!-- Araç Sekmeleri -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6" aria-label="PDF tools">
       <button type="button" data-tab="merge" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-indigo-500/15 text-indigo-500 text-lg font-bold">📑</span>
         <span class="text-xs sm:text-sm font-bold" data-i18n="tab_merge">PDF Birleştir</span>
@@ -200,6 +208,17 @@
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-amber-500/15 text-amber-500 text-lg font-bold">📸</span>
         <span class="text-xs sm:text-sm font-bold" data-i18n="tab_pdf2img">PDF'den Görsel</span>
         <span class="text-[11px] opacity-70 mt-0.5">PDF → JPG / PNG</span>
+      </button>
+
+      <button type="button" data-tab="organize" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-purple-500/15 text-purple-500 text-lg font-bold" aria-hidden="true">↕</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="org_tab">PDF Düzenle</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="org_tab_sub">Sırala, döndür, numaralandır</span>
+      </button>
+      <button type="button" data-tab="compress" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-cyan-500/15 text-cyan-500 text-lg font-bold" aria-hidden="true">↓</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="cmp_tab">PDF Sıkıştır</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="cmp_tab_sub">PDF boyutunu küçült</span>
       </button>
     </div>
 
@@ -338,6 +357,59 @@
         <p id="p2iProgress" class="hidden text-xs font-semibold text-amber-500"></p>
         <div id="p2iGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
       </div>
+    </section>
+
+
+    <!-- ARAÇ 5: PDF SAYFALARINI DÜZENLE -->
+    <section id="panel-organize" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold mb-1" data-i18n="org_title">PDF Sayfalarını Sırala, Döndür ve Numaralandır</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-i18n="org_desc">Bir PDF seçin, sayfaları oklarla düzenleyin, gereksiz sayfaları çıkarın ve yeni PDF olarak indirin.</p>
+      <label for="vkOrgFile" class="block font-semibold text-sm mb-2" data-i18n="select_pdf">PDF dosyası seçin</label>
+      <input id="vkOrgFile" type="file" accept=".pdf,application/pdf" class="block w-full text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:px-3 file:py-2 file:font-bold">
+      <p id="vkOrgStatus" role="status" aria-live="polite" class="mt-3 text-sm text-slate-600 dark:text-slate-300"></p>
+      <div id="vkOrgControls" class="hidden mt-4 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <p id="vkOrgCount" class="text-sm font-semibold"></p>
+          <button type="button" id="vkOrgReset" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold" data-i18n="org_reset">Orijinal sıraya dön</button>
+        </div>
+        <ol id="vkOrgPages" aria-label="PDF pages" class="space-y-2 max-h-[26rem] overflow-y-auto pr-1"></ol>
+        <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" id="vkOrgNumber" class="w-5 h-5 accent-indigo-600"><span data-i18n="org_number">Alt ortaya sayfa numarası ekle</span></label>
+        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="org_note">Yeni PDF, seçilen sayfaların kopyasıdır. Etkileşimli formlar, yer imleri ve dijital imzalar korunmayabilir.</p>
+        <button id="vkOrgSave" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50" data-i18n="org_save">Düzenlenen PDF'yi indir</button>
+      </div>
+    </section>
+
+    <!-- ARAÇ 6: PDF SIKIŞTIR -->
+    <section id="panel-compress" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold mb-1" data-i18n="cmp_title">PDF Boyutunu Küçült</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-i18n="cmp_desc">PDF dosyanız için yeniden paketleme veya görüntü tabanlı sıkıştırma seçin.</p>
+      <label for="vkCmpFile" class="block font-semibold text-sm mb-2" data-i18n="select_pdf">PDF dosyası seçin</label>
+      <input id="vkCmpFile" type="file" accept=".pdf,application/pdf" class="block w-full text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:px-3 file:py-2 file:font-bold">
+      <div class="mt-4 grid sm:grid-cols-2 gap-3">
+        <div>
+          <label for="vkCmpMode" class="block text-sm font-semibold mb-1" data-i18n="cmp_mode">Sıkıştırma yöntemi</label>
+          <select id="vkCmpMode" class="w-full rounded-xl p-2.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+            <option value="repack" data-i18n="cmp_repack">Yeniden paketle (metin ve içerik korunur)</option>
+            <option value="raster" data-i18n="cmp_raster">Görüntüye çevirerek sıkıştır</option>
+          </select>
+        </div>
+        <div id="vkCmpQualityWrap" class="hidden">
+          <label for="vkCmpQuality" class="block text-sm font-semibold mb-1" data-i18n="cmp_quality">Görüntü kalitesi</label>
+          <select id="vkCmpQuality" class="w-full rounded-xl p-2.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+            <option value="0.8" data-i18n="cmp_high">Yüksek</option>
+            <option value="0.65" selected data-i18n="cmp_medium">Dengeli</option>
+            <option value="0.45" data-i18n="cmp_low">Daha küçük dosya</option>
+          </select>
+        </div>
+      </div>
+      <p class="mt-3 text-xs text-slate-500 dark:text-slate-400" data-i18n="cmp_repack_note">Zaten sıkıştırılmış PDF'ler küçülmeyebilir. Dijital imzalı dosyaların orijinalini saklayın.</p>
+      <label id="vkCmpConsentWrap" class="hidden mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-2 text-sm"><input id="vkCmpConsent" type="checkbox" class="w-5 h-5 shrink-0 accent-amber-500"><span data-i18n="cmp_consent">Görüntü yöntemi metin seçimini, aramayı, bağlantıları ve formları kaldırır. Bunu kabul ediyorum.</span></label>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <button id="vkCmpRun" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50" data-i18n="cmp_run">PDF'yi sıkıştır ve indir</button>
+        <button id="vkCmpCancel" type="button" disabled class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold disabled:opacity-40" data-i18n="cmp_cancel">İptal et</button>
+      </div>
+      <progress id="vkCmpProgress" value="0" max="100" class="hidden w-full mt-4 accent-indigo-600" aria-label="Compression progress"></progress>
+      <p id="vkCmpStatus" role="status" aria-live="polite" class="mt-3 text-sm font-semibold break-words"></p>
     </section>
 
     <!-- Reklam Alanı (Adsterra Native Banner) -->
@@ -591,6 +663,9 @@
         }
       };
 
+      Object.assign(I18N.tr, {"page_title": "Ücretsiz PDF Araçları — Birleştir, Böl, Düzenle, Sıkıştır | VideoKare", "page_desc": "PDF birleştir, böl, sayfaları sırala, döndür, numaralandır ve sıkıştır. JPG/PNG dönüşümleri de tarayıcında çalışır.", "hero_desc": "PDF dosyalarını birleştirin, bölün, sayfaları düzenleyin, numaralandırın, sıkıştırın ve dönüştürün. Dosyalar tarayıcınızda işlenir.", "org_tab": "PDF Düzenle", "org_tab_sub": "Sırala, döndür, numaralandır", "org_title": "PDF Sayfalarını Sırala, Döndür ve Numaralandır", "org_desc": "Bir PDF seçin, sayfaları oklarla düzenleyin, gereksiz sayfaları çıkarın ve yeni PDF olarak indirin.", "select_pdf": "PDF dosyası seçin", "org_reset": "Orijinal sıraya dön", "org_number": "Alt ortaya sayfa numarası ekle", "org_note": "Yeni PDF, seçilen sayfaların kopyasıdır. Etkileşimli formlar, yer imleri ve dijital imzalar korunmayabilir.", "org_save": "Düzenlenen PDF'yi indir", "org_page": "Sayfa", "org_selected": "seçili sayfa", "org_up": "Yukarı taşı", "org_down": "Aşağı taşı", "org_rotate": "90° döndür", "org_remove": "Sayfayı çıkar", "org_read": "PDF okunuyor…", "org_ready": "Hazır", "org_done": "Düzenlenen PDF indirildi.", "org_empty": "En az bir sayfa seçmelisiniz.", "pdf_invalid": "PDF açılamadı. Dosyayı, parolayı ve internet bağlantınızı kontrol edin.", "pdf_lib": "PDF kütüphanesi yüklenemedi. Sayfayı yenileyip tekrar deneyin.", "cmp_tab": "PDF Sıkıştır", "cmp_tab_sub": "PDF boyutunu küçült", "cmp_title": "PDF Boyutunu Küçült", "cmp_desc": "PDF dosyanız için yeniden paketleme veya görüntü tabanlı sıkıştırma seçin.", "cmp_mode": "Sıkıştırma yöntemi", "cmp_repack": "Yeniden paketle (metin ve içerik korunur)", "cmp_raster": "Görüntüye çevirerek sıkıştır", "cmp_quality": "Görüntü kalitesi", "cmp_high": "Yüksek", "cmp_medium": "Dengeli", "cmp_low": "Daha küçük dosya", "cmp_repack_note": "Zaten sıkıştırılmış PDF’ler küçülmeyebilir. Dijital imzalı dosyaların orijinalini saklayın.", "cmp_consent": "Görüntü yöntemi metin seçimini, aramayı, bağlantıları ve formları kaldırır. Bunu kabul ediyorum.", "cmp_run": "PDF’yi sıkıştır ve indir", "cmp_cancel": "İptal et", "cmp_cancelling": "İptal ediliyor…", "cmp_cancelled": "İşlem iptal edildi.", "cmp_work": "İşleniyor", "cmp_need_file": "Önce PDF dosyası seçin.", "cmp_need_consent": "Görüntü yöntemi için onay kutusunu işaretleyin.", "cmp_no_gain": "Dosya küçülmedi; orijinal dosyanız korunuyor.", "cmp_saved": "küçüldü", "cmp_error": "PDF sıkıştırılamadı. Dosyanın şifreli veya bozuk olmadığını kontrol edin."});
+      Object.assign(I18N.en, {"page_title": "Free PDF Tools — Merge, Split, Organize, Compress | VideoKare", "page_desc": "Merge, split, reorder, rotate, number and compress PDFs. Convert images and PDF pages locally in your browser.", "hero_desc": "Merge, split, organize, number, compress and convert PDFs. Your files are processed in your browser.", "org_tab": "Organize PDF", "org_tab_sub": "Reorder, rotate, number", "org_title": "Reorder, Rotate and Number PDF Pages", "org_desc": "Choose a PDF, reorder pages with arrows, remove pages you do not need and download a new PDF.", "select_pdf": "Choose a PDF file", "org_reset": "Restore original order", "org_number": "Add page numbers at bottom center", "org_note": "The new PDF copies selected pages. Interactive forms, bookmarks and digital signatures may not be preserved.", "org_save": "Download organized PDF", "org_page": "Page", "org_selected": "selected pages", "org_up": "Move up", "org_down": "Move down", "org_rotate": "Rotate 90°", "org_remove": "Remove page", "org_read": "Reading PDF…", "org_ready": "Ready", "org_done": "Organized PDF downloaded.", "org_empty": "Select at least one page.", "pdf_invalid": "Could not open the PDF. Check the file, password and internet connection.", "pdf_lib": "PDF library did not load. Refresh the page and try again.", "cmp_tab": "Compress PDF", "cmp_tab_sub": "Reduce PDF size", "cmp_title": "Reduce PDF File Size", "cmp_desc": "Choose PDF repacking or image-based compression.", "cmp_mode": "Compression method", "cmp_repack": "Repack (preserve text and content)", "cmp_raster": "Compress as images", "cmp_quality": "Image quality", "cmp_high": "High", "cmp_medium": "Balanced", "cmp_low": "Smaller file", "cmp_repack_note": "Already compressed PDFs may not get smaller. Keep originals of digitally signed files.", "cmp_consent": "Image mode removes text selection, search, links and interactive forms. I understand.", "cmp_run": "Compress and download PDF", "cmp_cancel": "Cancel", "cmp_cancelling": "Cancelling…", "cmp_cancelled": "Processing cancelled.", "cmp_work": "Processing", "cmp_need_file": "Choose a PDF first.", "cmp_need_consent": "Confirm image mode using the checkbox.", "cmp_no_gain": "No reduction was achieved; your original file is unchanged.", "cmp_saved": "smaller", "cmp_error": "Could not compress the PDF. Check whether it is encrypted or damaged."});
+
       const urlLang = new URLSearchParams(window.location.search).get('lang');
       const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
       const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -628,6 +703,9 @@
         if (mergeFiles.length) renderMergeList();
         if (splitTotalPages > 0) updateSplitHint();
         if (p2iResults.length) renderP2iGrid();
+        langBtnTr.setAttribute('aria-pressed', String(currentLang === 'tr'));
+        langBtnEn.setAttribute('aria-pressed', String(currentLang === 'en'));
+        renderOrg();
       }
 
       langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
@@ -690,19 +768,28 @@
         merge: document.getElementById('panel-merge'),
         split: document.getElementById('panel-split'),
         img2pdf: document.getElementById('panel-img2pdf'),
-        pdf2img: document.getElementById('panel-pdf2img')
+        pdf2img: document.getElementById('panel-pdf2img'),
+        organize: document.getElementById('panel-organize'),
+        compress: document.getElementById('panel-compress')
       };
       function switchTab(name) {
         Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
         tabBtns.forEach(btn => {
           const active = btn.dataset.tab === name;
+          btn.setAttribute('aria-pressed', String(active));
           btn.className = active
             ? 'pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/20'
             : 'pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400';
         });
       }
-      tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-      switchTab('merge');
+      tabBtns.forEach(b => b.addEventListener('click', () => {
+        switchTab(b.dataset.tab);
+        const url = new URL(location.href);
+        url.searchParams.set('tool', b.dataset.tab);
+        history.replaceState(null, '', url);
+      }));
+      const requestedTab = new URLSearchParams(location.search).get('tool');
+      switchTab(Object.prototype.hasOwnProperty.call(panels, requestedTab) ? requestedTab : 'merge');
 
       /* ========== 1. PDF BİRLEŞTİR ========== */
       let mergeFiles = [];
@@ -1057,6 +1144,185 @@
         p2iResults.forEach(item => zip.file(item.name, item.blob));
         downloadBlob(await zip.generateAsync({ type: 'blob' }), t('file_p2i_zip'));
       };
+
+
+      /* ========== 5. PDF SAYFALARINI DÜZENLE ========== */
+      const vkEl = id => document.getElementById(id);
+      const organizer = { doc: null, file: null, pages: [], busy: false };
+      const orgFile = vkEl('vkOrgFile');
+      const orgPages = vkEl('vkOrgPages');
+      const orgStatus = vkEl('vkOrgStatus');
+      function isPdfFile(file) {
+        return file && (file.type === 'application/pdf' || /\.pdf$/i.test(file.name));
+      }
+      function resetOrgPages() {
+        organizer.pages = organizer.doc ? organizer.doc.getPages().map((_, index) => ({ index, rotation: 0 })) : [];
+        renderOrg();
+      }
+      function renderOrg() {
+        vkEl('vkOrgControls').classList.toggle('hidden', !organizer.doc);
+        vkEl('vkOrgCount').textContent = organizer.pages.length + ' ' + t('org_selected');
+        orgPages.replaceChildren();
+        const control = (labelKey, symbol, disabled, callback, tooltip) => {
+          const button = document.createElement('button');
+          button.type = 'button';
+          button.className = 'rounded-lg px-2 py-1 border border-slate-300 dark:border-slate-700 font-bold disabled:opacity-40 hover:bg-indigo-500/10';
+          button.textContent = symbol;
+          button.title = tooltip || t(labelKey);
+          button.setAttribute('aria-label', button.title);
+          button.disabled = disabled || organizer.busy;
+          button.addEventListener('click', callback);
+          return button;
+        };
+        organizer.pages.forEach((spec, position) => {
+          const row = document.createElement('li');
+          row.className = 'flex flex-wrap sm:flex-nowrap items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-800';
+          const label = document.createElement('span');
+          label.className = 'flex-1 font-semibold text-sm min-w-[5rem]';
+          const original = organizer.doc.getPage(spec.index).getRotation().angle;
+          const rotation = ((original + spec.rotation) % 360 + 360) % 360;
+          label.textContent = (position + 1) + '. ' + t('org_page') + ' ' + (spec.index + 1) + ' · ' + rotation + '°';
+          row.append(label,
+            control('org_up', '↑', position === 0, () => moveOrg(position, -1), t('org_up') + ' — ' + label.textContent),
+            control('org_down', '↓', position === organizer.pages.length - 1, () => moveOrg(position, 1), t('org_down') + ' — ' + label.textContent),
+            control('org_rotate', '↻', false, () => { spec.rotation = (spec.rotation + 90) % 360; renderOrg(); }, t('org_rotate') + ' — ' + label.textContent),
+            control('org_remove', '×', false, () => { organizer.pages.splice(position, 1); renderOrg(); }, t('org_remove') + ' — ' + label.textContent)
+          );
+          orgPages.appendChild(row);
+        });
+        orgFile.disabled = organizer.busy;
+        vkEl('vkOrgSave').disabled = organizer.busy || !organizer.pages.length;
+        vkEl('vkOrgReset').disabled = organizer.busy;
+        vkEl('vkOrgNumber').disabled = organizer.busy;
+      }
+      function moveOrg(position, direction) {
+        const target = position + direction;
+        if (target < 0 || target >= organizer.pages.length) return;
+        [organizer.pages[position], organizer.pages[target]] = [organizer.pages[target], organizer.pages[position]];
+        renderOrg();
+        const row = orgPages.children[target];
+        if (row) { const button = row.querySelectorAll('button')[direction < 0 ? 0 : 1]; if (button && !button.disabled) button.focus(); else row.querySelector('button:not(:disabled)')?.focus(); }
+      }
+      orgFile.addEventListener('change', async () => {
+        const file = orgFile.files[0];
+        if (!isPdfFile(file)) { organizer.doc = null; organizer.file = null; organizer.pages = []; renderOrg(); orgFile.value = ''; orgStatus.textContent = t('pdf_invalid'); return; }
+        if (!window.PDFLib) { orgStatus.textContent = t('pdf_lib'); return; }
+        organizer.busy = true; organizer.doc = null; organizer.file = null; organizer.pages = []; renderOrg();
+        orgStatus.textContent = t('org_read');
+        try {
+          organizer.doc = await PDFLib.PDFDocument.load(await file.arrayBuffer(), { updateMetadata: false });
+          organizer.file = file;
+          resetOrgPages();
+          orgStatus.textContent = file.name + ' — ' + t('org_ready');
+        } catch { orgStatus.textContent = t('pdf_invalid'); }
+        finally { organizer.busy = false; renderOrg(); orgFile.value = ''; }
+      });
+      vkEl('vkOrgReset').addEventListener('click', resetOrgPages);
+      function numberLocation(width, height, rotation, textWidth, margin) {
+        const displayWidth = rotation === 90 || rotation === 270 ? height : width;
+        const x = Math.max(0, (displayWidth - textWidth) / 2), y = margin;
+        if (rotation === 90) return { x: width - y, y: x };
+        if (rotation === 180) return { x: width - x, y: height - y };
+        if (rotation === 270) return { x: y, y: height - x };
+        return { x, y };
+      }
+      vkEl('vkOrgSave').addEventListener('click', async () => {
+        if (organizer.busy || !organizer.doc || !organizer.pages.length) return;
+        organizer.busy = true; renderOrg(); orgStatus.textContent = t('cmp_work');
+        try {
+          const out = await PDFLib.PDFDocument.create();
+          const copies = await out.copyPages(organizer.doc, organizer.pages.map(p => p.index));
+          const font = vkEl('vkOrgNumber').checked ? await out.embedFont(PDFLib.StandardFonts.Helvetica) : null;
+          copies.forEach((page, index) => {
+            const rotation = ((page.getRotation().angle + organizer.pages[index].rotation) % 360 + 360) % 360;
+            page.setRotation(PDFLib.degrees(rotation)); out.addPage(page);
+            if (font) {
+              const box = page.getCropBox();
+              const text = String(index + 1), size = Math.max(4, Math.min(11, Math.min(box.width, box.height) / 20));
+              const point = numberLocation(box.width, box.height, rotation, font.widthOfTextAtSize(text, size), Math.min(18, Math.min(box.width, box.height) / 8));
+              page.drawText(text, { x: box.x + point.x, y: box.y + point.y, font, size, rotate: PDFLib.degrees(rotation), color: PDFLib.rgb(0.15, 0.15, 0.15) });
+            }
+          });
+          const bytes = await out.save({ useObjectStreams: true });
+          downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(organizer.file.name) + '-organized.pdf');
+          orgStatus.textContent = t('org_done');
+        } catch { orgStatus.textContent = t('pdf_invalid'); }
+        finally { organizer.busy = false; renderOrg(); }
+      });
+
+      /* ========== 6. PDF SIKIŞTIR ========== */
+      const cmpFile = vkEl('vkCmpFile'), cmpMode = vkEl('vkCmpMode'), cmpQuality = vkEl('vkCmpQuality');
+      const cmpConsent = vkEl('vkCmpConsent'), cmpStatus = vkEl('vkCmpStatus'), cmpProgress = vkEl('vkCmpProgress');
+      const cmpRun = vkEl('vkCmpRun'), cmpCancel = vkEl('vkCmpCancel');
+      let cmpBusy = false, cmpCancelled = false;
+      cmpMode.addEventListener('change', () => {
+        const raster = cmpMode.value === 'raster';
+        vkEl('vkCmpQualityWrap').classList.toggle('hidden', !raster);
+        vkEl('vkCmpConsentWrap').classList.toggle('hidden', !raster);
+        cmpConsent.checked = false;
+      });
+      cmpFile.addEventListener('change', () => { cmpStatus.textContent = ''; });
+      cmpCancel.addEventListener('click', () => { cmpCancelled = true; cmpCancel.disabled = true; cmpStatus.textContent = t('cmp_cancelling'); });
+      function setCmpBusy(value) {
+        cmpBusy = value;
+        [cmpFile, cmpMode, cmpQuality, cmpConsent, cmpRun].forEach(el => el.disabled = value);
+        cmpCancel.disabled = !value;
+        cmpProgress.classList.toggle('hidden', !value);
+      }
+      cmpRun.addEventListener('click', async () => {
+        if (cmpBusy) return;
+        const file = cmpFile.files[0];
+        const raster = cmpMode.value === 'raster';
+        if (!isPdfFile(file)) { cmpStatus.textContent = t('cmp_need_file'); return; }
+        if (!window.PDFLib || (raster && !window.pdfjsLib)) { cmpStatus.textContent = t('pdf_lib'); return; }
+        if (raster && !cmpConsent.checked) { cmpStatus.textContent = t('cmp_need_consent'); return; }
+        cmpCancelled = false; setCmpBusy(true); cmpProgress.value = 0; cmpStatus.textContent = t('cmp_work');
+        let renderedPdf = null;
+        try {
+          const original = await file.arrayBuffer();
+          let bytes;
+          if (!raster) {
+            const pdf = await PDFLib.PDFDocument.load(original, { updateMetadata: false });
+            bytes = await pdf.save({ useObjectStreams: true, addDefaultPage: false, updateFieldAppearances: false });
+          } else {
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+            renderedPdf = await window.pdfjsLib.getDocument({ data: original.slice(0) }).promise;
+            const out = await PDFLib.PDFDocument.create();
+            for (let i = 1; i <= renderedPdf.numPages; i++) {
+              if (cmpCancelled) break;
+              cmpStatus.textContent = t('cmp_work') + ': ' + i + ' / ' + renderedPdf.numPages;
+              const page = await renderedPdf.getPage(i), natural = page.getViewport({ scale: 1 });
+              const scale = Math.min(1.5, Math.sqrt(4000000 / Math.max(1, natural.width * natural.height)));
+              const viewport = page.getViewport({ scale });
+              const canvas = document.createElement('canvas');
+              try {
+                canvas.width = Math.max(1, Math.floor(viewport.width)); canvas.height = Math.max(1, Math.floor(viewport.height));
+                const ctx = canvas.getContext('2d');
+                if (!ctx) throw new Error('Canvas');
+                await page.render({ canvasContext: ctx, viewport, background: '#ffffff' }).promise;
+                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/jpeg', Number(cmpQuality.value)));
+                if (!blob) throw new Error('JPEG');
+                const jpg = await out.embedJpg(await blob.arrayBuffer());
+                const resultPage = out.addPage([natural.width, natural.height]);
+                resultPage.drawImage(jpg, { x: 0, y: 0, width: natural.width, height: natural.height });
+              } finally { canvas.width = canvas.height = 1; page.cleanup(); }
+              cmpProgress.value = i / renderedPdf.numPages * 95;
+              await new Promise(resolve => setTimeout(resolve, 0));
+            }
+            if (!cmpCancelled) bytes = await out.save({ useObjectStreams: true });
+          }
+          if (cmpCancelled) { cmpStatus.textContent = t('cmp_cancelled'); return; }
+          if (!bytes || bytes.length >= file.size) { cmpStatus.textContent = t('cmp_no_gain'); return; }
+          const savings = ((1 - bytes.length / file.size) * 100).toFixed(1);
+          cmpProgress.value = 100;
+          downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(file.name) + '-compressed.pdf');
+          cmpStatus.textContent = formatBytes(file.size) + ' → ' + formatBytes(bytes.length) + ' · %' + savings + ' ' + t('cmp_saved');
+        } catch { cmpStatus.textContent = cmpCancelled ? t('cmp_cancelled') : t('cmp_error'); }
+        finally {
+          if (renderedPdf) await renderedPdf.destroy().catch(() => {});
+          setCmpBusy(false);
+        }
+      });
 
       // İlk yüklemede dili uygula
       applyLanguage(currentLang, false);
