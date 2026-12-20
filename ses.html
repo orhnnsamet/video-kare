@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoKare Ses — Ücretsiz MP3 Kesici, Zil Sesi Yapıcı ve Ses Birleştirici</title>
+  <link rel="canonical" href="https://videokare.pages.dev/ses" />
+  <meta name="description" content="Program indirmeden %100 tarayıcı içi ücretsiz MP3 kesme, zil sesi yapma, ses seviyesi artırma ve birden fazla ses dosyasını birleştirme araçları." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:url" content="https://videokare.pages.dev/ses" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VideoKare Audio — Free MP3 Cutter, Ringtone Maker & Audio Merger" />
+  <meta property="og:description" content="Trim MP3/WAV audio, boost volume, add fade effects, or merge multiple audio tracks 100% locally in your browser." />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ec4899'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='20'%3EMP3%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google JSON-LD Yapısal Veri -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VideoKare Audio — MP3 Cutter & Merger",
+    "url": "https://videokare.pages.dev/ses",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Web",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free 100% client-side MP3 trimmer, volume booster, and audio merger. Dosyalar cihazınızdan çıkmadan ücretsiz ses kesme ve birleştirme."
+  }
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+    };
+  </script>
+
+  <!-- Tarayıcı İçi MP3 Kodlayıcı -->
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js" defer></script>
+
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .drop-active { border-color: #ec4899 !important; background-color: rgba(236, 72, 153, 0.1) !important; }
+  </style>
+
+  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
+  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+
+  <!-- Üst Menü -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <a href="/ses" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-pink-500 to-indigo-600 flex items-center justify-center text-white font-extrabold text-[11px] sm:text-xs shadow-lg shadow-pink-500/20">
+          MP3
+        </div>
+        <div>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-pink-500" data-i18n="brand_sub">Ses</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Tarayıcı İçi Ses Araçları</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <a href="/" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition" data-i18n="nav_video">Video</a>
+        <a href="/pdf" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition">PDF</a>
+        <a href="/gorsel" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition" data-i18n="nav_image">Görsel</a>
+        <a href="/qr" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-600 text-cyan-600 dark:text-cyan-300 hover:text-white border border-cyan-500/30 transition">QR</a>
+
+        <!-- TR | EN Dil Seçici -->
+        <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
+          <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+        </div>
+
+        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <section class="text-center max-w-2xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20 mb-4">
+        <span class="w-2 h-2 rounded-full bg-pink-500"></span>
+        <span data-i18n="hero_badge">%100 Tarayıcı İçi • Ses Dosyalarınız Cihazınızdan Çıkmaz</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3" data-i18n="hero_title">Ücretsiz MP3 Kesici ve Ses Birleştirici</h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">Şarkı veya ses kayıtlarını kesin, zil sesi hazırlayın, ses seviyesini artırın ya da birden fazla MP3/WAV dosyasını tek parçada birleştirin.</p>
+    </section>
+
+    <!-- Sekmeler -->
+    <div class="grid grid-cols-2 gap-3 mb-6">
+      <button type="button" data-tab="trim" class="aud-tab-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="tab_trim">✂️ Ses Kes & Düzenle</button>
+      <button type="button" data-tab="merge" class="aud-tab-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="tab_merge">🔗 Ses Dosyalarını Birleştir</button>
+    </div>
+
+    <!-- ARAÇ 1: SES KES & DÜZENLE -->
+    <section id="panel-trim" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+      <div>
+        <h2 class="text-lg font-bold mb-1" data-i18n="trim_title">MP3 / WAV Kesici ve Ses Artırıcı</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="trim_desc">Başlangıç ve bitiş saniyelerini seçip önizleyin, ardından MP3 veya kayıpsız WAV olarak indirin.</p>
+      </div>
+
+      <label id="trimDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-pink-500 rounded-2xl p-8 text-center cursor-pointer transition">
+        <input id="trimInput" type="file" accept="audio/*" class="hidden" />
+        <div class="text-3xl mb-2">🎵</div>
+        <p class="font-semibold text-sm" data-i18n="trim_drop_title">Kesilecek ses dosyasını sürükleyin veya seçin</p>
+        <p id="trimFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="trim_drop_sub">MP3, WAV, M4A, OGG, WebM desteklenir</p>
+      </label>
+
+      <div id="trimControls" class="hidden space-y-5">
+        <!-- Dalga Formu -->
+        <div class="bg-slate-950 rounded-2xl p-3 border border-slate-800">
+          <canvas id="waveCanvas" width="900" height="140" class="w-full h-32 rounded-xl"></canvas>
+          <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mt-2 px-1">
+            <span id="timeStartLabel">00:00.0</span>
+            <span id="timeDurLabel" class="text-pink-400 font-bold">00:00.0</span>
+            <span id="timeEndLabel">00:00.0</span>
+          </div>
+        </div>
+
+        <!-- Başlangıç & Bitiş Kaydırıcıları -->
+        <div class="grid sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span data-i18n="label_start">Başlangıç (sn)</span>
+              <input id="startNum" type="number" step="0.1" min="0" value="0" class="w-20 text-right px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+            </div>
+            <input id="startRange" type="range" min="0" max="100" step="0.1" value="0" class="w-full accent-pink-500 cursor-pointer" />
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span data-i18n="label_end">Bitiş (sn)</span>
+              <input id="endNum" type="number" step="0.1" min="0" value="10" class="w-20 text-right px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
+            </div>
+            <input id="endRange" type="range" min="0" max="100" step="0.1" value="100" class="w-full accent-indigo-500 cursor-pointer" />
+          </div>
+        </div>
+
+        <!-- Ses Seviyesi, Yumuşak Geçiş ve Çıktı -->
+        <div class="grid sm:grid-cols-3 gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70 items-center">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1.5">
+              <span data-i18n="label_volume">Ses Seviyesi</span>
+              <span id="volVal" class="text-pink-500">100%</span>
+            </div>
+            <input id="volRange" type="range" min="20" max="200" step="5" value="100" class="w-full accent-pink-500 cursor-pointer" />
+          </div>
+
+          <div class="flex flex-col gap-2 text-xs font-semibold">
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="fadeInChk" type="checkbox" class="rounded accent-pink-500" />
+              <span data-i18n="label_fade_in">Yumuşak Giriş (Fade In 1.5s)</span>
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer">
+              <input id="fadeOutChk" type="checkbox" class="rounded accent-pink-500" />
+              <span data-i18n="label_fade_out">Yumuşak Çıkış (Fade Out 1.5s)</span>
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold mb-1.5" data-i18n="label_format">Çıktı Formatı</label>
+            <select id="trimFormat" class="w-full text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">
+              <option value="mp3">MP3 (192 kbps)</option>
+              <option value="wav" data-i18n="opt_wav">WAV (Kayıpsız)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <button id="playPreviewBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer" data-i18n="btn_preview">▶ Seçili Alanı Dinle</button>
+          <button id="trimExportBtn" type="button" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pink-600 hover:bg-pink-500 text-white shadow-lg shadow-pink-600/20 transition cursor-pointer" data-i18n="btn_trim_dl">Kes ve İndir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARAÇ 2: SES BİRLEŞTİR -->
+    <section id="panel-merge" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
+      <div>
+        <h2 class="text-lg font-bold mb-1" data-i18n="merge_title">Çoklu Ses Birleştirici (MP3 / WAV)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="merge_desc">Birden fazla ses kaydını veya şarkıyı ekleyip sıralayın, tek dosya olarak indirin.</p>
+      </div>
+
+      <label id="mergeDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center cursor-pointer transition">
+        <input id="mergeInput" type="file" accept="audio/*" multiple class="hidden" />
+        <div class="text-3xl mb-2">🔗</div>
+        <p class="font-semibold text-sm" data-i18n="merge_drop_title">Birleştirilecek ses dosyalarını sürükleyin veya seçin</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="merge_drop_sub">En az 2 ses dosyası ekleyin — sırayı oklarla ayarlayabilirsiniz</p>
+      </label>
+
+      <div id="mergeControls" class="hidden space-y-4">
+        <div id="mergeList" class="space-y-2"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <div class="flex items-center gap-2">
+            <select id="mergeFormat" class="text-xs rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
+              <option value="mp3">MP3 (192 kbps)</option>
+              <option value="wav" data-i18n="opt_wav">WAV (Kayıpsız)</option>
+            </select>
+            <button id="mergeClearBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btn_clear">Temizle</button>
+          </div>
+          <button id="mergeRunBtn" type="button" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition cursor-pointer" data-i18n="btn_merge_run">Sesleri Birleştir ve İndir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reklam Alanı (Adsterra Native Banner) -->
+    <div id="adsterra-slot" class="my-8">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/725801b399a50db511dba451868a7cac"></script>
+      <div id="container-725801b399a50db511dba451868a7cac"></div>
+    </div>
+
+    <!-- Bilgilendirme -->
+    <section class="mt-10 grid md:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base font-bold mb-2" data-i18n="why_title">Neden VideoKare Ses Araçları?</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="why_desc">
+          Özel ses kayıtlarınızı, ders notlarınızı veya müzik dosyalarınızı harici sunuculara göndermenize gerek yok. Tüm kesme, ses yükseltme ve birleştirme işlemleri doğrudan tarayıcınızın Web Audio motorunda yapılır.
+        </p>
+      </div>
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base font-bold mb-2" data-i18n="tip_title">Zil Sesi İpucu</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="tip_desc">
+          Telefon zil sesi için şarkının nakarat kısmından 25–30 saniyelik bir aralık seçip "Yumuşak Giriş / Çıkış" kutucuklarını işaretleyerek profesyonel geçişli bir MP3 oluşturabilirsiniz.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <a href="/" class="underline hover:text-indigo-500" data-i18n="nav_video">Video</a>,
+    <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>,
+    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Görsel</a>,
+    <a href="/qr" class="underline hover:text-cyan-500">QR</a>,
+    <a href="/ses" class="underline hover:text-pink-500" data-i18n="brand_sub">Ses</a> •
+    <a href="/gizlilik" class="underline hover:text-indigo-500">Gizlilik / Privacy</a>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white bg-pink-600"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const I18N = {
+        tr: {
+          page_title: 'VideoKare Ses — Ücretsiz MP3 Kesici, Zil Sesi Yapıcı ve Ses Birleştirici',
+          brand_sub: 'Ses', brand_tagline: 'Tarayıcı İçi Ses Araçları',
+          nav_video: 'Video', nav_image: 'Görsel',
+          hero_badge: '%100 Tarayıcı İçi • Ses Dosyalarınız Cihazınızdan Çıkmaz',
+          hero_title: 'Ücretsiz MP3 Kesici ve Ses Birleştirici',
+          hero_desc: 'Şarkı veya ses kayıtlarını kesin, zil sesi hazırlayın, ses seviyesini artırın ya da birden fazla MP3/WAV dosyasını tek parçada birleştirin.',
+          tab_trim: '✂️ Ses Kes & Düzenle', tab_merge: '🔗 Ses Dosyalarını Birleştir',
+          trim_title: 'MP3 / WAV Kesici ve Ses Artırıcı',
+          trim_desc: 'Başlangıç ve bitiş saniyelerini seçip önizleyin, ardından MP3 veya kayıpsız WAV olarak indirin.',
+          trim_drop_title: 'Kesilecek ses dosyasını sürükleyin veya seçin',
+          trim_drop_sub: 'MP3, WAV, M4A, OGG, WebM desteklenir',
+          label_start: 'Başlangıç (sn)', label_end: 'Bitiş (sn)',
+          label_volume: 'Ses Seviyesi', label_fade_in: 'Yumuşak Giriş (Fade In 1.5s)',
+          label_fade_out: 'Yumuşak Çıkış (Fade Out 1.5s)', label_format: 'Çıktı Formatı',
+          opt_wav: 'WAV (Kayıpsız)',
+          btn_preview: '▶ Seçili Alanı Dinle', btn_stop: '⏹ Durdur',
+          btn_trim_dl: 'Kes ve İndir', btn_working: 'Hazırlanıyor...',
+          merge_title: 'Çoklu Ses Birleştirici (MP3 / WAV)',
+          merge_desc: 'Birden fazla ses kaydını veya şarkıyı ekleyip sıralayın, tek dosya olarak indirin.',
+          merge_drop_title: 'Birleştirilecek ses dosyalarını sürükleyin veya seçin',
+          merge_drop_sub: 'En az 2 ses dosyası ekleyin — sırayı oklarla ayarlayabilirsiniz',
+          btn_clear: 'Temizle', btn_merge_run: 'Sesleri Birleştir ve İndir',
+          why_title: 'Neden VideoKare Ses Araçları?',
+          why_desc: 'Özel ses kayıtlarınızı, ders notlarınızı veya müzik dosyalarınızı harici sunuculara göndermenize gerek yok. Tüm kesme, ses yükseltme ve birleştirme işlemleri doğrudan tarayıcınızın Web Audio motorunda yapılır.',
+          tip_title: 'Zil Sesi İpucu',
+          tip_desc: 'Telefon zil sesi için şarkının nakarat kısmından 25–30 saniyelik bir aralık seçip "Yumuşak Giriş / Çıkış" kutucuklarını işaretleyerek profesyonel geçişli bir MP3 oluşturabilirsiniz.',
+          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
+          toast_err_decode: 'Ses dosyası okunamadı.',
+          toast_done_trim: 'Ses başarıyla kesildi ve indirildi!',
+          toast_need_2: 'Birleştirmek için en az 2 ses dosyası ekleyin.',
+          toast_done_merge: 'Ses dosyaları birleştirildi ve indirildi!',
+          sel_dur: 'Seçili Süre'
+        },
+        en: {
+          page_title: 'VideoKare Audio — Free MP3 Cutter, Ringtone Maker & Audio Merger',
+          brand_sub: 'Audio', brand_tagline: 'In-Browser Audio Tools',
+          nav_video: 'Video', nav_image: 'Image',
+          hero_badge: '100% Client-Side • Your Audio Files Never Leave Your Device',
+          hero_title: 'Free MP3 Cutter & Audio Merger',
+          hero_desc: 'Trim songs or voice recordings, create ringtones, boost volume, or combine multiple MP3/WAV tracks directly in your browser.',
+          tab_trim: '✂️ Trim & Edit Audio', tab_merge: '🔗 Merge Audio Tracks',
+          trim_title: 'MP3 / WAV Trimmer & Volume Booster',
+          trim_desc: 'Pick start and end times, preview your selection, then download as MP3 or lossless WAV.',
+          trim_drop_title: 'Drag & drop an audio file to trim or click to browse',
+          trim_drop_sub: 'Supports MP3, WAV, M4A, OGG, WebM',
+          label_start: 'Start (sec)', label_end: 'End (sec)',
+          label_volume: 'Volume', label_fade_in: 'Fade In (1.5s)',
+          label_fade_out: 'Fade Out (1.5s)', label_format: 'Output Format',
+          opt_wav: 'WAV (Lossless)',
+          btn_preview: '▶ Preview Selection', btn_stop: '⏹ Stop',
+          btn_trim_dl: 'Trim & Download', btn_working: 'Encoding...',
+          merge_title: 'Multi-Track Audio Merger (MP3 / WAV)',
+          merge_desc: 'Add multiple audio tracks, arrange their order, and export as a single file.',
+          merge_drop_title: 'Drag & drop audio files to merge or click to browse',
+          merge_drop_sub: 'Add at least 2 audio files — reorder anytime with arrows',
+          btn_clear: 'Clear', btn_merge_run: 'Merge & Download Audio',
+          why_title: 'Why VideoKare Audio Tools?',
+          why_desc: 'Keep private voice notes, lectures, and music off remote servers. All trimming, volume boosting, and merging run locally via your browser’s Web Audio engine.',
+          tip_title: 'Ringtone Tip',
+          tip_desc: 'Select a 25–30 second chorus clip and enable Fade In / Fade Out for a clean, smooth phone ringtone in MP3 format.',
+          footer_pre: 'VideoKare — 100% Browser-Based Free',
+          toast_err_decode: 'Could not decode audio file.',
+          toast_done_trim: 'Audio trimmed and downloaded!',
+          toast_need_2: 'Add at least 2 audio files to merge.',
+          toast_done_merge: 'Audio tracks merged and downloaded!',
+          sel_dur: 'Selected'
+        }
+      };
+
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
+
+      const langBtnTr = document.getElementById('langBtnTr');
+      const langBtnEn = document.getElementById('langBtnEn');
+      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.tr[k] || k;
+
+      function applyLanguage(lang, persist = false) {
+        currentLang = lang === 'en' ? 'en' : 'tr';
+        if (persist) {
+          localStorage.setItem('vk_lang', currentLang);
+          localStorage.setItem('videokare_lang', currentLang);
+          localStorage.setItem('lang', currentLang);
+        }
+        document.documentElement.lang = currentLang;
+        document.title = t('page_title');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (el.id === 'trimFileInfo' && trimBuffer) return;
+          if (el.id === 'playPreviewBtn' && activeSource) { el.textContent = t('btn_stop'); return; }
+          el.textContent = t(k);
+        });
+        const activeCls = 'px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-pink-600 text-white shadow-sm';
+        const idleCls = 'px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-slate-600 dark:text-slate-300';
+        langBtnTr.className = currentLang === 'tr' ? activeCls : idleCls;
+        langBtnEn.className = currentLang === 'en' ? activeCls : idleCls;
+        if (trimBuffer) updateTrimUI();
+      }
+      langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
+      langBtnEn.addEventListener('click', () => applyLanguage('en', true));
+
+      // Tema
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const syncTheme = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
+      syncTheme();
+      themeBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        syncTheme();
+      });
+
+      // Yardımcılar
+      let toastTimer;
+      function toast(msg, isErr = false) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white ' + (isErr ? 'bg-rose-600' : 'bg-pink-600');
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+      }
+
+      function fmtTime(sec) {
+        const m = Math.floor(sec / 60);
+        const s = (sec % 60).toFixed(1).padStart(4, '0');
+        return `${String(m).padStart(2, '0')}:${s}`;
+      }
+
+      function formatBytes(b) {
+        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+        return (b / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function downloadBlob(blob, name) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      function bindDrop(zone, onFiles) {
+        ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('drop-active'); }));
+        ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('drop-active'); }));
+        zone.addEventListener('drop', e => { if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); });
+      }
+
+      let audioCtx = null;
+      function getCtx() {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        return audioCtx;
+      }
+
+      function encodeWav(buffer) {
+        const numCh = Math.min(2, buffer.numberOfChannels);
+        const sr = buffer.sampleRate;
+        const len = buffer.length;
+        const dataSize = len * numCh * 2;
+        const ab = new ArrayBuffer(44 + dataSize);
+        const view = new DataView(ab);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) view.setUint8(off + i, s.charCodeAt(i)); };
+        writeStr(0, 'RIFF'); view.setUint32(4, 36 + dataSize, true); writeStr(8, 'WAVE');
+        writeStr(12, 'fmt '); view.setUint32(16, 16, true); view.setUint16(20, 1, true);
+        view.setUint16(22, numCh, true); view.setUint32(24, sr, true);
+        view.setUint32(28, sr * numCh * 2, true); view.setUint16(32, numCh * 2, true);
+        view.setUint16(34, 16, true); writeStr(36, 'data'); view.setUint32(40, dataSize, true);
+        let offset = 44;
+        const chs = [];
+        for (let c = 0; c < numCh; c++) chs.push(buffer.getChannelData(c));
+        for (let i = 0; i < len; i++) {
+          for (let c = 0; c < numCh; c++) {
+            const s = Math.max(-1, Math.min(1, chs[c][i]));
+            view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+            offset += 2;
+          }
+        }
+        return new Blob([ab], { type: 'audio/wav' });
+      }
+
+      function encodeMp3(buffer) {
+        if (typeof lamejs === 'undefined') return { blob: encodeWav(buffer), ext: 'wav' };
+        const numCh = Math.min(2, buffer.numberOfChannels);
+        const enc = new lamejs.Mp3Encoder(numCh, buffer.sampleRate, 192);
+        const toInt16 = (f32) => {
+          const out = new Int16Array(f32.length);
+          for (let i = 0; i < f32.length; i++) {
+            const s = Math.max(-1, Math.min(1, f32[i]));
+            out[i] = s < 0 ? s * 0x8000 : s * 0x7fff;
+          }
+          return out;
+        };
+        const left = toInt16(buffer.getChannelData(0));
+        const right = numCh === 2 ? toInt16(buffer.getChannelData(1)) : null;
+        const chunks = [];
+        const block = 1152;
+        for (let i = 0; i < left.length; i += block) {
+          const lChunk = left.subarray(i, i + block);
+          const mp3buf = numCh === 2
+            ? enc.encodeBuffer(lChunk, right.subarray(i, i + block))
+            : enc.encodeBuffer(lChunk);
+          if (mp3buf.length > 0) chunks.push(mp3buf);
+        }
+        const endBuf = enc.flush();
+        if (endBuf.length > 0) chunks.push(endBuf);
+        return { blob: new Blob(chunks, { type: 'audio/mpeg' }), ext: 'mp3' };
+      }
+
+      // Sekmeler
+      const tabBtns = document.querySelectorAll('.aud-tab-btn');
+      function switchTab(name) {
+        stopPreview();
+        document.getElementById('panel-trim').classList.toggle('hidden', name !== 'trim');
+        document.getElementById('panel-merge').classList.toggle('hidden', name !== 'merge');
+        tabBtns.forEach(b => {
+          const active = b.dataset.tab === name;
+          b.className = active
+            ? 'aud-tab-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer bg-pink-600 text-white border-pink-500 shadow-lg shadow-pink-600/20'
+            : 'aud-tab-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800';
+        });
+      }
+      tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      switchTab('trim');
+
+      /* ========== 1. SES KES & DÜZENLE ========== */
+      let trimBuffer = null, trimFileName = 'audio', activeSource = null;
+      const trimInput = document.getElementById('trimInput');
+      const startRange = document.getElementById('startRange');
+      const endRange = document.getElementById('endRange');
+      const startNum = document.getElementById('startNum');
+      const endNum = document.getElementById('endNum');
+      const volRange = document.getElementById('volRange');
+      const waveCanvas = document.getElementById('waveCanvas');
+      const playPreviewBtn = document.getElementById('playPreviewBtn');
+
+      function stopPreview() {
+        if (activeSource) {
+          try { activeSource.stop(); } catch {}
+          activeSource = null;
+        }
+        playPreviewBtn.textContent = t('btn_preview');
+      }
+
+      async function loadTrimAudio(files) {
+        const f = files[0];
+        if (!f) return;
+        stopPreview();
+        try {
+          const ctx = getCtx();
+          const arr = await f.arrayBuffer();
+          trimBuffer = await ctx.decodeAudioData(arr);
+          trimFileName = f.name.replace(/\.[^/.]+$/, '');
+          const dur = trimBuffer.duration;
+          startRange.max = dur.toFixed(1);
+          endRange.max = dur.toFixed(1);
+          startNum.max = dur.toFixed(1);
+          endNum.max = dur.toFixed(1);
+          startRange.value = 0; startNum.value = 0;
+          endRange.value = dur.toFixed(1); endNum.value = dur.toFixed(1);
+          document.getElementById('trimFileInfo').textContent = `${f.name} (${fmtTime(dur)} • ${formatBytes(f.size)})`;
+          document.getElementById('trimControls').classList.remove('hidden');
+          updateTrimUI();
+        } catch {
+          toast(t('toast_err_decode'), true);
+        }
+      }
+
+      function drawWaveform() {
+        if (!trimBuffer) return;
+        const ctx = waveCanvas.getContext('2d');
+        const w = waveCanvas.width, h = waveCanvas.height;
+        ctx.clearRect(0, 0, w, h);
+        const data = trimBuffer.getChannelData(0);
+        const step = Math.max(1, Math.floor(data.length / w));
+        const dur = trimBuffer.duration;
+        const sRatio = parseFloat(startRange.value) / dur;
+        const eRatio = parseFloat(endRange.value) / dur;
+        const sx = sRatio * w, ex = eRatio * w;
+
+        // Seçili alan arka planı
+        ctx.fillStyle = 'rgba(236, 72, 153, 0.16)';
+        ctx.fillRect(sx, 0, Math.max(2, ex - sx), h);
+
+        for (let i = 0; i < w; i += 2) {
+          let peak = 0;
+          const base = i * step;
+          for (let j = 0; j < step; j++) {
+            const v = Math.abs(data[base + j] || 0);
+            if (v > peak) peak = v;
+          }
+          const barH = Math.max(2, peak * (h - 14));
+          const inSel = i >= sx && i <= ex;
+          ctx.fillStyle = inSel ? '#ec4899' : '#334155';
+          ctx.fillRect(i, (h - barH) / 2, 1.5, barH);
+        }
+      }
+
+      function updateTrimUI() {
+        if (!trimBuffer) return;
+        let s = parseFloat(startRange.value) || 0;
+        let e = parseFloat(endRange.value) || trimBuffer.duration;
+        if (s >= e - 0.2) s = Math.max(0, e - 0.2);
+        startRange.value = s.toFixed(1); startNum.value = s.toFixed(1);
+        endRange.value = e.toFixed(1); endNum.value = e.toFixed(1);
+        document.getElementById('timeStartLabel').textContent = fmtTime(s);
+        document.getElementById('timeEndLabel').textContent = fmtTime(e);
+        document.getElementById('timeDurLabel').textContent = `${t('sel_dur')}: ${fmtTime(Math.max(0, e - s))}`;
+        drawWaveform();
+      }
+
+      startRange.addEventListener('input', () => { startNum.value = startRange.value; updateTrimUI(); });
+      endRange.addEventListener('input', () => { endNum.value = endRange.value; updateTrimUI(); });
+      startNum.addEventListener('input', () => { startRange.value = startNum.value; updateTrimUI(); });
+      endNum.addEventListener('input', () => { endRange.value = endNum.value; updateTrimUI(); });
+      volRange.addEventListener('input', () => { document.getElementById('volVal').textContent = volRange.value + '%'; });
+
+      trimInput.addEventListener('change', e => { loadTrimAudio(e.target.files); trimInput.value = ''; });
+      bindDrop(document.getElementById('trimDropZone'), loadTrimAudio);
+
+      playPreviewBtn.onclick = () => {
+        if (!trimBuffer) return;
+        if (activeSource) return stopPreview();
+        const ctx = getCtx();
+        const s = parseFloat(startRange.value);
+        const e = parseFloat(endRange.value);
+        const dur = Math.max(0.2, e - s);
+        const vol = parseInt(volRange.value, 10) / 100;
+        const src = ctx.createBufferSource();
+        src.buffer = trimBuffer;
+        const gain = ctx.createGain();
+        const now = ctx.currentTime;
+        const fadeIn = document.getElementById('fadeInChk').checked ? Math.min(1.5, dur / 3) : 0;
+        const fadeOut = document.getElementById('fadeOutChk').checked ? Math.min(1.5, dur / 3) : 0;
+
+        if (fadeIn > 0) {
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(vol, now + fadeIn);
+        } else {
+          gain.gain.setValueAtTime(vol, now);
+        }
+        if (fadeOut > 0) {
+          gain.gain.setValueAtTime(vol, now + dur - fadeOut);
+          gain.gain.linearRampToValueAtTime(0.001, now + dur);
+        }
+
+        src.connect(gain);
+        gain.connect(ctx.destination);
+        src.onended = () => { activeSource = null; playPreviewBtn.textContent = t('btn_preview'); };
+        src.start(0, s, dur);
+        activeSource = src;
+        playPreviewBtn.textContent = t('btn_stop');
+      };
+
+      document.getElementById('trimExportBtn').onclick = () => {
+        if (!trimBuffer) return;
+        stopPreview();
+        const btn = document.getElementById('trimExportBtn');
+        btn.disabled = true; btn.textContent = t('btn_working');
+        setTimeout(() => {
+          try {
+            const ctx = getCtx();
+            const sr = trimBuffer.sampleRate;
+            const s = parseFloat(startRange.value);
+            const e = parseFloat(endRange.value);
+            const startSample = Math.floor(s * sr);
+            const endSample = Math.min(trimBuffer.length, Math.floor(e * sr));
+            const outLen = Math.max(1, endSample - startSample);
+            const numCh = trimBuffer.numberOfChannels;
+            const outBuf = ctx.createBuffer(numCh, outLen, sr);
+            const vol = parseInt(volRange.value, 10) / 100;
+            const fadeInSamples = document.getElementById('fadeInChk').checked ? Math.min(Math.floor(1.5 * sr), Math.floor(outLen / 3)) : 0;
+            const fadeOutSamples = document.getElementById('fadeOutChk').checked ? Math.min(Math.floor(1.5 * sr), Math.floor(outLen / 3)) : 0;
+
+            for (let c = 0; c < numCh; c++) {
+              const srcData = trimBuffer.getChannelData(c);
+              const dstData = outBuf.getChannelData(c);
+              for (let i = 0; i < outLen; i++) {
+                let g = vol;
+                if (fadeInSamples > 0 && i < fadeInSamples) g *= (i / fadeInSamples);
+                if (fadeOutSamples > 0 && i > outLen - fadeOutSamples) g *= ((outLen - i) / fadeOutSamples);
+                dstData[i] = Math.max(-1, Math.min(1, srcData[startSample + i] * g));
+              }
+            }
+
+            const fmt = document.getElementById('trimFormat').value;
+            if (fmt === 'wav') {
+              downloadBlob(encodeWav(outBuf), `${trimFileName}-trim.wav`);
+            } else {
+              const { blob, ext } = encodeMp3(outBuf);
+              downloadBlob(blob, `${trimFileName}-trim.${ext}`);
+            }
+            toast(t('toast_done_trim'));
+          } finally {
+            btn.disabled = false; btn.textContent = t('btn_trim_dl');
+          }
+        }, 30);
+      };
+
+      /* ========== 2. SES BİRLEŞTİR ========== */
+      let mergeFiles = [];
+      const mergeInput = document.getElementById('mergeInput');
+      const mergeList = document.getElementById('mergeList');
+
+      function addMergeFiles(files) {
+        for (const f of files) {
+          if (f.type.startsWith('audio/') || /\.(mp3|wav|m4a|ogg|webm|flac)$/i.test(f.name)) {
+            mergeFiles.push(f);
+          }
+        }
+        renderMergeList();
+      }
+
+      function renderMergeList() {
+        document.getElementById('mergeControls').classList.toggle('hidden', mergeFiles.length === 0);
+        mergeList.innerHTML = '';
+        mergeFiles.forEach((f, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700';
+          row.innerHTML = `
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="w-7 h-7 rounded-lg bg-indigo-500/15 text-indigo-500 flex items-center justify-center text-xs font-bold shrink-0">${idx + 1}</span>
+              <div class="min-w-0">
+                <p class="text-xs font-semibold truncate">${f.name}</p>
+                <p class="text-[11px] text-slate-500">${formatBytes(f.size)}</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button data-act="up" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-indigo-500 hover:text-white text-xs cursor-pointer">↑</button>
+              <button data-act="down" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-indigo-500 hover:text-white text-xs cursor-pointer">↓</button>
+              <button data-act="del" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-xs cursor-pointer">✕</button>
+            </div>
+          `;
+          row.querySelector('[data-act="up"]').onclick = () => { if (idx > 0) { [mergeFiles[idx - 1], mergeFiles[idx]] = [mergeFiles[idx], mergeFiles[idx - 1]]; renderMergeList(); } };
+          row.querySelector('[data-act="down"]').onclick = () => { if (idx < mergeFiles.length - 1) { [mergeFiles[idx + 1], mergeFiles[idx]] = [mergeFiles[idx], mergeFiles[idx + 1]]; renderMergeList(); } };
+          row.querySelector('[data-act="del"]').onclick = () => { mergeFiles.splice(idx, 1); renderMergeList(); };
+          mergeList.appendChild(row);
+        });
+      }
+
+      mergeInput.addEventListener('change', e => { addMergeFiles(e.target.files); mergeInput.value = ''; });
+      bindDrop(document.getElementById('mergeDropZone'), addMergeFiles);
+      document.getElementById('mergeClearBtn').onclick = () => { mergeFiles = []; renderMergeList(); };
+
+      document.getElementById('mergeRunBtn').onclick = async () => {
+        if (mergeFiles.length < 2) return toast(t('toast_need_2'), true);
+        const btn = document.getElementById('mergeRunBtn');
+        btn.disabled = true; btn.textContent = t('btn_working');
+        try {
+          const ctx = getCtx();
+          const buffers = [];
+          let totalLen = 0, maxCh = 1;
+          for (const f of mergeFiles) {
+            const buf = await ctx.decodeAudioData(await f.arrayBuffer());
+            buffers.push(buf);
+            totalLen += buf.length;
+            if (buf.numberOfChannels > maxCh) maxCh = Math.min(2, buf.numberOfChannels);
+          }
+          const outBuf = ctx.createBuffer(maxCh, totalLen, ctx.sampleRate);
+          let offset = 0;
+          for (const buf of buffers) {
+            for (let c = 0; c < maxCh; c++) {
+              const src = buf.getChannelData(Math.min(c, buf.numberOfChannels - 1));
+              outBuf.getChannelData(c).set(src, offset);
+            }
+            offset += buf.length;
+          }
+          const fmt = document.getElementById('mergeFormat').value;
+          if (fmt === 'wav') {
+            downloadBlob(encodeWav(outBuf), 'videokare-merged.wav');
+          } else {
+            const { blob, ext } = encodeMp3(outBuf);
+            downloadBlob(blob, `videokare-merged.${ext}`);
+          }
+          toast(t('toast_done_merge'));
+        } catch {
+          toast(t('toast_err_decode'), true);
+        } finally {
+          btn.disabled = false; btn.textContent = t('btn_merge_run');
+        }
+      };
+
+      applyLanguage(currentLang, false);
+    });
+  </script>
+</body>
+</html>
