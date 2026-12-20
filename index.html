@@ -120,7 +120,7 @@
 <body class="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0b0f19] dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-indigo-500 selection:text-white">
 
   <!-- Toast Bildirim Alanı -->
-  <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+  <div id="toastContainer" role="status" aria-live="polite" aria-atomic="false" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
 
   <!-- Büyük Kare Önizleme Modalı -->
   <div id="imageModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
@@ -1202,6 +1202,7 @@
           t_jszip_err: 'JSZip kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin.',
           t_zip_prep: 'ZIP arşivi hazırlanıyor...',
           t_zip_done: 'ZIP dosyası indiriliyor!',
+          t_zip_error: 'ZIP dosyası hazırlanamadı. Lütfen tekrar deneyin.',
           t_lame_err: 'LameJS kütüphanesi yüklenemedi. İnternet bağlantınızı kontrol edin veya WAV seçin.',
           t_audio_reading: 'Video okunuyor...',
           t_audio_decoding: 'Ses kanalı çözülüyor...',
@@ -1216,6 +1217,7 @@
           t_gif_done: 'Animasyonlu GIF hazır!',
           t_editor_done: 'Video düzenleme tamamlandı!',
           t_slide_min: 'Lütfen en az 1 görsel ekleyin.',
+          t_slide_image_error: 'Bir görsel açılamadı. Bozuk veya desteklenmeyen görselleri kaldırıp tekrar deneyin.',
           t_slide_done: 'Slayt video oluşturuldu!',
           t_palette_done: 'Renk paleti güncellendi!',
           t_unknown: 'Bilinmiyor'
@@ -1404,6 +1406,7 @@
           t_jszip_err: 'JSZip library failed to load. Please check your internet connection.',
           t_zip_prep: 'Preparing ZIP archive...',
           t_zip_done: 'Downloading ZIP file!',
+          t_zip_error: 'Could not create ZIP. Please try again.',
           t_lame_err: 'LameJS library failed to load. Check your connection or export as WAV.',
           t_audio_reading: 'Reading video file...',
           t_audio_decoding: 'Decoding audio track...',
@@ -1418,6 +1421,7 @@
           t_gif_done: 'Animated GIF is ready!',
           t_editor_done: 'Video processing complete!',
           t_slide_min: 'Please add at least 1 image.',
+          t_slide_image_error: 'An image could not be opened. Remove damaged or unsupported images and try again.',
           t_slide_done: 'Slideshow video created!',
           t_palette_done: 'Color palette updated!',
           t_unknown: 'Unknown'
@@ -1484,6 +1488,8 @@
         const idleCls = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
         btnTr.className = currentLang === 'tr' ? activeCls : idleCls;
         btnEn.className = currentLang === 'en' ? activeCls : idleCls;
+        btnTr.setAttribute('aria-pressed', String(currentLang === 'tr'));
+        btnEn.setAttribute('aria-pressed', String(currentLang === 'en'));
 
         // Dinamik listeleri mevcut dilde yenile
         if (typeof renderSlideshowList === 'function' && sState.items.length) renderSlideshowList();
@@ -1516,7 +1522,9 @@
           error: 'bg-rose-600 text-white border-rose-500'
         };
         el.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl text-xs font-semibold flex items-center justify-between gap-2 transition-all ${colors[type] || colors.info}`;
-        el.innerHTML = `<span>${msg}</span>`;
+        const message = document.createElement('span');
+        message.textContent = String(msg);
+        el.appendChild(message);
         container.appendChild(el);
         setTimeout(() => {
           el.style.opacity = '0';
@@ -1549,7 +1557,7 @@
         document.body.appendChild(ta);
         ta.select();
         try {
-          document.execCommand('copy');
+          if (!document.execCommand('copy')) throw new Error('Copy failed');
           showToast(t('t_copied', { val: text }), 'success');
         } catch {
           showToast(t('t_copy_fail'), 'error');
@@ -1640,12 +1648,14 @@
         Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== toolName));
         tabBtns.forEach(btn => {
           const active = btn.dataset.tool === toolName;
+          btn.setAttribute('aria-pressed', String(active));
           btn.className = active
             ? 'tool-tab-btn shrink-0 w-32 sm:w-36 lg:w-auto group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer bg-indigo-600 text-white border-indigo-600 shadow-lg shadow-indigo-600/20'
             : 'tool-tab-btn shrink-0 w-32 sm:w-36 lg:w-auto group flex flex-col items-center text-center p-3 rounded-2xl border transition-all cursor-pointer bg-white dark:bg-slate-900/80 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800 hover:border-indigo-400';
         });
         navBtns.forEach(btn => {
           const active = btn.dataset.navTool === toolName;
+          btn.setAttribute('aria-pressed', String(active));
           btn.classList.toggle('text-indigo-600', active);
           btn.classList.toggle('dark:text-indigo-400', active);
           btn.classList.toggle('font-bold', active);
@@ -1852,14 +1862,24 @@
         if (!fState.frames.length) return;
         if (typeof JSZip === 'undefined') return showToast(t('t_jszip_err'), 'error');
         showToast(t('t_zip_prep'), 'info');
-        const zip = new JSZip();
-        fState.frames.forEach(f => zip.file(f.name, f.blob));
-        const content = await zip.generateAsync({ type: 'blob' });
-        const a = document.createElement('a');
-        a.href = URL.createObjectURL(content);
-        a.download = 'videokare_frames.zip';
-        a.click();
-        showToast(t('t_zip_done'), 'success');
+        const btn = document.getElementById('f-zipBtn');
+        btn.disabled = true;
+        try {
+          const zip = new JSZip();
+          fState.frames.forEach(f => zip.file(f.name, f.blob));
+          const content = await zip.generateAsync({ type: 'blob' });
+          const url = URL.createObjectURL(content);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'videokare_frames.zip';
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 60000);
+          showToast(t('t_zip_done'), 'success');
+        } catch {
+          showToast(t('t_zip_error'), 'error');
+        } finally {
+          btn.disabled = false;
+        }
       });
 
       /* =====================================================================
@@ -2004,9 +2024,10 @@
           ctx = new (window.AudioContext || window.webkitAudioContext)();
           const audioBuf = await ctx.decodeAudioData(ab);
           const sr = audioBuf.sampleRate;
-          const endSec = endSecInput > startSec ? Math.min(endSecInput, audioBuf.duration) : audioBuf.duration;
+          const endSec = endSecInput > 0 ? Math.min(endSecInput, audioBuf.duration) : audioBuf.duration;
           const s0 = Math.floor(startSec * sr);
           const s1 = Math.min(audioBuf.length, Math.floor(endSec * sr));
+          if (s1 <= s0) throw new Error(t('t_err_range'));
 
           let channels = [];
           if (chMode === 'mono' || audioBuf.numberOfChannels === 1) {
@@ -2493,7 +2514,12 @@
         const transition = document.getElementById('s-transition').value;
         const bgColor = document.getElementById('s-bgColor').value;
 
-        await Promise.all(sState.items.map(it => it.img.complete ? Promise.resolve() : new Promise(r => { it.img.onload = r; })));
+        try {
+          await Promise.all(sState.items.map(it => it.img.decode()));
+        } catch {
+          showToast(t('t_slide_image_error'), 'error');
+          return;
+        }
 
         const progWrap = document.getElementById('s-progressWrap');
         const progBar = document.getElementById('s-progressBar');
