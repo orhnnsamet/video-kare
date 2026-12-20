@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fotoğraf Boyutu Küçültme (KB) — 100 KB, 200 KB, 500 KB Yap | VideoKare</title>
+  <link rel="canonical" href="https://videokare.pages.dev/fotograf-kucultme" />
+  <meta name="description" content="e-Devlet, ÖSYM, Kariyer Kapısı ve vesikalık başvuruları için fotoğraf boyutunu saniyeler içinde 100 KB, 200 KB veya 500 KB altına düşürün. %100 tarayıcı içi, ücretsiz." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:url" content="https://videokare.pages.dev/fotograf-kucultme" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Fotoğraf Boyutu Küçültme (KB) — 100 KB / 200 KB / 500 KB | VideoKare" />
+  <meta property="og:description" content="Fotoğraflarınızı sunucuya yüklemeden doğrudan tarayıcınızda hedef KB boyutuna (50 KB, 100 KB, 200 KB, 500 KB) düşürün." />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%23059669'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='21'%3EKB%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google JSON-LD (Yazılım + SSS Zengin Sonuç) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "VideoKare Fotoğraf Boyutu Küçültme (KB)",
+        "url": "https://videokare.pages.dev/fotograf-kucultme",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "description": "Fotoğrafları tarayıcı içinde otomatik olarak 50 KB, 100 KB, 200 KB veya 500 KB altına düşüren ücretsiz araç."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Fotoğrafı 100 KB veya 200 KB altına nasıl düşürebilirim?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hedef KB düğmelerinden 100 KB veya 200 KB seçip fotoğrafınızı yüklemeniz yeterlidir. Araç kaliteyi ve gerekirse çözünürlüğü otomatik ayarlayarak dosyayı belirlenen KB sınırının altına indirir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Kimlik ve vesikalık fotoğraflarım sunucuya yükleniyor mu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. Sıkıştırma işlemi tamamen kendi cihazınızın tarayıcısında gerçekleşir; hiçbir fotoğraf harici sunuculara gönderilmez veya kaydedilmez."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "e-Devlet, ÖSYM ve Kariyer Kapısı fotoğraf boyutu sınırı nedir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Resmi başvuru sistemleri genellikle JPG formatında 100 KB ile 500 KB arasında fotoğraf ister. Bu sayfada hazır 100 KB, 200 KB ve 500 KB kısayollarıyla tek tıkla uyumlu JPG çıktısı alabilirsiniz."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'] } } }
+    };
+  </script>
+
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .drop-active { border-color: #10b981 !important; background-color: rgba(16, 185, 129, 0.1) !important; }
+  </style>
+
+  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
+  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+
+  <!-- Üst Menü -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <a href="/fotograf-kucultme" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white font-extrabold text-xs shadow-lg shadow-emerald-500/20">
+          KB
+        </div>
+        <div>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-emerald-500">KB</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Hedef KB Fotoğraf Küçültücü</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <a href="/" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition" data-i18n="nav_video">Video</a>
+        <a href="/pdf" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition">PDF</a>
+        <a href="/gorsel" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition" data-i18n="nav_image">Görsel</a>
+        <a href="/qr" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-600 text-cyan-600 dark:text-cyan-300 hover:text-white border border-cyan-500/30 transition">QR</a>
+        <a href="/ses" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-pink-500/15 hover:bg-pink-600 text-pink-600 dark:text-pink-300 hover:text-white border border-pink-500/30 transition">MP3</a>
+
+        <!-- TR | EN Dil Seçici -->
+        <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
+          <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+        </div>
+
+        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+    <!-- Hero -->
+    <section class="text-center max-w-2xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span data-i18n="hero_badge">%100 Tarayıcı İçi • Vesikalık ve Kimlik Fotoğrafları Sunucuya Gitmez</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3" data-i18n="hero_title">Fotoğraf Boyutu Küçültme (KB)</h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">e-Devlet, ÖSYM, Kariyer Kapısı ve resmi başvurular için fotoğrafınızı tek tıkla 100 KB, 200 KB veya 500 KB altına düşürün.</p>
+    </section>
+
+    <!-- Ana Araç Kutusu -->
+    <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
+
+      <!-- Hedef KB Seçimi -->
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="text-xs sm:text-sm font-bold" data-i18n="label_target">1. Hedef Dosya Boyutu Seçin (Maksimum KB)</label>
+          <span class="text-xs text-emerald-500 font-semibold" id="activeTargetBadge">Hedef: ≤ 200 KB</span>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-kb="50" class="preset-kb px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">50 KB</button>
+          <button type="button" data-kb="100" class="preset-kb px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">100 KB</button>
+          <button type="button" data-kb="200" class="preset-kb px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">200 KB</button>
+          <button type="button" data-kb="500" class="preset-kb px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">500 KB</button>
+          <button type="button" data-kb="1024" class="preset-kb px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer">1 MB</button>
+
+          <div class="inline-flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400" data-i18n="label_custom">Özel:</span>
+            <input id="customKbInput" type="number" min="15" max="10000" value="200" class="w-16 bg-transparent text-xs font-bold text-right focus:outline-none" />
+            <span class="text-[11px] font-bold text-slate-500">KB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yükleme Alanı -->
+      <label id="dropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl p-8 text-center cursor-pointer transition">
+        <input id="fileInput" type="file" accept="image/*" multiple class="hidden" />
+        <div class="text-3xl mb-2">📉</div>
+        <p class="font-semibold text-sm" data-i18n="drop_title">Küçültülecek fotoğrafları sürükleyin veya seçin</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="drop_sub">JPG, PNG, WebP desteklenir • Birden fazla fotoğraf ekleyebilirsiniz</p>
+      </label>
+
+      <!-- Yeniden İşle & Temizle -->
+      <div id="actionBar" class="hidden flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+        <p id="statusText" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></p>
+        <div class="flex flex-wrap gap-2">
+          <button id="recompressBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition cursor-pointer" data-i18n="btn_recompress">Yeni Hedefe Göre Tekrar Küçült</button>
+          <button id="clearBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btn_clear">Temizle</button>
+        </div>
+      </div>
+
+      <!-- Sonuç Listesi -->
+      <div id="resultList" class="space-y-3"></div>
+    </section>
+
+    <!-- Reklam Alanı (Adsterra Native Banner) -->
+    <div id="adsterra-slot" class="my-8">
+      <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/725801b399a50db511dba451868a7cac"></script>
+      <div id="container-725801b399a50db511dba451868a7cac"></div>
+    </div>
+
+    <!-- Hızlı Kullanım Rehberi & SSS (SEO İçerik) -->
+    <section class="mt-10 grid md:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-3">
+        <h2 class="text-base font-bold" data-i18n="guide_title">Resmi Başvurular İçin Hangi KB Seçilmeli?</h2>
+        <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 list-disc pl-5">
+          <li data-i18n="guide_1"><strong>50 KB – 100 KB:</strong> Bazı üniversite kayıt sistemleri, pasaport/vize ön başvuruları ve dar limitli formlar.</li>
+          <li data-i18n="guide_2"><strong>200 KB:</strong> e-Devlet, Kariyer Kapısı, MEB ve pek çok kamu kurumu vesikalık yükleme ekranı.</li>
+          <li data-i18n="guide_3"><strong>500 KB – 1 MB:</strong> Özgeçmiş (CV), yüksek netlik gereken belge taramaları ve e-posta ekleri.</li>
+        </ul>
+        <p class="text-xs text-slate-500 dark:text-slate-400 pt-1">
+          <span data-i18n="more_img_pre">Format dönüştürme veya piksel ölçüsü (ör. 300x400) ayarlamak için</span>
+          <a href="/gorsel" class="text-emerald-500 font-semibold underline" data-i18n="more_img_link">tüm Görsel Araçları sayfasına</a>
+          <span data-i18n="more_img_post">geçebilirsiniz.</span>
+        </p>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-3">
+        <h2 class="text-base font-bold" data-i18n="faq_title">Sıkça Sorulan Sorular</h2>
+        <details class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60" open>
+          <summary class="text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="faq1_q">Fotoğraf kalitesi çok bozulur mu?</summary>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed" data-i18n="faq1_a">Algoritma önce görselin çözünürlüğünü koruyarak en yüksek mümkün JPG kalitesini arar. Yalnızca hedef KB çok küçükse boyutları orantılı biçimde kademeli küçültür.</p>
+        </details>
+        <details class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
+          <summary class="text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="faq2_q">Vesikalık veya kimlik fotoğrafım güvende mi?</summary>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed" data-i18n="faq2_a">Evet. Tüm işlem kendi telefonunuz veya bilgisayarınızın tarayıcısında gerçekleşir. Sayfa yüklendikten sonra interneti kapatsanız bile çalışmaya devam eder.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <a href="/" class="underline hover:text-indigo-500" data-i18n="nav_video">Video</a>,
+    <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>,
+    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Görsel</a>,
+    <a href="/qr" class="underline hover:text-cyan-500">QR</a>,
+    <a href="/ses" class="underline hover:text-pink-500">MP3 / Ses</a> •
+    <a href="/gizlilik" class="underline hover:text-indigo-500">Gizlilik / Privacy</a>
+  </footer>
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white bg-emerald-600"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const I18N = {
+        tr: {
+          page_title: 'Fotoğraf Boyutu Küçültme (KB) — 100 KB, 200 KB, 500 KB Yap | VideoKare',
+          brand_tagline: 'Hedef KB Fotoğraf Küçültücü',
+          nav_video: 'Video', nav_image: 'Görsel',
+          hero_badge: '%100 Tarayıcı İçi • Vesikalık ve Kimlik Fotoğrafları Sunucuya Gitmez',
+          hero_title: 'Fotoğraf Boyutu Küçültme (KB)',
+          hero_desc: 'e-Devlet, ÖSYM, Kariyer Kapısı ve resmi başvurular için fotoğrafınızı tek tıkla 100 KB, 200 KB veya 500 KB altına düşürün.',
+          label_target: '1. Hedef Dosya Boyutu Seçin (Maksimum KB)',
+          label_custom: 'Özel:',
+          drop_title: 'Küçültülecek fotoğrafları sürükleyin veya seçin',
+          drop_sub: 'JPG, PNG, WebP desteklenir • Birden fazla fotoğraf ekleyebilirsiniz',
+          btn_recompress: 'Yeni Hedefe Göre Tekrar Küçült',
+          btn_clear: 'Temizle',
+          btn_download: 'İndir (JPG)',
+          badge_target: 'Hedef',
+          working: 'Sıkıştırılıyor...',
+          done_count: 'fotoğraf hedef boyutun altına indirildi.',
+          guide_title: 'Resmi Başvurular İçin Hangi KB Seçilmeli?',
+          more_img_pre: 'Format dönüştürme veya piksel ölçüsü ayarlamak için',
+          more_img_link: 'tüm Görsel Araçları sayfasına',
+          more_img_post: 'geçebilirsiniz.',
+          faq_title: 'Sıkça Sorulan Sorular',
+          faq1_q: 'Fotoğraf kalitesi çok bozulur mu?',
+          faq1_a: 'Algoritma önce görselin çözünürlüğünü koruyarak en yüksek mümkün JPG kalitesini arar. Yalnızca hedef KB çok küçükse boyutları orantılı biçimde kademeli küçültür.',
+          faq2_q: 'Vesikalık veya kimlik fotoğrafım güvende mi?',
+          faq2_a: 'Evet. Tüm işlem kendi telefonunuz veya bilgisayarınızın tarayıcısında gerçekleşir. Sayfa yüklendikten sonra interneti kapatsanız bile çalışmaya devam eder.',
+          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
+          toast_done: 'Sıkıştırma tamamlandı!'
+        },
+        en: {
+          page_title: 'Compress Image to Exact KB (50KB, 100KB, 200KB, 500KB) | VideoKare',
+          brand_tagline: 'Exact KB Image Compressor',
+          nav_video: 'Video', nav_image: 'Image',
+          hero_badge: '100% Client-Side • ID & Passport Photos Never Leave Your Device',
+          hero_title: 'Compress Photo to Exact KB',
+          hero_desc: 'Reduce JPG, PNG or WebP images under 50 KB, 100 KB, 200 KB, or 500 KB automatically for forms, visas, and portals.',
+          label_target: '1. Choose Target File Size (Max KB)',
+          label_custom: 'Custom:',
+          drop_title: 'Drag & drop photos to compress or click to browse',
+          drop_sub: 'Supports JPG, PNG, WebP • Batch compression supported',
+          btn_recompress: 'Re-compress to New Target',
+          btn_clear: 'Clear',
+          btn_download: 'Download (JPG)',
+          badge_target: 'Target',
+          working: 'Compressing...',
+          done_count: 'photo(s) compressed under target size.',
+          guide_title: 'Which KB Size Should You Pick?',
+          more_img_pre: 'Need format conversion or exact pixel resizing? Open',
+          more_img_link: 'all Image Tools',
+          more_img_post: '.',
+          faq_title: 'Frequently Asked Questions',
+          faq1_q: 'Will my photo lose too much quality?',
+          faq1_a: 'The compressor searches for the highest possible JPEG quality at full resolution first, and only scales dimensions gently if needed to stay under your KB limit.',
+          faq2_q: 'Are my personal ID or passport photos safe?',
+          faq2_a: 'Yes. Everything runs locally inside your browser with zero server uploads. It even works offline after the page loads.',
+          footer_pre: 'VideoKare — 100% Browser-Based Free',
+          toast_done: 'Compression finished!'
+        }
+      };
+
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
+
+      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.tr[k] || k;
+      const langBtnTr = document.getElementById('langBtnTr');
+      const langBtnEn = document.getElementById('langBtnEn');
+
+      let targetKB = 200;
+      let loadedFiles = [];
+
+      function updateTargetBadge() {
+        document.getElementById('activeTargetBadge').textContent = `${t('badge_target')}: ≤ ${targetKB} KB`;
+      }
+
+      function applyLanguage(lang, persist = false) {
+        currentLang = lang === 'en' ? 'en' : 'tr';
+        if (persist) {
+          localStorage.setItem('vk_lang', currentLang);
+          localStorage.setItem('videokare_lang', currentLang);
+          localStorage.setItem('lang', currentLang);
+        }
+        document.documentElement.lang = currentLang;
+        document.title = t('page_title');
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const k = el.getAttribute('data-i18n');
+          if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
+        });
+        const activeCls = 'px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-emerald-600 text-white shadow-sm';
+        const idleCls = 'px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-slate-600 dark:text-slate-300';
+        langBtnTr.className = currentLang === 'tr' ? activeCls : idleCls;
+        langBtnEn.className = currentLang === 'en' ? activeCls : idleCls;
+        updateTargetBadge();
+      }
+
+      langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
+      langBtnEn.addEventListener('click', () => applyLanguage('en', true));
+
+      // Tema
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const syncTheme = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
+      syncTheme();
+      themeBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        syncTheme();
+      });
+
+      let toastTimer;
+      function toast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2500);
+      }
+
+      function formatBytes(b) {
+        if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+        return (b / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      // Preset KB butonları
+      const presetBtns = document.querySelectorAll('.preset-kb');
+      const customKbInput = document.getElementById('customKbInput');
+
+      function setTargetKB(kb) {
+        targetKB = Math.max(15, Math.min(10000, parseInt(kb, 10) || 200));
+        customKbInput.value = targetKB;
+        presetBtns.forEach(btn => {
+          const active = parseInt(btn.dataset.kb, 10) === targetKB;
+          btn.className = active
+            ? 'preset-kb px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-emerald-600 text-white border-emerald-500 shadow-md shadow-emerald-600/20'
+            : 'preset-kb px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer bg-slate-100 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-emerald-500';
+        });
+        updateTargetBadge();
+      }
+
+      presetBtns.forEach(btn => btn.addEventListener('click', () => setTargetKB(btn.dataset.kb)));
+      customKbInput.addEventListener('input', () => setTargetKB(customKbInput.value));
+      setTargetKB(200);
+
+      function loadImage(file) {
+        return new Promise((resolve, reject) => {
+          const url = URL.createObjectURL(file);
+          const img = new Image();
+          img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(); };
+          img.src = url;
+        });
+      }
+
+      function canvasToBlob(canvas, quality) {
+        return new Promise(resolve => canvas.toBlob(blob => resolve(blob), 'image/jpeg', quality));
+      }
+
+      async function compressToTarget(file, maxKb) {
+        const targetBytes = maxKb * 1024;
+        const img = await loadImage(file);
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+
+        let scale = 1;
+        const maxInitSide = 2600;
+        if (Math.max(img.naturalWidth, img.naturalHeight) > maxInitSide) {
+          scale = maxInitSide / Math.max(img.naturalWidth, img.naturalHeight);
+        }
+
+        let bestBlob = null;
+        let finalW = img.naturalWidth;
+        let finalH = img.naturalHeight;
+
+        for (let pass = 0; pass < 7; pass++) {
+          const w = Math.max(160, Math.round(img.naturalWidth * scale));
+          const h = Math.max(160, Math.round(img.naturalHeight * scale));
+          canvas.width = w;
+          canvas.height = h;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+
+          // Önce yüksek kaliteyi dene
+          let highBlob = await canvasToBlob(canvas, 0.94);
+          if (highBlob && highBlob.size <= targetBytes) {
+            bestBlob = highBlob; finalW = w; finalH = h;
+            break;
+          }
+
+          // İkili arama ile en yüksek uygun kaliteyi bul
+          let low = 0.22, high = 0.92;
+          let passBest = null;
+          for (let i = 0; i < 6; i++) {
+            const mid = (low + high) / 2;
+            const b = await canvasToBlob(canvas, mid);
+            if (b && b.size <= targetBytes) {
+              passBest = b;
+              low = mid;
+            } else {
+              high = mid;
+            }
+          }
+
+          if (passBest) {
+            bestBlob = passBest; finalW = w; finalH = h;
+            break;
+          }
+
+          // Hâlâ büyükse çözünürlüğü kademeli düşür
+          bestBlob = await canvasToBlob(canvas, 0.22);
+          finalW = w; finalH = h;
+          scale *= 0.76;
+        }
+
+        return { blob: bestBlob, width: finalW, height: finalH };
+      }
+
+      const resultList = document.getElementById('resultList');
+      const actionBar = document.getElementById('actionBar');
+      const statusText = document.getElementById('statusText');
+
+      async function processAll() {
+        if (!loadedFiles.length) return;
+        actionBar.classList.remove('hidden');
+        statusText.textContent = t('working');
+        resultList.innerHTML = '';
+
+        for (const file of loadedFiles) {
+          try {
+            const { blob, width, height } = await compressToTarget(file, targetKB);
+            const url = URL.createObjectURL(blob);
+            const savedPct = Math.max(0, Math.round((1 - blob.size / file.size) * 100));
+            const baseName = file.name.replace(/\.[^/.]+$/, '');
+            const outName = `${baseName}-${targetKB}kb.jpg`;
+
+            const card = document.createElement('div');
+            card.className = 'flex flex-wrap sm:flex-nowrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700';
+            card.innerHTML = `
+              <div class="flex items-center gap-3 min-w-0">
+                <img src="${url}" alt="${baseName}" class="w-12 h-12 rounded-xl object-cover border border-slate-300 dark:border-slate-700 shrink-0" />
+                <div class="min-w-0">
+                  <p class="text-xs sm:text-sm font-bold truncate">${file.name}</p>
+                  <p class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+                    ${formatBytes(file.size)} → <strong class="text-emerald-500">${formatBytes(blob.size)}</strong>
+                    • ${width}×${height}px ${savedPct > 0 ? `• -${savedPct}%` : ''}
+                  </p>
+                </div>
+              </div>
+              <a href="${url}" download="${outName}" class="px-4 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shrink-0 transition">
+                ${t('btn_download')}
+              </a>
+            `;
+            resultList.appendChild(card);
+          } catch {}
+        }
+
+        statusText.textContent = `${loadedFiles.length} ${t('done_count')}`;
+        toast(t('toast_done'));
+      }
+
+      const fileInput = document.getElementById('fileInput');
+      const dropZone = document.getElementById('dropZone');
+
+      function handleFiles(files) {
+        const imgs = Array.from(files).filter(f => f.type.startsWith('image/'));
+        if (!imgs.length) return;
+        loadedFiles = imgs;
+        processAll();
+      }
+
+      fileInput.addEventListener('change', e => { handleFiles(e.target.files); fileInput.value = ''; });
+      ['dragenter', 'dragover'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.add('drop-active'); }));
+      ['dragleave', 'drop'].forEach(ev => dropZone.addEventListener(ev, e => { e.preventDefault(); dropZone.classList.remove('drop-active'); }));
+      dropZone.addEventListener('drop', e => handleFiles(e.dataTransfer.files));
+
+      document.getElementById('recompressBtn').onclick = processAll;
+      document.getElementById('clearBtn').onclick = () => {
+        loadedFiles = [];
+        resultList.innerHTML = '';
+        actionBar.classList.add('hidden');
+      };
+
+      applyLanguage(currentLang, false);
+    });
+  </script>
+</body>
+</html>
