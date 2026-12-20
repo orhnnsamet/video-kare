@@ -13,9 +13,10 @@
   <meta property="og:title" content="VideoKare Görsel — %100 Tarayıcı İçi Ücretsiz Görsel Araçları" />
   <meta property="og:description" content="Fotoğraflarınız cihazınızdan çıkmadan boyut küçültün, WebP/PNG/JPG formatlarını dönüştürün ve tek tıkla boyutlandırın." />
   <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VideoKare Görsel — Ücretsiz Resim Sıkıştırma ve Dönüştürme" />
-  <meta name="twitter:description" content="Görsel Sıkıştır, Format Dönüştür (WebP/PNG/JPG) ve Boyutlandır araçları tek sayfada, ücretsiz ve gizli." />
+  <meta name="twitter:title" content="VideoKare — Free Image Compressor, Converter & Resizer" />
+  <meta name="twitter:description" content="Compress images, convert WebP/PNG/JPG and resize photos 100% locally in your browser." />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='20'%3EIMG%3C/text%3E%3C/svg%3E" />
@@ -27,34 +28,26 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "VideoKare Görsel Araçları",
+        "name": "VideoKare Image Tools — Görsel Araçları",
         "url": "https://videokare.pages.dev/gorsel",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
         "offers": {
           "@type": "Offer",
           "price": "0",
-          "priceCurrency": "TRY"
+          "priceCurrency": "USD"
         },
-        "description": "Dosyalar cihazınızdan çıkmadan tarayıcı içinde ücretsiz fotoğraf boyutu küçültme, resim sıkıştırma, WebP/PNG/JPG format dönüştürme ve piksel boyutlandırma uygulaması."
+        "description": "Free 100% client-side image compressor, WebP/PNG/JPG converter, and photo resizer. Dosyalar cihazınızdan çıkmadan ücretsiz resim sıkıştırma, format dönüştürme ve boyutlandırma."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Fotoğraflarım herhangi bir sunucuya yükleniyor mu?",
+            "name": "Fotoğraflarım herhangi bir sunucuya yükleniyor mu? / Are my photos uploaded to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hayır. Tüm sıkıştırma, format dönüştürme ve boyutlandırma işlemleri tarayıcınızın kendi grafik motorunda yapılır. Fotoğraflarınız cihazınızdan çıkmaz."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Fotoğraf boyutunu MB'dan KB'a nasıl düşürebilirim?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "Görsel Sıkıştır sekmesine fotoğrafınızı yükleyin, kalite kaydırıcısını %65-%80 arasına çekin ve gerekirse maksimum genişlik seçip dönüştürün. Başvuru ve e-Devlet yüklemeleri için saniyeler içinde küçük boyutlu görsel elde edersiniz."
+              "text": "Hayır. Tüm sıkıştırma, format dönüştürme ve boyutlandırma işlemleri tarayıcınızın kendi grafik motorunda yapılır. No files ever leave your device."
             }
           },
           {
@@ -62,7 +55,7 @@
             "name": "Birden fazla WebP dosyasını aynı anda JPG yapabilir miyim?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Evet. Format Dönüştür sekmesine birden fazla WebP, PNG veya JPG dosyası sürükleyip hedef formatı seçerek hepsini tek seferde dönüştürebilir ve ZIP olarak indirebilirsiniz."
+              "text": "Evet. Format Dönüştür sekmesine birden fazla WebP, PNG veya JPG dosyası sürükleyip hepsini tek seferde dönüştürebilir ve ZIP olarak indirebilirsiniz."
             }
           }
         ]
@@ -98,6 +91,7 @@
     html, body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
     .drop-active { border-color: #10b981 !important; background-color: rgba(16, 185, 129, 0.1) !important; }
   </style>
+
   <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
   <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -119,27 +113,36 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- Üst Menü -->
+  <!-- Üst Menü (Mobil Uyumlu) -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
-      <a href="/gorsel" class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-500 flex items-center justify-center text-white font-extrabold text-xs shadow-lg shadow-emerald-500/20">
+    <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <a href="/gorsel" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-indigo-500 flex items-center justify-center text-white font-extrabold text-[11px] sm:text-xs shadow-lg shadow-emerald-500/20">
           IMG
         </div>
         <div>
-          <span class="font-extrabold text-base tracking-tight block leading-none">VideoKare <span class="text-emerald-500">Görsel</span></span>
-          <span class="text-[11px] text-slate-500 dark:text-slate-400">Tarayıcı İçi Resim Araçları</span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-emerald-500" data-i18n="brand_sub">Görsel</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Tarayıcı İçi Resim Araçları</span>
         </div>
       </a>
 
-      <div class="flex items-center gap-1.5 sm:gap-2">
-        <a href="/" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
-          🎬 Video & MP3
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <a href="/" class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          <span class="hidden sm:inline">🎬</span>
+          <span data-i18n="nav_video">Video</span>
         </a>
-        <a href="/pdf" class="px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition">
-          📄 PDF
+        <a href="/pdf" class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition">
+          <span class="hidden sm:inline">📄</span>
+          <span>PDF</span>
         </a>
-        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">
+
+        <!-- TR | EN Dil Seçici -->
+        <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
+          <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+        </div>
+
+        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">
           🌙
         </button>
       </div>
@@ -152,12 +155,12 @@
     <section class="text-center max-w-2xl mx-auto mb-8">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-4">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        %100 Tarayıcı İçi • Fotoğraflarınız Cihazınızdan Çıkmaz
+        <span data-i18n="hero_badge">%100 Tarayıcı İçi • Fotoğraflarınız Cihazınızdan Çıkmaz</span>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3" data-i18n="hero_title">
         Ücretsiz Görsel Sıkıştırma ve Dönüştürme
       </h1>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">
         Sunucuya yükleme yok, kalite kaybını siz belirleyin. Fotoğraf boyutunu KB'a düşürün, WebP/PNG/JPG çevirin veya hazır ölçülerle boyutlandırın.
       </p>
     </section>
@@ -166,33 +169,33 @@
     <div class="grid grid-cols-3 gap-3 mb-6">
       <button type="button" data-tab="compress" class="img-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-emerald-500/15 text-emerald-500 text-lg font-bold">🗜️</span>
-        <span class="text-xs sm:text-sm font-bold">Görsel Sıkıştır</span>
-        <span class="text-[11px] opacity-70 mt-0.5">MB → KB Küçült</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_compress">Görsel Sıkıştır</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="tab_compress_sub">MB → KB Küçült</span>
       </button>
 
       <button type="button" data-tab="convert" class="img-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-indigo-500/15 text-indigo-500 text-lg font-bold">🔄</span>
-        <span class="text-xs sm:text-sm font-bold">Format Dönüştür</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_convert">Format Dönüştür</span>
         <span class="text-[11px] opacity-70 mt-0.5">WebP / PNG / JPG</span>
       </button>
 
       <button type="button" data-tab="resize" class="img-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-amber-500/15 text-amber-500 text-lg font-bold">📐</span>
-        <span class="text-xs sm:text-sm font-bold">Boyutlandır</span>
-        <span class="text-[11px] opacity-70 mt-0.5">Piksel & Hazır Ölçü</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_resize">Boyutlandır</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="tab_resize_sub">Piksel & Hazır Ölçü</span>
       </button>
     </div>
 
     <!-- ARAÇ 1: GÖRSEL SIKIŞTIR -->
     <section id="panel-compress" class="tool-panel bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1">Fotoğraf Boyutu Küçültme (Toplu Sıkıştırma)</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">e-Devlet, başvuru formları veya web siteleri için fotoğraflarınızı hızla küçültün.</p>
+      <h2 class="text-lg font-bold mb-1" data-i18n="comp_title">Fotoğraf Boyutu Küçültme (Toplu Sıkıştırma)</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="comp_desc">e-Devlet, başvuru formları veya web siteleri için fotoğraflarınızı hızla küçültün.</p>
 
       <label id="compDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="compInput" type="file" accept="image/*" multiple class="hidden" />
         <div class="text-3xl mb-2">🗜️</div>
-        <p class="font-semibold text-sm">Sıkıştırılacak görselleri sürükleyin veya seçin</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">JPG, PNG, WebP desteklenir — toplu işlem yapabilirsiniz</p>
+        <p class="font-semibold text-sm" data-i18n="comp_drop_title">Sıkıştırılacak görselleri sürükleyin veya seçin</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="comp_drop_sub">JPG, PNG, WebP desteklenir — toplu işlem yapabilirsiniz</p>
       </label>
 
       <div id="compControls" class="hidden mt-6 space-y-4">
@@ -200,27 +203,27 @@
           <div class="grid sm:grid-cols-3 gap-4 items-center">
             <div>
               <div class="flex justify-between text-xs font-semibold mb-1.5">
-                <span>Kalite</span>
+                <span data-i18n="label_quality">Kalite</span>
                 <span id="compQualityVal" class="text-emerald-500">75%</span>
               </div>
               <input id="compQuality" type="range" min="10" max="95" value="75" class="w-full accent-emerald-500 cursor-pointer" />
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1.5">Maksimum Genişlik</label>
+              <label class="block text-xs font-semibold mb-1.5" data-i18n="label_max_width">Maksimum Genişlik</label>
               <select id="compMaxWidth" class="w-full text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
-                <option value="0">Orijinal Boyutu Koru</option>
-                <option value="1920">En fazla 1920px (Full HD)</option>
-                <option value="1280">En fazla 1280px (Web)</option>
-                <option value="800">En fazla 800px (Küçük / Form)</option>
+                <option value="0" data-i18n="opt_orig_size">Orijinal Boyutu Koru</option>
+                <option value="1920" data-i18n="opt_1920">En fazla 1920px (Full HD)</option>
+                <option value="1280" data-i18n="opt_1280">En fazla 1280px (Web)</option>
+                <option value="800" data-i18n="opt_800">En fazla 800px (Küçük / Form)</option>
               </select>
             </div>
 
             <div>
-              <label class="block text-xs font-semibold mb-1.5">Çıktı Formatı</label>
+              <label class="block text-xs font-semibold mb-1.5" data-i18n="label_output_fmt">Çıktı Formatı</label>
               <select id="compFormat" class="w-full text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
-                <option value="image/jpeg">JPG (En Yaygın)</option>
-                <option value="image/webp">WebP (En Küçük Boyut)</option>
+                <option value="image/jpeg" data-i18n="opt_jpg_common">JPG (En Yaygın)</option>
+                <option value="image/webp" data-i18n="opt_webp_small">WebP (En Küçük Boyut)</option>
               </select>
             </div>
           </div>
@@ -228,9 +231,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-700/70">
             <span id="compSummary" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></span>
             <div class="flex flex-wrap items-center gap-2">
-              <button id="compClearBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">Temizle</button>
-              <button id="compRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">Sıkıştır</button>
-              <button id="compZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">Tümünü ZIP İndir</button>
+              <button id="compClearBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition" data-i18n="btn_clear">Temizle</button>
+              <button id="compRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition" data-i18n="btn_compress">Sıkıştır</button>
+              <button id="compZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition" data-i18n="btn_zip_all">Tümünü ZIP İndir</button>
             </div>
           </div>
         </div>
@@ -241,48 +244,48 @@
 
     <!-- ARAÇ 2: FORMAT DÖNÜŞTÜR -->
     <section id="panel-convert" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1">Görsel Format Dönüştürücü (WebP ↔ PNG ↔ JPG)</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">WebP dosyalarını saniyeler içinde JPG veya PNG'ye, PNG'leri hafif WebP veya JPG'ye çevirin.</p>
+      <h2 class="text-lg font-bold mb-1" data-i18n="conv_title">Görsel Format Dönüştürücü (WebP ↔ PNG ↔ JPG)</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="conv_desc">WebP dosyalarını saniyeler içinde JPG veya PNG'ye, PNG'leri hafif WebP veya JPG'ye çevirin.</p>
 
       <label id="convDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="convInput" type="file" accept="image/*" multiple class="hidden" />
         <div class="text-3xl mb-2">🔄</div>
-        <p class="font-semibold text-sm">Dönüştürülecek resimleri sürükleyin veya seçin</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">WebP, PNG, JPG, GIF, BMP, SVG — birden fazla dosya ekleyebilirsiniz</p>
+        <p class="font-semibold text-sm" data-i18n="conv_drop_title">Dönüştürülecek resimleri sürükleyin veya seçin</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="conv_drop_sub">WebP, PNG, JPG, GIF, BMP, SVG — birden fazla dosya ekleyebilirsiniz</p>
       </label>
 
       <div id="convControls" class="hidden mt-6 space-y-4">
         <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3">
             <div>
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400">Hedef Format</label>
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_target_fmt">Hedef Format</label>
               <select id="convFormat" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">
                 <option value="image/jpeg">JPG (.jpg)</option>
-                <option value="image/png">PNG (.png — Şeffaf)</option>
-                <option value="image/webp">WebP (.webp — Modern)</option>
+                <option value="image/png" data-i18n="opt_png_trans">PNG (.png — Şeffaf)</option>
+                <option value="image/webp" data-i18n="opt_webp_mod">WebP (.webp — Modern)</option>
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400">Kalite (JPG/WebP)</label>
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_conv_quality">Kalite (JPG/WebP)</label>
               <select id="convQuality" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
-                <option value="0.92">Yüksek (%92)</option>
-                <option value="0.80">Dengeli (%80)</option>
-                <option value="0.65">Hafif (%65)</option>
+                <option value="0.92" data-i18n="opt_q_high">Yüksek (%92)</option>
+                <option value="0.80" data-i18n="opt_q_bal">Dengeli (%80)</option>
+                <option value="0.65" data-i18n="opt_q_light">Hafif (%65)</option>
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400">JPG Arka Plan</label>
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_jpg_bg">JPG Arka Plan</label>
               <select id="convBg" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
-                <option value="#ffffff">Beyaz</option>
-                <option value="#000000">Siyah</option>
+                <option value="#ffffff" data-i18n="opt_white">Beyaz</option>
+                <option value="#000000" data-i18n="opt_black">Siyah</option>
               </select>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="convClearBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">Temizle</button>
-            <button id="convRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition">Dönüştür</button>
-            <button id="convZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition">Tümünü ZIP İndir</button>
+            <button id="convClearBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition" data-i18n="btn_clear">Temizle</button>
+            <button id="convRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition" data-i18n="btn_convert">Dönüştür</button>
+            <button id="convZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white transition" data-i18n="btn_zip_all">Tümünü ZIP İndir</button>
           </div>
         </div>
 
@@ -292,25 +295,24 @@
 
     <!-- ARAÇ 3: BOYUTLANDIR & HAZIR ÖLÇÜLER -->
     <section id="panel-resize" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1">Görsel Boyutlandır ve Hazır Ölçüye Uyarla</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">Özel piksel değeri girin veya Instagram, YouTube kapak ve vesikalık ölçülerine tek tıkla uyarlayın.</p>
+      <h2 class="text-lg font-bold mb-1" data-i18n="res_title">Görsel Boyutlandır ve Hazır Ölçüye Uyarla</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="res_desc">Özel piksel değeri girin veya Instagram, YouTube kapak ve vesikalık ölçülerine tek tıkla uyarlayın.</p>
 
       <label id="resDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-amber-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="resInput" type="file" accept="image/*" class="hidden" />
         <div class="text-3xl mb-2">📐</div>
-        <p class="font-semibold text-sm">Boyutlandırılacak fotoğrafı seçin veya sürükleyin</p>
-        <p id="resFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tek görsel — canlı önizleme ile anında boyutlandırma</p>
+        <p class="font-semibold text-sm" data-i18n="res_drop_title">Boyutlandırılacak fotoğrafı seçin veya sürükleyin</p>
+        <p id="resFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="res_drop_sub">Tek görsel — canlı önizleme ile anında boyutlandırma</p>
       </label>
 
       <div id="resControls" class="hidden mt-6 space-y-5">
-        <!-- Hazır Ölçüler -->
         <div>
-          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2">Hızlı Hazır Ölçüler (Orantılı Kırpar):</p>
+          <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-2" data-i18n="res_presets_label">Hızlı Hazır Ölçüler (Orantılı Kırpar):</p>
           <div class="flex flex-wrap gap-2">
-            <button type="button" data-preset="1080x1080" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">Instagram Kare (1080×1080)</button>
-            <button type="button" data-preset="1080x1920" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">Hikaye / Reels (1080×1920)</button>
-            <button type="button" data-preset="1280x720" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">YouTube Kapak (1280×720)</button>
-            <button type="button" data-preset="600x800" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">Vesikalık (600×800)</button>
+            <button type="button" data-preset="1080x1080" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" data-i18n="pre_ig_sq">Instagram Kare (1080×1080)</button>
+            <button type="button" data-preset="1080x1920" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" data-i18n="pre_story">Hikaye / Reels (1080×1920)</button>
+            <button type="button" data-preset="1280x720" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" data-i18n="pre_yt">YouTube Kapak (1280×720)</button>
+            <button type="button" data-preset="600x800" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition" data-i18n="pre_id">Vesikalık (600×800)</button>
             <button type="button" data-preset="1920x1080" class="preset-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-amber-500 hover:text-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 transition">Full HD (1920×1080)</button>
           </div>
         </div>
@@ -319,31 +321,31 @@
           <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70 space-y-4">
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label for="resW" class="block text-xs font-semibold mb-1">Genişlik (px)</label>
+                <label for="resW" class="block text-xs font-semibold mb-1" data-i18n="label_width">Genişlik (px)</label>
                 <input id="resW" type="number" min="16" max="8000" class="w-full text-sm font-semibold px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
               </div>
               <div>
-                <label for="resH" class="block text-xs font-semibold mb-1">Yükseklik (px)</label>
+                <label for="resH" class="block text-xs font-semibold mb-1" data-i18n="label_height">Yükseklik (px)</label>
                 <input id="resH" type="number" min="16" max="8000" class="w-full text-sm font-semibold px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
               </div>
             </div>
 
             <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer">
               <input id="resLock" type="checkbox" checked class="rounded accent-amber-500" />
-              <span>En-Boy Oranını Koru</span>
+              <span data-i18n="label_lock_ratio">En-Boy Oranını Koru</span>
             </label>
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold mb-1">Sığdırma Modu</label>
+                <label class="block text-xs font-semibold mb-1" data-i18n="label_fit_mode">Sığdırma Modu</label>
                 <select id="resFit" class="w-full text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
-                  <option value="cover">Ortadan Kırp (Bozmadan Doldur)</option>
-                  <option value="contain">Tam Sığdır (Kenarlıklı)</option>
-                  <option value="stretch">Tam Boyuta Esnet</option>
+                  <option value="cover" data-i18n="opt_cover">Ortadan Kırp (Bozmadan Doldur)</option>
+                  <option value="contain" data-i18n="opt_contain">Tam Sığdır (Kenarlıklı)</option>
+                  <option value="stretch" data-i18n="opt_stretch">Tam Boyuta Esnet</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold mb-1">Çıktı Formatı</label>
+                <label class="block text-xs font-semibold mb-1" data-i18n="label_output_fmt">Çıktı Formatı</label>
                 <select id="resFormat" class="w-full text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
                   <option value="image/jpeg">JPG</option>
                   <option value="image/png">PNG</option>
@@ -352,7 +354,7 @@
               </div>
             </div>
 
-            <button id="resDownloadBtn" type="button" class="w-full py-2.5 rounded-xl text-sm font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-600/20 transition">
+            <button id="resDownloadBtn" type="button" class="w-full py-2.5 rounded-xl text-sm font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-600/20 transition" data-i18n="btn_res_dl">
               Boyutlandırılmış Görseli İndir
             </button>
           </div>
@@ -372,34 +374,40 @@
       <div id="container-725801b399a50db511dba451868a7cac"></div>
     </div>
 
-    <!-- Yasal SEO Bilgilendirme ve SSS -->
+    <!-- SEO Bilgilendirme ve SSS -->
     <section class="mt-12 grid md:grid-cols-2 gap-6">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
-        <h2 class="text-base font-bold mb-3">Neden VideoKare Görsel Araçları?</h2>
-        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
-          Kişisel fotoğraflarınızı, vesikalık görsellerinizi veya belge taramalarınızı bilinmeyen sunuculara göndermenize gerek yok. VideoKare Görsel, modern tarayıcı motoruyla <strong>resim sıkıştırma, WebP JPG çevirme ve fotoğraf boyutlandırma</strong> işlemlerini doğrudan cihazınızda yapar.
+        <h2 class="text-base font-bold mb-3" data-i18n="why_title">Neden VideoKare Görsel Araçları?</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3" data-i18n="why_desc">
+          Kişisel fotoğraflarınızı, vesikalık görsellerinizi veya belge taramalarınızı bilinmeyen sunuculara göndermenize gerek yok. VideoKare Görsel, modern tarayıcı motoruyla resim sıkıştırma, WebP JPG çevirme ve fotoğraf boyutlandırma işlemlerini doğrudan cihazınızda yapar.
         </p>
         <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-5">
-          <li>Yüksek boyutlu telefon fotoğraflarını saniyeler içinde KB seviyesine indirir.</li>
-          <li>Toplu dönüştürme yapıp tek tıkla ZIP arşivi olarak indirebilirsiniz.</li>
-          <li>Üyelik, günlük sınır veya filigran yoktur.</li>
+          <li data-i18n="why_li1">Yüksek boyutlu telefon fotoğraflarını saniyeler içinde KB seviyesine indirir.</li>
+          <li data-i18n="why_li2">Toplu dönüştürme yapıp tek tıkla ZIP arşivi olarak indirebilirsiniz.</li>
+          <li data-i18n="why_li3">Üyelik, günlük sınır veya filigran yoktur.</li>
         </ul>
       </div>
 
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
-        <h2 class="text-base font-bold mb-3">Sık Sorulan Sorular</h2>
+        <h2 class="text-base font-bold mb-3" data-i18n="faq_title">Sık Sorulan Sorular</h2>
         <div class="space-y-3 text-xs sm:text-sm">
           <div>
-            <h3 class="font-semibold text-slate-800 dark:text-slate-200">Resim sıkıştırırken kalite çok bozulur mu?</h3>
-            <p class="text-slate-600 dark:text-slate-400 mt-0.5">%70–%80 kalite ayarı insan gözüyle fark edilmeyecek düzeyde netlik korurken dosya boyutunu çoğu fotoğrafta %50–%80 oranında küçültür.</p>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q1">Resim sıkıştırırken kalite çok bozulur mu?</h3>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="faq_a1">%70–%80 kalite ayarı insan gözüyle fark edilmeyecek düzeyde netlik korurken dosya boyutunu çoğu fotoğrafta %50–%80 oranında küçültür.</p>
           </div>
           <div>
-            <h3 class="font-semibold text-slate-800 dark:text-slate-200">PNG'yi JPG yapınca şeffaf arka plan ne olur?</h3>
-            <p class="text-slate-600 dark:text-slate-400 mt-0.5">JPG şeffaflık desteklemediği için arka plan seçtiğiniz beyaz veya siyah renkle temiz şekilde doldurulur. Şeffaflığı korumak için PNG veya WebP seçebilirsiniz.</p>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q2">PNG'yi JPG yapınca şeffaf arka plan ne olur?</h3>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="faq_a2">JPG şeffaflık desteklemediği için arka plan seçtiğiniz beyaz veya siyah renkle temiz şekilde doldurulur. Şeffaflığı korumak için PNG veya WebP seçebilirsiniz.</p>
           </div>
           <div>
-            <h3 class="font-semibold text-slate-800 dark:text-slate-200">Diğer araçlara nereden ulaşabilirim?</h3>
-            <p class="text-slate-600 dark:text-slate-400 mt-0.5">Üst menüden <a href="/" class="text-emerald-500 underline">Video & MP3 Araçları</a> ve <a href="/pdf" class="text-indigo-500 underline">PDF Araçları</a> sayfalarına tek tıkla geçebilirsiniz.</p>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q3">Diğer araçlara nereden ulaşabilirim?</h3>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5">
+              <span data-i18n="faq_a3_pre">Üst menüden</span>
+              <a href="/" class="text-emerald-500 underline" data-i18n="link_video_tools">Video & MP3 Araçları</a>
+              <span data-i18n="faq_a3_and">ve</span>
+              <a href="/pdf" class="text-indigo-500 underline" data-i18n="link_pdf_tools">PDF Araçları</a>
+              <span data-i18n="faq_a3_post">sayfalarına tek tıkla geçebilirsiniz.</span>
+            </p>
           </div>
         </div>
       </div>
@@ -408,7 +416,12 @@
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    VideoKare — %100 Tarayıcı İçi Ücretsiz <a href="/" class="underline hover:text-emerald-500">Video</a>, <a href="/pdf" class="underline hover:text-indigo-500">PDF</a> ve <a href="/gorsel" class="underline hover:text-emerald-500">Görsel</a> Araçları
+    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <a href="/" class="underline hover:text-emerald-500" data-i18n="footer_video">Video</a>,
+    <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>
+    <span data-i18n="faq_a3_and">ve</span>
+    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="footer_image">Görsel</a>
+    <span data-i18n="footer_post">Araçları</span>
   </footer>
 
   <!-- Bildirim (Toast) -->
@@ -416,6 +429,243 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
+      /* ========== ÇİFT DİL SÖZLÜĞÜ (TR / EN) ========== */
+      const I18N = {
+        tr: {
+          page_title: 'VideoKare Görsel — Ücretsiz Resim Sıkıştır, WebP/PNG/JPG Çevir ve Boyutlandır',
+          page_desc: "Program indirmeden ve sunucuya yüklemeden ücretsiz fotoğraf boyutu küçültme, resim sıkıştırma, WebP'yi JPG/PNG'ye çevirme ve boyutlandırma araçları. %100 tarayıcı içi.",
+          brand_sub: 'Görsel',
+          brand_tagline: 'Tarayıcı İçi Resim Araçları',
+          nav_video: 'Video',
+          hero_badge: '%100 Tarayıcı İçi • Fotoğraflarınız Cihazınızdan Çıkmaz',
+          hero_title: 'Ücretsiz Görsel Sıkıştırma ve Dönüştürme',
+          hero_desc: "Sunucuya yükleme yok, kalite kaybını siz belirleyin. Fotoğraf boyutunu KB'a düşürün, WebP/PNG/JPG çevirin veya hazır ölçülerle boyutlandırın.",
+          tab_compress: 'Görsel Sıkıştır',
+          tab_compress_sub: 'MB → KB Küçült',
+          tab_convert: 'Format Dönüştür',
+          tab_resize: 'Boyutlandır',
+          tab_resize_sub: 'Piksel & Hazır Ölçü',
+          comp_title: 'Fotoğraf Boyutu Küçültme (Toplu Sıkıştırma)',
+          comp_desc: 'e-Devlet, başvuru formları veya web siteleri için fotoğraflarınızı hızla küçültün.',
+          comp_drop_title: 'Sıkıştırılacak görselleri sürükleyin veya seçin',
+          comp_drop_sub: 'JPG, PNG, WebP desteklenir — toplu işlem yapabilirsiniz',
+          label_quality: 'Kalite',
+          label_max_width: 'Maksimum Genişlik',
+          opt_orig_size: 'Orijinal Boyutu Koru',
+          opt_1920: 'En fazla 1920px (Full HD)',
+          opt_1280: 'En fazla 1280px (Web)',
+          opt_800: 'En fazla 800px (Küçük / Form)',
+          label_output_fmt: 'Çıktı Formatı',
+          opt_jpg_common: 'JPG (En Yaygın)',
+          opt_webp_small: 'WebP (En Küçük Boyut)',
+          btn_clear: 'Temizle',
+          btn_compress: 'Sıkıştır',
+          btn_zip_all: 'Tümünü ZIP İndir',
+          btn_download: 'İndir',
+          conv_title: 'Görsel Format Dönüştürücü (WebP ↔ PNG ↔ JPG)',
+          conv_desc: "WebP dosyalarını saniyeler içinde JPG veya PNG'ye, PNG'leri hafif WebP veya JPG'ye çevirin.",
+          conv_drop_title: 'Dönüştürülecek resimleri sürükleyin veya seçin',
+          conv_drop_sub: 'WebP, PNG, JPG, GIF, BMP, SVG — birden fazla dosya ekleyebilirsiniz',
+          label_target_fmt: 'Hedef Format',
+          opt_png_trans: 'PNG (.png — Şeffaf)',
+          opt_webp_mod: 'WebP (.webp — Modern)',
+          label_conv_quality: 'Kalite (JPG/WebP)',
+          opt_q_high: 'Yüksek (%92)',
+          opt_q_bal: 'Dengeli (%80)',
+          opt_q_light: 'Hafif (%65)',
+          label_jpg_bg: 'JPG Arka Plan',
+          opt_white: 'Beyaz',
+          opt_black: 'Siyah',
+          btn_convert: 'Dönüştür',
+          res_title: 'Görsel Boyutlandır ve Hazır Ölçüye Uyarla',
+          res_desc: 'Özel piksel değeri girin veya Instagram, YouTube kapak ve vesikalık ölçülerine tek tıkla uyarlayın.',
+          res_drop_title: 'Boyutlandırılacak fotoğrafı seçin veya sürükleyin',
+          res_drop_sub: 'Tek görsel — canlı önizleme ile anında boyutlandırma',
+          res_presets_label: 'Hızlı Hazır Ölçüler (Orantılı Kırpar):',
+          pre_ig_sq: 'Instagram Kare (1080×1080)',
+          pre_story: 'Hikaye / Reels (1080×1920)',
+          pre_yt: 'YouTube Kapak (1280×720)',
+          pre_id: 'Vesikalık (600×800)',
+          label_width: 'Genişlik (px)',
+          label_height: 'Yükseklik (px)',
+          label_lock_ratio: 'En-Boy Oranını Koru',
+          label_fit_mode: 'Sığdırma Modu',
+          opt_cover: 'Ortadan Kırp (Bozmadan Doldur)',
+          opt_contain: 'Tam Sığdır (Kenarlıklı)',
+          opt_stretch: 'Tam Boyuta Esnet',
+          btn_res_dl: 'Boyutlandırılmış Görseli İndir',
+          why_title: 'Neden VideoKare Görsel Araçları?',
+          why_desc: 'Kişisel fotoğraflarınızı, vesikalık görsellerinizi veya belge taramalarınızı bilinmeyen sunuculara göndermenize gerek yok. VideoKare Görsel, modern tarayıcı motoruyla resim sıkıştırma, WebP JPG çevirme ve fotoğraf boyutlandırma işlemlerini doğrudan cihazınızda yapar.',
+          why_li1: 'Yüksek boyutlu telefon fotoğraflarını saniyeler içinde KB seviyesine indirir.',
+          why_li2: 'Toplu dönüştürme yapıp tek tıkla ZIP arşivi olarak indirebilirsiniz.',
+          why_li3: 'Üyelik, günlük sınır veya filigran yoktur.',
+          faq_title: 'Sık Sorulan Sorular',
+          faq_q1: 'Resim sıkıştırırken kalite çok bozulur mu?',
+          faq_a1: '%70–%80 kalite ayarı insan gözüyle fark edilmeyecek düzeyde netlik korurken dosya boyutunu çoğu fotoğrafta %50–%80 oranında küçültür.',
+          faq_q2: "PNG'yi JPG yapınca şeffaf arka plan ne olur?",
+          faq_a2: 'JPG şeffaflık desteklemediği için arka plan seçtiğiniz beyaz veya siyah renkle temiz şekilde doldurulur. Şeffaflığı korumak için PNG veya WebP seçebilirsiniz.',
+          faq_q3: 'Diğer araçlara nereden ulaşabilirim?',
+          faq_a3_pre: 'Üst menüden',
+          link_video_tools: 'Video & MP3 Araçları',
+          faq_a3_and: 've',
+          link_pdf_tools: 'PDF Araçları',
+          faq_a3_post: 'sayfalarına tek tıkla geçebilirsiniz.',
+          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
+          footer_video: 'Video',
+          footer_image: 'Görsel',
+          footer_post: 'Araçları',
+          status_ready: 'Hazır',
+          summary_img: 'görsel',
+          summary_sel: 'görsel seçildi',
+          output_size: 'Çıktı Ölçüsü',
+          toast_comp_done: 'Sıkıştırma tamamlandı!',
+          toast_conv_done: 'görsel dönüştürüldü!',
+          toast_res_invalid: 'Lütfen geçerli bir görsel seçin.',
+          toast_res_err: 'Görsel yüklenemedi.',
+          toast_res_done: 'Boyutlandırılmış görsel indirildi!',
+          zip_comp_name: 'videokare-sikistirilmis.zip',
+          zip_conv_name: 'videokare-donusturulmus.zip',
+          suffix_comp: 'sikistirilmis'
+        },
+        en: {
+          page_title: 'VideoKare Image — Free Image Compressor, WebP/PNG/JPG Converter & Resizer',
+          page_desc: 'Compress photos to KB, convert WebP/PNG/JPG in bulk, and resize images for Instagram, YouTube, or ID photos. 100% private client-side browser tools.',
+          brand_sub: 'Image',
+          brand_tagline: 'In-Browser Image Tools',
+          nav_video: 'Video',
+          hero_badge: '100% Client-Side • Your Photos Never Leave Your Device',
+          hero_title: 'Free Image Compressor & Converter',
+          hero_desc: 'No server uploads, full quality control. Shrink large photos to KB, batch convert WebP/PNG/JPG, or resize with ready-made presets.',
+          tab_compress: 'Compress Image',
+          tab_compress_sub: 'Shrink MB → KB',
+          tab_convert: 'Convert Format',
+          tab_resize: 'Resize Image',
+          tab_resize_sub: 'Pixels & Presets',
+          comp_title: 'Bulk Image Compressor (Reduce File Size)',
+          comp_desc: 'Quickly reduce photo file sizes for websites, email attachments, or online application forms.',
+          comp_drop_title: 'Drag & drop images to compress or click to browse',
+          comp_drop_sub: 'Supports JPG, PNG, WebP — batch processing supported',
+          label_quality: 'Quality',
+          label_max_width: 'Max Width',
+          opt_orig_size: 'Keep Original Size',
+          opt_1920: 'Max 1920px (Full HD)',
+          opt_1280: 'Max 1280px (Web)',
+          opt_800: 'Max 800px (Small / Forms)',
+          label_output_fmt: 'Output Format',
+          opt_jpg_common: 'JPG (Most Compatible)',
+          opt_webp_small: 'WebP (Smallest Size)',
+          btn_clear: 'Clear',
+          btn_compress: 'Compress',
+          btn_zip_all: 'Download All ZIP',
+          btn_download: 'Download',
+          conv_title: 'Image Format Converter (WebP ↔ PNG ↔ JPG)',
+          conv_desc: 'Convert WebP files to JPG or PNG in seconds, or turn PNGs into lightweight WebP or JPG files.',
+          conv_drop_title: 'Drag & drop images to convert or click to browse',
+          conv_drop_sub: 'WebP, PNG, JPG, GIF, BMP, SVG — multiple files supported',
+          label_target_fmt: 'Target Format',
+          opt_png_trans: 'PNG (.png — Transparent)',
+          opt_webp_mod: 'WebP (.webp — Modern)',
+          label_conv_quality: 'Quality (JPG/WebP)',
+          opt_q_high: 'High (92%)',
+          opt_q_bal: 'Balanced (80%)',
+          opt_q_light: 'Light (65%)',
+          label_jpg_bg: 'JPG Background',
+          opt_white: 'White',
+          opt_black: 'Black',
+          btn_convert: 'Convert',
+          res_title: 'Resize Image & Social Media Presets',
+          res_desc: 'Enter custom pixel dimensions or fit your photo to Instagram, YouTube thumbnail, and ID presets in one click.',
+          res_drop_title: 'Select or drag a photo to resize',
+          res_drop_sub: 'Single image — instant resizing with live preview',
+          res_presets_label: 'Quick Presets (Smart Center Crop):',
+          pre_ig_sq: 'Instagram Square (1080×1080)',
+          pre_story: 'Story / Reels (1080×1920)',
+          pre_yt: 'YouTube Thumbnail (1280×720)',
+          pre_id: 'ID / Passport (600×800)',
+          label_width: 'Width (px)',
+          label_height: 'Height (px)',
+          label_lock_ratio: 'Lock Aspect Ratio',
+          label_fit_mode: 'Fit Mode',
+          opt_cover: 'Center Crop (Fill Without Distortion)',
+          opt_contain: 'Fit Inside (Add Borders)',
+          opt_stretch: 'Stretch to Exact Size',
+          btn_res_dl: 'Download Resized Image',
+          why_title: 'Why VideoKare Image Tools?',
+          why_desc: 'No need to upload personal photos, ID pictures, or scanned documents to unknown servers. VideoKare uses your browser engine to compress, convert WebP/PNG/JPG, and resize images directly on your device.',
+          why_li1: 'Shrinks heavy phone photos down to KB in seconds.',
+          why_li2: 'Batch convert multiple images and download them in one ZIP archive.',
+          why_li3: 'No sign-up, daily limits, or watermarks.',
+          faq_title: 'Frequently Asked Questions',
+          faq_q1: 'Does image compression noticeably reduce quality?',
+          faq_a1: 'A 70%–80% quality setting keeps visuals virtually identical to the human eye while cutting file sizes by 50%–80% on most photos.',
+          faq_q2: 'What happens to transparent backgrounds when converting PNG to JPG?',
+          faq_a2: 'Since JPG does not support transparency, transparent areas are cleanly filled with your chosen white or black background. Choose PNG or WebP to keep transparency.',
+          faq_q3: 'Where can I find the other tools?',
+          faq_a3_pre: 'Use the top navigation bar to switch to',
+          link_video_tools: 'Video & MP3 Tools',
+          faq_a3_and: 'and',
+          link_pdf_tools: 'PDF Tools',
+          faq_a3_post: 'in one click.',
+          footer_pre: 'VideoKare — 100% Browser-Based Free',
+          footer_video: 'Video',
+          footer_image: 'Image',
+          footer_post: 'Tools',
+          status_ready: 'Ready',
+          summary_img: 'images',
+          summary_sel: 'images selected',
+          output_size: 'Output Size',
+          toast_comp_done: 'Compression complete!',
+          toast_conv_done: 'images converted!',
+          toast_res_invalid: 'Please select a valid image file.',
+          toast_res_err: 'Could not load the image.',
+          toast_res_done: 'Resized image downloaded!',
+          zip_comp_name: 'videokare-compressed.zip',
+          zip_conv_name: 'videokare-converted.zip',
+          suffix_comp: 'compressed'
+        }
+      };
+
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
+
+      const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
+
+      const langBtnTr = document.getElementById('langBtnTr');
+      const langBtnEn = document.getElementById('langBtnEn');
+
+      function applyLanguage(lang, persist = false) {
+        currentLang = lang === 'en' ? 'en' : 'tr';
+        if (persist) {
+          localStorage.setItem('vk_lang', currentLang);
+          localStorage.setItem('videokare_lang', currentLang);
+          localStorage.setItem('lang', currentLang);
+        }
+        document.documentElement.lang = currentLang;
+        document.title = t('page_title');
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', t('page_desc'));
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (el.id === 'resFileInfo' && resImg) return;
+          el.textContent = t(key);
+        });
+
+        const activeCls = 'px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-emerald-600 text-white shadow-sm';
+        const idleCls = 'px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        langBtnTr.className = currentLang === 'tr' ? activeCls : idleCls;
+        langBtnEn.className = currentLang === 'en' ? activeCls : idleCls;
+
+        if (compItems.length) renderCompList();
+        if (convItems.length) renderConvList();
+        if (resImg) drawResizeCanvas();
+      }
+
+      langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
+      langBtnEn.addEventListener('click', () => applyLanguage('en', true));
+
       // Tema Ayarı (Diğer sayfalarla uyumlu)
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
@@ -472,7 +722,7 @@
           const url = URL.createObjectURL(file);
           const img = new Image();
           img.onload = () => resolve({ img, url });
-          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Görsel okunamadı')); };
+          img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image error')); };
           img.src = url;
         });
       }
@@ -528,8 +778,8 @@
         const origTotal = compItems.reduce((a, b) => a + b.file.size, 0);
         const newTotal = compItems.reduce((a, b) => a + (b.outBlob ? b.outBlob.size : 0), 0);
         document.getElementById('compSummary').textContent = doneCount > 0
-          ? `${compItems.length} görsel • ${formatBytes(origTotal)} → ${formatBytes(newTotal)}`
-          : `${compItems.length} görsel seçildi (${formatBytes(origTotal)})`;
+          ? `${compItems.length} ${t('summary_img')} • ${formatBytes(origTotal)} → ${formatBytes(newTotal)}`
+          : `${compItems.length} ${t('summary_sel')} (${formatBytes(origTotal)})`;
 
         compList.innerHTML = '';
         compItems.forEach((item, idx) => {
@@ -539,7 +789,7 @@
           if (item.outBlob) {
             const diff = Math.round((1 - item.outBlob.size / item.file.size) * 100);
             const badgeColor = diff >= 0 ? 'bg-emerald-500/15 text-emerald-500' : 'bg-amber-500/15 text-amber-500';
-            const badgeText = diff >= 0 ? `-%${diff}` : `+%${Math.abs(diff)}`;
+            const badgeText = diff >= 0 ? `-${diff}%` : `+${Math.abs(diff)}%`;
             statusHtml = `<span class="text-[11px] text-slate-500">${formatBytes(item.file.size)} → <strong class="text-slate-900 dark:text-white">${formatBytes(item.outBlob.size)}</strong></span>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColor}">${badgeText}</span>`;
           }
@@ -552,7 +802,7 @@
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${item.outBlob ? `<button data-act="dl" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">İndir</button>` : ''}
+              ${item.outBlob ? `<button data-act="dl" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">${t('btn_download')}</button>` : ''}
               <button data-act="del" class="p-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs hover:bg-rose-500 hover:text-white">✕</button>
             </div>
           `;
@@ -587,18 +837,19 @@
             if (mime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
             ctx.drawImage(img, 0, 0, w, h);
             item.outBlob = await new Promise(res => canvas.toBlob(res, mime, quality));
-            item.outName = `${baseName(item.file.name)}-sikistirilmis.${ext}`;
+            item.outName = `${baseName(item.file.name)}-${t('suffix_comp')}.${ext}`;
             URL.revokeObjectURL(url);
           } catch {}
         }
         renderCompList();
-        showToast('Sıkıştırma tamamlandı!');
+        showToast(t('toast_comp_done'));
       };
 
       compZipBtn.onclick = async () => {
+        if (typeof JSZip === 'undefined') return;
         const zip = new JSZip();
         compItems.forEach(i => { if (i.outBlob) zip.file(i.outName, i.outBlob); });
-        downloadBlob(await zip.generateAsync({ type: 'blob' }), 'videokare-sikistirilmis.zip');
+        downloadBlob(await zip.generateAsync({ type: 'blob' }), t('zip_comp_name'));
       };
 
       /* ========== 2. FORMAT DÖNÜŞTÜR ========== */
@@ -629,11 +880,11 @@
               <img src="${item.previewUrl}" class="w-11 h-11 object-cover rounded-xl shrink-0 bg-slate-200 dark:bg-slate-700" />
               <div class="min-w-0">
                 <p class="text-xs font-semibold truncate">${item.outName || item.file.name}</p>
-                <p class="text-[11px] text-slate-500">${item.outBlob ? `Hazır • ${formatBytes(item.outBlob.size)}` : formatBytes(item.file.size)}</p>
+                <p class="text-[11px] text-slate-500">${item.outBlob ? `${t('status_ready')} • ${formatBytes(item.outBlob.size)}` : formatBytes(item.file.size)}</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              ${item.outBlob ? `<button data-act="dl" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">İndir</button>` : ''}
+              ${item.outBlob ? `<button data-act="dl" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold">${t('btn_download')}</button>` : ''}
               <button data-act="del" class="p-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs hover:bg-rose-500 hover:text-white">✕</button>
             </div>
           `;
@@ -668,17 +919,18 @@
           } catch {}
         }
         renderConvList();
-        showToast(`${convItems.length} görsel ${ext.toUpperCase()} formatına çevrildi!`);
+        showToast(`${convItems.length} ${t('toast_conv_done')} (${ext.toUpperCase()})`);
       };
 
       convZipBtn.onclick = async () => {
+        if (typeof JSZip === 'undefined') return;
         const zip = new JSZip();
         convItems.forEach(i => { if (i.outBlob) zip.file(i.outName, i.outBlob); });
-        downloadBlob(await zip.generateAsync({ type: 'blob' }), 'videokare-donusturulmus.zip');
+        downloadBlob(await zip.generateAsync({ type: 'blob' }), t('zip_conv_name'));
       };
 
       /* ========== 3. BOYUTLANDIR ========== */
-      let resImg = null, resImgUrl = null, resFileName = 'gorsel', origRatio = 1;
+      let resImg = null, resImgUrl = null, resFileName = 'image', origRatio = 1;
       const resInput = document.getElementById('resInput');
       const resControls = document.getElementById('resControls');
       const resW = document.getElementById('resW');
@@ -691,7 +943,7 @@
 
       async function loadResizeFile(files) {
         const f = files[0];
-        if (!f || !f.type.startsWith('image/')) return showToast('Lütfen geçerli bir görsel seçin.', 'error');
+        if (!f || !f.type.startsWith('image/')) return showToast(t('toast_res_invalid'), 'error');
         try {
           if (resImgUrl) URL.revokeObjectURL(resImgUrl);
           const { img, url } = await loadImageFromFile(f);
@@ -705,7 +957,7 @@
           resControls.classList.remove('hidden');
           drawResizeCanvas();
         } catch {
-          showToast('Görsel yüklenemedi.', 'error');
+          showToast(t('toast_res_err'), 'error');
         }
       }
 
@@ -733,12 +985,11 @@
           const dw = sw * scale, dh = sh * scale;
           ctx.drawImage(resImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
         } else {
-          // cover (ortadan kırparak doldur)
           const scale = Math.max(w / sw, h / sh);
           const dw = sw * scale, dh = sh * scale;
           ctx.drawImage(resImg, (w - dw) / 2, (h - dh) / 2, dw, dh);
         }
-        resPreviewMeta.textContent = `Çıktı Ölçüsü: ${w} × ${h} px`;
+        resPreviewMeta.textContent = `${t('output_size')}: ${w} × ${h} px`;
       }
 
       resInput.addEventListener('change', e => { loadResizeFile(e.target.files); resInput.value = ''; });
@@ -772,10 +1023,14 @@
         const mime = resFormat.value;
         const ext = extFromMime(mime);
         resCanvas.toBlob(blob => {
+          if (!blob) return;
           downloadBlob(blob, `${resFileName}-${resCanvas.width}x${resCanvas.height}.${ext}`);
-          showToast('Boyutlandırılmış görsel indirildi!');
+          showToast(t('toast_res_done'));
         }, mime, 0.92);
       };
+
+      // İlk yüklemede dili uygula
+      applyLanguage(currentLang, false);
     });
   </script>
 </body>
