@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoKare PDF — Ücretsiz PDF Birleştir, Böl, JPG'den PDF ve PDF'ten Görsele</title>
+  <link rel="canonical" href="https://videokare.pages.dev/pdf" />
+  <meta name="description" content="Program indirmeden ve sunucuya yüklemeden ücretsiz PDF birleştirme, PDF bölme, sayfa silme, JPG/PNG'den PDF yapma ve PDF'i görsele çevirme araçları. %100 tarayıcı içi ve gizli." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:url" content="https://videokare.pages.dev/pdf" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VideoKare PDF — %100 Tarayıcı İçi Ücretsiz PDF Araçları" />
+  <meta property="og:description" content="Dosyalarınız cihazınızdan çıkmadan PDF birleştirin, bölün, JPG'den PDF oluşturun veya PDF sayfalarını görsele çevirin." />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="VideoKare PDF — Ücretsiz Tarayıcı İçi PDF Araçları" />
+  <meta name="twitter:description" content="PDF Birleştir, PDF Böl/Sayfa Sil, JPG → PDF ve PDF → Görsel araçları tek sayfada, ücretsiz ve gizli." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'%3EPDF%3C/text%3E%3C/svg%3E" />
+
+  <!-- Google JSON-LD Yapısal Veri (Resmi SEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "VideoKare PDF Araçları",
+        "url": "https://videokare.pages.dev/pdf",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        },
+        "description": "Dosyalar cihazınızdan çıkmadan tarayıcı içinde ücretsiz PDF birleştirme, PDF bölme, sayfa silme, JPG/PNG'den PDF yapma ve PDF'ten görsel çıkarma uygulaması."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "PDF dosyalarım herhangi bir sunucuya yükleniyor mu?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Hayır. VideoKare PDF araçları tamamen tarayıcınızda çalışır. Belgeleriniz internet üzerinden hiçbir sunucuya gönderilmez ve cihazınızdan çıkmaz."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "PDF dönüştürme ve birleştirme işlemleri ücretsiz mi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evet, tüm PDF birleştirme, bölme, JPG'den PDF ve PDF'ten görsele dönüştürme araçları üyelik gerektirmeden ve filigransız olarak tamamen ücretsizdir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Telefondan fotoğraf çekip tek PDF yapabilir miyim?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Evet. Görselden PDF'e aracına telefonunuzdan birden fazla JPG veya PNG fotoğraf seçip sırasını düzenleyerek A4 veya orijinal boyutta tek bir PDF dosyası oluşturabilirsiniz."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Tarayıcı İçi Ücretsiz PDF Kütüphaneleri -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
+
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .drop-active { border-color: #6366f1 !important; background-color: rgba(99, 102, 241, 0.1) !important; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+
+  <!-- Üst Menü -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <a href="/pdf" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-pink-500 flex items-center justify-center text-white font-extrabold text-xs shadow-lg shadow-indigo-500/20">
+          PDF
+        </div>
+        <div>
+          <span class="font-extrabold text-base tracking-tight block leading-none">VideoKare <span class="text-indigo-500">PDF</span></span>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">Tarayıcı İçi PDF Araçları</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="/" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+          ← Video & MP3 Araçları
+        </a>
+        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8">
+
+    <!-- Başlık Alanı -->
+    <section class="text-center max-w-2xl mx-auto mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-4">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        %100 Tarayıcı İçi • Dosyalarınız Cihazınızdan Çıkmaz
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+        Ücretsiz PDF Dönüştürme ve Düzenleme
+      </h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400">
+        Sunucuya yükleme yok, bekleme yok, filigran yok. PDF birleştirin, bölün, fotoğraflardan PDF oluşturun veya PDF sayfalarını görsele çevirin.
+      </p>
+    </section>
+
+    <!-- Araç Sekmeleri -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+      <button type="button" data-tab="img2pdf" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-indigo-500/15 text-indigo-500 text-lg font-bold">🖼️</span>
+        <span class="text-xs sm:text-sm font-bold">Görsel → PDF</span>
+        <span class="text-[11px] opacity-70 mt-0.5">JPG/PNG → PDF</span>
+      </button>
+
+      <button type="button" data-tab="pdf2img" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-emerald-500/15 text-emerald-500 text-lg font-bold">📸</span>
+        <span class="text-xs sm:text-sm font-bold">PDF → Görsel</span>
+        <span class="text-[11px] opacity-70 mt-0.5">PDF → JPG/PNG</span>
+      </button>
+
+      <button type="button" data-tab="merge" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-amber-500/15 text-amber-500 text-lg font-bold">📑</span>
+        <span class="text-xs sm:text-sm font-bold">PDF Birleştir</span>
+        <span class="text-[11px] opacity-70 mt-0.5">Çoklu PDF → Tek PDF</span>
+      </button>
+
+      <button type="button" data-tab="split" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-rose-500/15 text-rose-500 text-lg font-bold">✂️</span>
+        <span class="text-xs sm:text-sm font-bold">PDF Böl / Sil</span>
+        <span class="text-[11px] opacity-70 mt-0.5">Sayfa Ayır & Çıkar</span>
+      </button>
+    </div>
+
+    <!-- ARAÇ 1: GÖRSEL -> PDF -->
+    <section id="panel-img2pdf" class="tool-panel bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold mb-1">Görselden PDF Oluştur (JPG / PNG / WebP → PDF)</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">Birden fazla fotoğraf seçin, sırasını ayarlayın ve tek PDF belgesine dönüştürün.</p>
+
+      <label id="imgDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center cursor-pointer transition">
+        <input id="imgInput" type="file" accept="image/*" multiple class="hidden" />
+        <div class="text-3xl mb-2">📂</div>
+        <p class="font-semibold text-sm">Görselleri buraya sürükleyin veya seçmek için tıklayın</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">JPG, PNG, WebP desteklenir — birden fazla dosya seçebilirsiniz</p>
+      </label>
+
+      <div id="imgControls" class="hidden mt-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70">
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-300">Sayfa Boyutu:</label>
+            <select id="imgPageSize" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
+              <option value="a4">A4 (Otomatik Sığdır)</option>
+              <option value="original">Görselin Orijinal Boyutu</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="imgClearBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">Temizle</button>
+            <button id="imgConvertBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition">PDF Oluştur ve İndir</button>
+          </div>
+        </div>
+        <div id="imgList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ARAÇ 2: PDF -> GÖRSEL -->
+    <section id="panel-pdf2img" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold mb-1">PDF Sayfalarını Görsele Çevir (PDF → JPG / PNG)</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">PDF dosyanızdaki tüm sayfaları yüksek kaliteli resim olarak dışa aktarın veya ZIP ile toplu indirin.</p>
+
+      <label id="pdf2imgDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl p-8 text-center cursor-pointer transition">
+        <input id="pdf2imgInput" type="file" accept="application/pdf" class="hidden" />
+        <div class="text-3xl mb-2">📄</div>
+        <p class="font-semibold text-sm">PDF dosyanızı sürükleyin veya seçin</p>
+        <p id="pdf2imgFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tek PDF dosyası — tüm sayfalar cihazınızda işlenir</p>
+      </label>
+
+      <div id="pdf2imgControls" class="hidden mt-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70">
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="pdf2imgFormat" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
+              <option value="image/jpeg">JPG (Daha Küçük Boyut)</option>
+              <option value="image/png">PNG (Kayıpsız Netlik)</option>
+            </select>
+            <select id="pdf2imgScale" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
+              <option value="1.5">Standart Kalite (1.5x)</option>
+              <option value="2">Yüksek Kalite (2x)</option>
+              <option value="1">Hızlı / Küçük (1x)</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="pdf2imgRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition">Görsellere Dönüştür</button>
+            <button id="pdf2imgZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">Tümünü ZIP İndir</button>
+          </div>
+        </div>
+
+        <div id="pdf2imgProgressWrap" class="hidden">
+          <div class="flex justify-between text-xs mb-1">
+            <span id="pdf2imgProgressText">İşleniyor...</span>
+            <span id="pdf2imgProgressPct">0%</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+            <div id="pdf2imgProgressBar" class="h-full bg-emerald-500 transition-all" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div id="pdf2imgGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ARAÇ 3: PDF BİRLEŞTİR -->
+    <section id="panel-merge" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold mb-1">PDF Dosyalarını Birleştir</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">Birden fazla PDF belgesini seçin, yukarı/aşağı sıralayın ve tek bir PDF dosyası olarak indirin.</p>
+
+      <label id="mergeDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-amber-500 rounded-2xl p-8 text-center cursor-pointer transition">
+        <input id="mergeInput" type="file" accept="application/pdf" multiple class="hidden" />
+        <div class="text-3xl mb-2">📑</div>
+        <p class="font-semibold text-sm">Birleştirilecek PDF dosyalarını ekleyin</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Tek seferde veya parça parça birden fazla PDF seçebilirsiniz</p>
+      </label>
+
+      <div id="mergeControls" class="hidden mt-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70">
+          <span id="mergeSummary" class="text-xs font-semibold text-slate-600 dark:text-slate-300"></span>
+          <div class="flex items-center gap-2">
+            <button id="mergeClearBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">Temizle</button>
+            <button id="mergeRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-600/20 transition">PDF'leri Birleştir ve İndir</button>
+          </div>
+        </div>
+        <div id="mergeList" class="space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ARAÇ 4: PDF BÖL / SAYFA SİL -->
+    <section id="panel-split" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold mb-1">PDF Böl veya Sayfa Sil</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5">İstediğiniz sayfaları tıklayarak veya aralık yazarak seçin; yalnızca seçtiklerinizi ayırın ya da silip yeni PDF oluşturun.</p>
+
+      <label id="splitDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-rose-500 rounded-2xl p-8 text-center cursor-pointer transition">
+        <input id="splitInput" type="file" accept="application/pdf" class="hidden" />
+        <div class="text-3xl mb-2">✂️</div>
+        <p class="font-semibold text-sm">Bölmek veya sayfa silmek istediğiniz PDF'i seçin</p>
+        <p id="splitFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1">Yüklediğiniz PDF'in tüm sayfaları listelenir</p>
+      </label>
+
+      <div id="splitControls" class="hidden mt-6 space-y-4">
+        <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70 space-y-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <label for="splitRangeInput" class="text-xs font-semibold">Sayfa Aralığı (isteğe bağlı):</label>
+            <input id="splitRangeInput" type="text" placeholder="Örn: 1-3, 5" class="flex-1 min-w-[160px] text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700" />
+            <button id="splitApplyRangeBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">Aralığı Seç</button>
+            <button id="splitClearSelBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition">Seçimi Sıfırla</button>
+          </div>
+          <div id="splitPagesGrid" class="flex flex-wrap gap-2 max-h-48 overflow-y-auto pt-1"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2">
+          <button id="splitExtractBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition">Seçili Sayfaları Ayır (İndir)</button>
+          <button id="splitDeleteBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-rose-600 hover:bg-rose-500 text-white transition">Seçili Sayfaları Sil ve İndir</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reklam Alanı (Adım 2'de Adsterra kodunu buraya yerleştireceğiz) -->
+    <div id="adsterra-slot" class="my-8">
+      <!-- ADSTERRA REKLAM KODU BURAYA GELECEK -->
+    </div>
+
+    <!-- Yasal SEO Bilgilendirme ve SSS Bölümü -->
+    <section class="mt-12 grid md:grid-cols-2 gap-6">
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base font-bold mb-3">Neden VideoKare PDF Araçları?</h2>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+          Klasik online PDF dönüştürme siteleri kimlik fotokopisi, sözleşme veya ders notu gibi özel belgelerinizi uzak sunuculara yükler. VideoKare PDF, modern tarayıcı teknolojileri sayesinde <strong>PDF birleştirme, PDF bölme, JPG'den PDF yapma ve PDF'i görsele çevirme</strong> işlemlerinin tamamını doğrudan bilgisayarınızda veya telefonunuzda gerçekleştirir.
+        </p>
+        <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-5">
+          <li>Program kurmadan ve kayıt olmadan anında çalışır.</li>
+          <li>Dosya yükleme beklemesi olmadan saniyeler içinde çıktı verir.</li>
+          <li>Oluşturulan PDF dosyalarına reklam veya filigran eklemez.</li>
+        </ul>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base font-bold mb-3">Sık Sorulan Sorular</h2>
+        <div class="space-y-3 text-xs sm:text-sm">
+          <div>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200">Belgelerim gerçekten güvende mi?</h3>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5">Evet. İşlemler tarayıcınızın belleğinde yapılır; interneti kapatsanız bile açılmış sayfada dönüştürme yapmaya devam edebilirsiniz.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200">Hangi dosya formatları destekleniyor?</h3>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5">PDF belgelerinin yanı sıra JPG, JPEG, PNG ve WebP görsellerini kolayca PDF'e çevirebilirsiniz.</p>
+          </div>
+          <div>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200">Video ve ses dönüştürme araçları nerede?</h3>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5">Videodan MP3 çıkarma, kare alma ve GIF yapma araçlarına üstteki <a href="/" class="text-indigo-500 underline">Video & MP3 Araçları</a> bağlantısından dönebilirsiniz.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    VideoKare — %100 Tarayıcı İçi Ücretsiz <a href="/" class="underline hover:text-indigo-500">Video</a> ve <a href="/pdf" class="underline hover:text-indigo-500">PDF</a> Araçları
+  </footer>
+
+  <!-- Bildirim (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white transition"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Tema Ayarı
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      const savedTheme = localStorage.getItem('vk_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
+      const syncThemeIcon = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
+      syncThemeIcon();
+      themeBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        syncThemeIcon();
+      });
+
+      // Toast Bildirimi
+      let toastTimer;
+      function showToast(msg, type = 'success') {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white transition ' +
+          (type === 'error' ? 'bg-rose-600' : 'bg-emerald-600');
+        el.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 3500);
+      }
+
+      // Dosya İndirme Yardımcısı
+      function downloadBlob(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      // Sekme Yönetimi
+      const tabBtns = document.querySelectorAll('.pdf-tab-btn');
+      const panels = {
+        img2pdf: document.getElementById('panel-img2pdf'),
+        pdf2img: document.getElementById('panel-pdf2img'),
+        merge: document.getElementById('panel-merge'),
+        split: document.getElementById('panel-split')
+      };
+      function switchTab(name) {
+        Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
+        tabBtns.forEach(btn => {
+          const active = btn.dataset.tab === name;
+          btn.className = active
+            ? 'pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer bg-indigo-600 text-white border-indigo-500 shadow-lg shadow-indigo-600/20'
+            : 'pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-indigo-400';
+        });
+      }
+      tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+      switchTab('img2pdf');
+
+      // Sürükle Bırak Yardımcısı
+      function bindDrop(zone, onFiles) {
+        ['dragenter', 'dragover'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.add('drop-active'); }));
+        ['dragleave', 'drop'].forEach(ev => zone.addEventListener(ev, e => { e.preventDefault(); zone.classList.remove('drop-active'); }));
+        zone.addEventListener('drop', e => { if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); });
+      }
+
+      // PDF.js Worker Ayarı
+      function getPdfJs() {
+        const lib = window.pdfjsLib || window['pdfjs-dist/build/pdf'];
+        if (lib && !lib.GlobalWorkerOptions.workerSrc) {
+          lib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+        }
+        return lib;
+      }
+
+      /* ========== 1. GÖRSEL -> PDF ========== */
+      let imgItems = [];
+      const imgInput = document.getElementById('imgInput');
+      const imgList = document.getElementById('imgList');
+      const imgControls = document.getElementById('imgControls');
+
+      function addImages(files) {
+        for (const f of files) {
+          if (!f.type.startsWith('image/')) continue;
+          imgItems.push({ file: f, url: URL.createObjectURL(f) });
+        }
+        renderImgList();
+      }
+
+      function renderImgList() {
+        imgControls.classList.toggle('hidden', imgItems.length === 0);
+        imgList.innerHTML = '';
+        imgItems.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'flex items-center gap-3 p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700';
+          card.innerHTML = `
+            <img src="${item.url}" class="w-12 h-12 object-cover rounded-xl shrink-0 bg-slate-200 dark:bg-slate-700" />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-semibold truncate">${idx + 1}. ${item.file.name}</p>
+              <p class="text-[11px] text-slate-500">${(item.file.size / 1024).toFixed(0)} KB</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button data-act="up" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs hover:bg-indigo-500 hover:text-white" title="Yukarı">↑</button>
+              <button data-act="down" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs hover:bg-indigo-500 hover:text-white" title="Aşağı">↓</button>
+              <button data-act="del" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-xs hover:bg-rose-500 hover:text-white" title="Sil">✕</button>
+            </div>
+          `;
+          card.querySelector('[data-act="up"]').onclick = () => { if (idx > 0) { [imgItems[idx-1], imgItems[idx]] = [imgItems[idx], imgItems[idx-1]]; renderImgList(); } };
+          card.querySelector('[data-act="down"]').onclick = () => { if (idx < imgItems.length - 1) { [imgItems[idx+1], imgItems[idx]] = [imgItems[idx], imgItems[idx+1]]; renderImgList(); } };
+          card.querySelector('[data-act="del"]').onclick = () => { URL.revokeObjectURL(item.url); imgItems.splice(idx, 1); renderImgList(); };
+          imgList.appendChild(card);
+        });
+      }
+
+      imgInput.addEventListener('change', e => { addImages(e.target.files); imgInput.value = ''; });
+      bindDrop(document.getElementById('imgDropZone'), addImages);
+      document.getElementById('imgClearBtn').onclick = () => { imgItems.forEach(i => URL.revokeObjectURL(i.url)); imgItems = []; renderImgList(); };
+
+      async function imageToCanvasBytes(url, asPng) {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (!asPng) { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+        ctx.drawImage(img, 0, 0);
+        const dataUrl = canvas.toDataURL(asPng ? 'image/png' : 'image/jpeg', 0.92);
+        const res = await fetch(dataUrl);
+        return { bytes: await res.arrayBuffer(), w: canvas.width, h: canvas.height };
+      }
+
+      document.getElementById('imgConvertBtn').onclick = async () => {
+        if (!imgItems.length) return;
+        try {
+          const pdfDoc = await PDFLib.PDFDocument.create();
+          const mode = document.getElementById('imgPageSize').value;
+          for (const item of imgItems) {
+            const isPng = item.file.type === 'image/png';
+            const { bytes, w, h } = await imageToCanvasBytes(item.url, isPng);
+            const embedded = isPng ? await pdfDoc.embedPng(bytes) : await pdfDoc.embedJpg(bytes);
+
+            if (mode === 'original') {
+              const pw = w * 0.75, ph = h * 0.75;
+              const page = pdfDoc.addPage([pw, ph]);
+              page.drawImage(embedded, { x: 0, y: 0, width: pw, height: ph });
+            } else {
+              const landscape = w > h;
+              const pageW = landscape ? 841.89 : 595.28;
+              const pageH = landscape ? 595.28 : 841.89;
+              const margin = 24;
+              const scale = Math.min((pageW - margin * 2) / w, (pageH - margin * 2) / h);
+              const drawW = w * scale, drawH = h * scale;
+              const page = pdfDoc.addPage([pageW, pageH]);
+              page.drawImage(embedded, { x: (pageW - drawW) / 2, y: (pageH - drawH) / 2, width: drawW, height: drawH });
+            }
+          }
+          const pdfBytes = await pdfDoc.save();
+          downloadBlob(new Blob([pdfBytes], { type: 'application/pdf' }), 'videokare-gorseller.pdf');
+          showToast('PDF başarıyla oluşturuldu!');
+        } catch (err) {
+          showToast('Dönüştürme sırasında hata oluştu: ' + err.message, 'error');
+        }
+      };
+
+      /* ========== 2. PDF -> GÖRSEL ========== */
+      let pdf2imgFile = null;
+      let renderedImages = [];
+      const pdf2imgInput = document.getElementById('pdf2imgInput');
+      const pdf2imgControls = document.getElementById('pdf2imgControls');
+      const pdf2imgGrid = document.getElementById('pdf2imgGrid');
+      const pdf2imgZipBtn = document.getElementById('pdf2imgZipBtn');
+
+      function loadPdf2Img(files) {
+        const f = files[0];
+        if (!f || f.type !== 'application/pdf') return showToast('Lütfen geçerli bir PDF dosyası seçin.', 'error');
+        pdf2imgFile = f;
+        renderedImages = [];
+        pdf2imgGrid.innerHTML = '';
+        pdf2imgZipBtn.classList.add('hidden');
+        document.getElementById('pdf2imgFileInfo').textContent = `${f.name} (${(f.size / 1024 / 1024).toFixed(2)} MB)`;
+        pdf2imgControls.classList.remove('hidden');
+      }
+
+      pdf2imgInput.addEventListener('change', e => { loadPdf2Img(e.target.files); pdf2imgInput.value = ''; });
+      bindDrop(document.getElementById('pdf2imgDropZone'), loadPdf2Img);
+
+      document.getElementById('pdf2imgRunBtn').onclick = async () => {
+        if (!pdf2imgFile) return;
+        const pdfjsLib = getPdfJs();
+        if (!pdfjsLib) return showToast('PDF motoru henüz yüklenmedi, lütfen 1 saniye sonra tekrar deneyin.', 'error');
+
+        const format = document.getElementById('pdf2imgFormat').value;
+        const ext = format === 'image/png' ? 'png' : 'jpg';
+        const scale = parseFloat(document.getElementById('pdf2imgScale').value);
+        const progWrap = document.getElementById('pdf2imgProgressWrap');
+        const progBar = document.getElementById('pdf2imgProgressBar');
+        const progText = document.getElementById('pdf2imgProgressText');
+        const progPct = document.getElementById('pdf2imgProgressPct');
+
+        try {
+          renderedImages = [];
+          pdf2imgGrid.innerHTML = '';
+          pdf2imgZipBtn.classList.add('hidden');
+          progWrap.classList.remove('hidden');
+
+          const arrayBuf = await pdf2imgFile.arrayBuffer();
+          const pdf = await pdfjsLib.getDocument({ data: arrayBuf }).promise;
+          const total = pdf.numPages;
+
+          for (let i = 1; i <= total; i++) {
+            const page = await pdf.getPage(i);
+            const viewport = page.getViewport({ scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            await page.render({ canvasContext: ctx, viewport }).promise;
+
+            const blob = await new Promise(res => canvas.toBlob(res, format, 0.92));
+            const url = URL.createObjectURL(blob);
+            const filename = `sayfa-${String(i).padStart(2, '0')}.${ext}`;
+            renderedImages.push({ blob, url, filename });
+
+            const card = document.createElement('div');
+            card.className = 'rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 flex flex-col';
+            card.innerHTML = `
+              <img src="${url}" class="w-full h-36 object-contain bg-slate-200/60 dark:bg-slate-900 p-1" />
+              <div class="p-2 flex items-center justify-between gap-2">
+                <span class="text-[11px] font-semibold">Sayfa ${i}</span>
+                <button class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold">İndir</button>
+              </div>
+            `;
+            card.querySelector('button').onclick = () => downloadBlob(blob, filename);
+            pdf2imgGrid.appendChild(card);
+
+            const pct = Math.round((i / total) * 100);
+            progBar.style.width = pct + '%';
+            progPct.textContent = pct + '%';
+            progText.textContent = `${i} / ${total} sayfa dönüştürüldü`;
+          }
+
+          if (renderedImages.length > 1) pdf2imgZipBtn.classList.remove('hidden');
+          showToast(`${total} sayfa görsele dönüştürüldü!`);
+        } catch (err) {
+          showToast('PDF okunamadı (şifreli veya bozuk olabilir).', 'error');
+        }
+      };
+
+      pdf2imgZipBtn.onclick = async () => {
+        if (!renderedImages.length) return;
+        const zip = new JSZip();
+        renderedImages.forEach(img => zip.file(img.filename, img.blob));
+        const content = await zip.generateAsync({ type: 'blob' });
+        downloadBlob(content, 'videokare-pdf-gorseller.zip');
+      };
+
+      /* ========== 3. PDF BİRLEŞTİR ========== */
+      let mergeFiles = [];
+      const mergeInput = document.getElementById('mergeInput');
+      const mergeControls = document.getElementById('mergeControls');
+      const mergeList = document.getElementById('mergeList');
+
+      async function addMergePdfs(files) {
+        for (const f of files) {
+          if (f.type !== 'application/pdf') continue;
+          try {
+            const buf = await f.arrayBuffer();
+            const doc = await PDFLib.PDFDocument.load(buf);
+            mergeFiles.push({ file: f, pages: doc.getPageCount() });
+          } catch {
+            showToast(`${f.name} okunamadı (şifreli olabilir).`, 'error');
+          }
+        }
+        renderMergeList();
+      }
+
+      function renderMergeList() {
+        mergeControls.classList.toggle('hidden', mergeFiles.length === 0);
+        const totalPages = mergeFiles.reduce((a, b) => a + b.pages, 0);
+        document.getElementById('mergeSummary').textContent = `${mergeFiles.length} PDF dosyası • Toplam ${totalPages} sayfa`;
+        mergeList.innerHTML = '';
+        mergeFiles.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700';
+          row.innerHTML = `
+            <div class="min-w-0">
+              <p class="text-xs font-semibold truncate">${idx + 1}. ${item.file.name}</p>
+              <p class="text-[11px] text-slate-500">${item.pages} sayfa • ${(item.file.size / 1024).toFixed(0)} KB</p>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button data-act="up" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs hover:bg-amber-500 hover:text-white">↑</button>
+              <button data-act="down" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 text-xs hover:bg-amber-500 hover:text-white">↓</button>
+              <button data-act="del" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-500 text-xs hover:bg-rose-500 hover:text-white">✕</button>
+            </div>
+          `;
+          row.querySelector('[data-act="up"]').onclick = () => { if (idx > 0) { [mergeFiles[idx-1], mergeFiles[idx]] = [mergeFiles[idx], mergeFiles[idx-1]]; renderMergeList(); } };
+          row.querySelector('[data-act="down"]').onclick = () => { if (idx < mergeFiles.length - 1) { [mergeFiles[idx+1], mergeFiles[idx]] = [mergeFiles[idx], mergeFiles[idx+1]]; renderMergeList(); } };
+          row.querySelector('[data-act="del"]').onclick = () => { mergeFiles.splice(idx, 1); renderMergeList(); };
+          mergeList.appendChild(row);
+        });
+      }
+
+      mergeInput.addEventListener('change', e => { addMergePdfs(e.target.files); mergeInput.value = ''; });
+      bindDrop(document.getElementById('mergeDropZone'), addMergePdfs);
+      document.getElementById('mergeClearBtn').onclick = () => { mergeFiles = []; renderMergeList(); };
+
+      document.getElementById('mergeRunBtn').onclick = async () => {
+        if (mergeFiles.length < 2) return showToast('Birleştirmek için en az 2 PDF dosyası ekleyin.', 'error');
+        try {
+          const merged = await PDFLib.PDFDocument.create();
+          for (const item of mergeFiles) {
+            const buf = await item.file.arrayBuffer();
+            const doc = await PDFLib.PDFDocument.load(buf);
+            const copied = await merged.copyPages(doc, doc.getPageIndices());
+            copied.forEach(p => merged.addPage(p));
+          }
+          const out = await merged.save();
+          downloadBlob(new Blob([out], { type: 'application/pdf' }), 'videokare-birlestirilmis.pdf');
+          showToast('PDF dosyaları birleştirildi!');
+        } catch (err) {
+          showToast('Birleştirme hatası: ' + err.message, 'error');
+        }
+      };
+
+      /* ========== 4. PDF BÖL / SAYFA SİL ========== */
+      let splitFile = null;
+      let splitTotalPages = 0;
+      let splitSelected = new Set();
+      const splitInput = document.getElementById('splitInput');
+      const splitControls = document.getElementById('splitControls');
+      const splitPagesGrid = document.getElementById('splitPagesGrid');
+
+      async function loadSplitPdf(files) {
+        const f = files[0];
+        if (!f || f.type !== 'application/pdf') return showToast('Lütfen geçerli bir PDF dosyası seçin.', 'error');
+        try {
+          const buf = await f.arrayBuffer();
+          const doc = await PDFLib.PDFDocument.load(buf);
+          splitFile = f;
+          splitTotalPages = doc.getPageCount();
+          splitSelected.clear();
+          document.getElementById('splitFileInfo').textContent = `${f.name} — Toplam ${splitTotalPages} sayfa`;
+          splitControls.classList.remove('hidden');
+          renderSplitButtons();
+        } catch {
+          showToast('PDF okunamadı (şifreli veya bozuk olabilir).', 'error');
+        }
+      }
+
+      function renderSplitButtons() {
+        splitPagesGrid.innerHTML = '';
+        for (let i = 1; i <= splitTotalPages; i++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const active = splitSelected.has(i);
+          btn.textContent = `Sayfa ${i}`;
+          btn.className = active
+            ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white border border-indigo-500 transition'
+            : 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 hover:border-indigo-400 transition';
+          btn.onclick = () => {
+            if (splitSelected.has(i)) splitSelected.delete(i);
+            else splitSelected.add(i);
+            renderSplitButtons();
+          };
+          splitPagesGrid.appendChild(btn);
+        }
+      }
+
+      splitInput.addEventListener('change', e => { loadSplitPdf(e.target.files); splitInput.value = ''; });
+      bindDrop(document.getElementById('splitDropZone'), loadSplitPdf);
+
+      document.getElementById('splitApplyRangeBtn').onclick = () => {
+        const val = document.getElementById('splitRangeInput').value.trim();
+        if (!val) return;
+        splitSelected.clear();
+        val.split(',').forEach(part => {
+          const p = part.trim();
+          if (p.includes('-')) {
+            const [a, b] = p.split('-').map(n => parseInt(n.trim(), 10));
+            if (!isNaN(a) && !isNaN(b)) {
+              for (let i = Math.max(1, Math.min(a, b)); i <= Math.min(splitTotalPages, Math.max(a, b)); i++) splitSelected.add(i);
+            }
+          } else {
+            const n = parseInt(p, 10);
+            if (!isNaN(n) && n >= 1 && n <= splitTotalPages) splitSelected.add(n);
+          }
+        });
+        renderSplitButtons();
+      };
+
+      document.getElementById('splitClearSelBtn').onclick = () => { splitSelected.clear(); document.getElementById('splitRangeInput').value = ''; renderSplitButtons(); };
+
+      async function exportSplit(deleteSelected) {
+        if (!splitFile) return;
+        if (splitSelected.size === 0) return showToast('Önce en az 1 sayfa seçin.', 'error');
+        const keepIndices = [];
+        for (let i = 1; i <= splitTotalPages; i++) {
+          const isSel = splitSelected.has(i);
+          if ((deleteSelected && !isSel) || (!deleteSelected && isSel)) keepIndices.push(i - 1);
+        }
+        if (keepIndices.length === 0) return showToast('Tüm sayfaları silemezsiniz, en az 1 sayfa kalmalı.', 'error');
+        try {
+          const src = await PDFLib.PDFDocument.load(await splitFile.arrayBuffer());
+          const outDoc = await PDFLib.PDFDocument.create();
+          const copied = await outDoc.copyPages(src, keepIndices);
+          copied.forEach(p => outDoc.addPage(p));
+          const bytes = await outDoc.save();
+          downloadBlob(new Blob([bytes], { type: 'application/pdf' }), deleteSelected ? 'videokare-duzenlenmis.pdf' : 'videokare-ayrilmis.pdf');
+          showToast(`${keepIndices.length} sayfalık yeni PDF indirildi!`);
+        } catch (err) {
+          showToast('İşlem hatası: ' + err.message, 'error');
+        }
+      }
+
+      document.getElementById('splitExtractBtn').onclick = () => exportSplit(false);
+      document.getElementById('splitDeleteBtn').onclick = () => exportSplit(true);
+    });
+  </script>
+</body>
+</html>
