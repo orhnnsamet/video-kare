@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Sayfa Bulunamadı | VideoKare</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'%3EVK%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#020617" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center px-4 font-sans">
+  <div class="max-w-md w-full text-center bg-slate-900/90 border border-slate-800 rounded-3xl p-8 shadow-2xl">
+    <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-500/15 text-indigo-400 font-extrabold text-xl mb-4">
+      404
+    </div>
+    <h1 id="title404" class="text-2xl font-extrabold tracking-tight mb-2">Sayfa Bulunamadı</h1>
+    <p id="desc404" class="text-sm text-slate-400 mb-6">
+      Aradığınız bağlantı taşınmış veya hiç var olmamış olabilir. Tarayıcı içi araçlarımıza hemen dönebilirsiniz.
+    </p>
+    <div class="grid grid-cols-1 gap-2.5 text-sm font-bold">
+      <a href="/" id="btnVideo" class="py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white transition">
+        🎬 Video & MP3 Araçları
+      </a>
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="/pdf" id="btnPdf" class="py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-300 transition">
+          📄 PDF Araçları
+        </a>
+        <a href="/gorsel" id="btnImg" class="py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition">
+          🖼️ Görsel Araçları
+        </a>
+      </div>
+    </div>
+  </div>
+  <script>
+    const saved = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+    const isEn = saved === 'en' || (!saved && !(navigator.language || 'tr').toLowerCase().startsWith('tr'));
+    if (isEn) {
+      document.documentElement.lang = 'en';
+      document.title = '404 — Page Not Found | VideoKare';
+      document.getElementById('title404').textContent = 'Page Not Found';
+      document.getElementById('desc404').textContent = 'This link may have moved or never existed. Jump straight back to our browser tools.';
+      document.getElementById('btnVideo').textContent = '🎬 Video & MP3 Tools';
+      document.getElementById('btnPdf').textContent = '📄 PDF Tools';
+      document.getElementById('btnImg').textContent = '🖼️ Image Tools';
+    }
+  </script>
+</body>
+</html>
