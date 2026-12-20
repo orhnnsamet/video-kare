@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VideoKare Görsel — Ücretsiz Resim Sıkıştır, WebP/PNG/JPG Çevir ve Boyutlandır</title>
+  <title>Ücretsiz Görsel Araçları — Sıkıştır, Dönüştür, EXIF Temizle | VideoKare</title>
   <link rel="canonical" href="https://videokare.pages.dev/gorsel" />
-  <meta name="description" content="Program indirmeden ve sunucuya yüklemeden ücretsiz fotoğraf boyutu küçültme, resim sıkıştırma, WebP'yi JPG/PNG'ye çevirme ve Instagram, YouTube, vesikalık boyutlandırma araçları. %100 tarayıcı içi." />
+  <meta name="description" content="Fotoğraf boyutunu küçült, WebP/PNG/JPG formatlarını dönüştür, görselleri boyutlandır ve EXIF konum bilgilerini yeni kopyalarda temizle. Tarayıcı içinde çalışır." />
   <meta name="robots" content="index, follow" />
 
   <meta property="og:url" content="https://videokare.pages.dev/gorsel" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="VideoKare Görsel — %100 Tarayıcı İçi Ücretsiz Görsel Araçları" />
-  <meta property="og:description" content="Fotoğraflarınız cihazınızdan çıkmadan boyut küçültün, WebP/PNG/JPG formatlarını dönüştürün ve tek tıkla boyutlandırın." />
+  <meta property="og:description" content="Fotoğraf sıkıştır, dönüştür, boyutlandır, EXIF bilgilerini temizle ve düz renk arka planları kaldır. Görseller tarayıcında işlenir." />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VideoKare — Free Image Compressor, Converter & Resizer" />
-  <meta name="twitter:description" content="Compress images, convert WebP/PNG/JPG and resize photos 100% locally in your browser." />
+  <meta name="twitter:title" content="VideoKare — Free Image Compressor, Converter, EXIF & Background Tools" />
+  <meta name="twitter:description" content="Compress, convert, resize and remove source metadata or solid color backgrounds in your browser." />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2310b981'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='20'%3EIMG%3C/text%3E%3C/svg%3E" />
@@ -110,6 +110,13 @@
       });
     }
   </script>
+  <style>
+    @media (max-width: 480px) {
+      header > div { height: auto !important; min-height: 64px; flex-wrap: wrap; padding-top: 8px; padding-bottom: 8px; }
+      header > div > div:last-child { flex: 1 1 auto; flex-wrap: wrap; justify-content: flex-end; }
+    }
+    #panel-privacy :is(button,select,input):focus-visible { outline: 2px solid #10b981; outline-offset: 3px; }
+  </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
@@ -173,7 +180,7 @@
     </section>
 
     <!-- Araç Sekmeleri -->
-    <div class="grid grid-cols-3 gap-3 mb-6">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
       <button type="button" data-tab="compress" class="img-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-emerald-500/15 text-emerald-500 text-lg font-bold">🗜️</span>
         <span class="text-xs sm:text-sm font-bold" data-i18n="tab_compress">Görsel Sıkıştır</span>
@@ -190,6 +197,18 @@
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-amber-500/15 text-amber-500 text-lg font-bold">📐</span>
         <span class="text-xs sm:text-sm font-bold" data-i18n="tab_resize">Boyutlandır</span>
         <span class="text-[11px] opacity-70 mt-0.5" data-i18n="tab_resize_sub">Piksel & Hazır Ölçü</span>
+      </button>
+
+      <button type="button" data-tab="privacy" class="img-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-purple-500/15 text-purple-500 text-lg font-bold" aria-hidden="true">🔒</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="priv_tab">Metadata Temizle</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="priv_tab_sub">EXIF / GPS / XMP</span>
+      </button>
+
+      <button type="button" data-tab="background" class="img-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
+        <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-rose-500/15 text-rose-500 text-lg font-bold" aria-hidden="true">◐</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="bg_tab">Arka Plan Kaldır</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="bg_sub">Düz renk → Şeffaf PNG</span>
       </button>
     </div>
 
@@ -373,6 +392,56 @@
           </div>
         </div>
       </div>
+    </section>
+
+
+    <!-- ARAÇ 4: FOTOĞRAF METADATA TEMİZLE -->
+    <section id="panel-privacy" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold mb-1" data-i18n="priv_title">Fotoğraf Metadata ve Konum Bilgisi Temizleme</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-i18n="priv_desc">JPEG, PNG veya WebP fotoğraflarınızın yeni kopyalarını oluşturun. Orijinal EXIF, GPS, IPTC ve XMP bilgileri yeni çıktıya aktarılmaz.</p>
+      <label for="vkPrivInput" class="block text-sm font-semibold mb-2" data-i18n="priv_select">Fotoğrafları seçin</label>
+      <input id="vkPrivInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple class="block w-full text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-emerald-600 file:text-white file:px-3 file:py-2 file:font-bold">
+      <label for="vkPrivFormat" class="block text-sm font-semibold mt-4 mb-1" data-i18n="priv_format">Çıktı formatı</label>
+      <select id="vkPrivFormat" class="w-full sm:w-auto rounded-xl p-2.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
+        <option value="same" data-i18n="priv_same">Mevcut formatı koru</option>
+        <option value="image/png">PNG</option>
+        <option value="image/jpeg">JPEG</option>
+        <option value="image/webp">WebP</option>
+      </select>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-3" data-i18n="priv_note">Fotoğraflar aynı piksel boyutunda yeniden kodlanır; JPEG/WebP kalitesi ve dosya boyutu değişebilir. PNG saydamlığı korur, JPEG beyaz arka plan kullanır. Animasyonlu dosyalar desteklenmez. Tarayıcı yeni teknik metadata ekleyebilir.</p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button id="vkPrivRun" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-50" data-i18n="priv_run">Temiz kopyaları hazırla</button>
+        <button id="vkPrivCancel" type="button" disabled class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold disabled:opacity-40" data-i18n="priv_cancel">İptal et</button>
+        <button id="vkPrivZip" type="button" disabled class="px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold disabled:opacity-40" data-i18n="priv_zip">Tümünü ZIP indir</button>
+      </div>
+      <progress id="vkPrivProgress" value="0" max="100" aria-label="Processing progress" class="hidden w-full accent-emerald-600 mt-4"></progress>
+      <p id="vkPrivStatus" role="status" aria-live="polite" class="text-sm mt-3 font-semibold break-words"></p>
+      <ul id="vkPrivResults" class="space-y-2 mt-3"></ul>
+    </section>
+
+
+    <!-- ARAÇ 5: DÜZ RENK ARKA PLAN KALDIRMA -->
+    <section id="panel-background" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
+      <h2 class="text-lg font-bold mb-1" data-i18n="bg_title">Düz Renk Arka Plan Kaldırma</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-i18n="bg_desc">Düz beyaz veya tek renkli ürün ve logo arka planlarını şeffaf PNG yapın. Araç yapay zekâ kullanmaz; karmaşık fotoğraf arka planları için uygun olmayabilir.</p>
+      <label class="block text-sm font-semibold mb-1" for="vkBgInput" data-i18n="bg_select">Fotoğraf seçin</label>
+      <input id="vkBgInput" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="block w-full text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-emerald-600 file:text-white file:px-3 file:py-2 file:font-bold">
+      <div id="vkBgWorkspace" class="hidden mt-4 space-y-4">
+        <p class="text-sm text-slate-500 dark:text-slate-400" data-i18n="bg_hint">Önizlemede arka plan rengine tıklayın veya renk seçiciyi kullanın. Yalnızca kenarlara bağlı benzer renkler temizlenir.</p>
+        <div class="grid md:grid-cols-[minmax(0,1fr)_minmax(220px,0.55fr)] gap-4">
+          <div class="rounded-xl p-3 overflow-hidden" style="background-color:#ddd;background-image:conic-gradient(#bbb 25%,#eee 0 50%,#bbb 0 75%,#eee 0);background-size:20px 20px">
+            <canvas id="vkBgCanvas" aria-label="Image preview" class="block max-w-full max-h-[28rem] mx-auto object-contain cursor-crosshair"></canvas>
+          </div>
+          <div class="space-y-4">
+            <label class="flex items-center justify-between gap-2 text-sm font-semibold"><span data-i18n="bg_color">Arka plan rengi</span><input id="vkBgColor" type="color" value="#ffffff" class="w-12 h-10 cursor-pointer"></label>
+            <div><label class="flex justify-between text-sm font-semibold" for="vkBgTolerance"><span data-i18n="bg_tolerance">Renk toleransı</span><output id="vkBgTolValue">35</output></label><input id="vkBgTolerance" type="range" min="0" max="180" value="35" class="w-full accent-emerald-600"></div>
+            <button id="vkBgApply" type="button" class="w-full px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-bold disabled:opacity-50" data-i18n="bg_apply">Arka planı kaldır</button>
+            <button id="vkBgReset" type="button" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold" data-i18n="bg_reset">Orijinali göster</button>
+            <button id="vkBgDownload" type="button" disabled class="w-full px-4 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-bold disabled:opacity-40" data-i18n="bg_download">Şeffaf PNG indir</button>
+          </div>
+        </div>
+      </div>
+      <p id="vkBgStatus" role="status" aria-live="polite" class="text-sm font-semibold mt-3"></p>
     </section>
 
     <!-- Reklam Alanı (Adsterra Native Banner) -->
@@ -634,6 +703,12 @@
         }
       };
 
+      Object.assign(I18N.tr, {"page_title": "Ücretsiz Görsel Araçları — Sıkıştır, Dönüştür, EXIF Temizle | VideoKare", "page_desc": "Fotoğraf boyutunu küçült, WebP/PNG/JPG formatlarını dönüştür, görselleri boyutlandır ve EXIF konum bilgilerini yeni kopyalarda temizle.", "priv_tab": "Metadata Temizle", "priv_tab_sub": "EXIF / GPS / XMP", "priv_title": "Fotoğraf Metadata ve Konum Bilgisi Temizleme", "priv_desc": "JPEG, PNG veya WebP fotoğraflarınızın yeni kopyalarını oluşturun. Orijinal EXIF, GPS, IPTC ve XMP bilgileri yeni çıktıya aktarılmaz.", "priv_select": "Fotoğrafları seçin", "priv_format": "Çıktı formatı", "priv_same": "Mevcut formatı koru", "priv_note": "Fotoğraflar aynı piksel boyutunda yeniden kodlanır; JPEG/WebP kalitesi ve dosya boyutu değişebilir. PNG saydamlığı korur, JPEG beyaz arka plan kullanır. Animasyonlu dosyalar desteklenmez. Tarayıcı yeni teknik metadata ekleyebilir.", "priv_run": "Temiz kopyaları hazırla", "priv_cancel": "İptal et", "priv_zip": "Tümünü ZIP indir", "priv_empty": "Önce fotoğraf seçin.", "priv_work": "İşleniyor", "priv_done": "Temiz kopya hazır", "priv_failed": "Desteklenmeyen, animasyonlu, bozuk veya çok büyük görsel (en fazla 24 MP).", "priv_download": "İndir", "priv_cancelled": "İptal edildi. Hazır olan sonuçları indirebilirsiniz.", "priv_zip_error": "ZIP oluşturulamadı. Dosyaları tek tek indirebilirsiniz.", "priv_zip_ok": "ZIP dosyası hazır.", "priv_zip_missing": "ZIP kütüphanesi yüklenemedi. Dosyaları tek tek indirebilirsiniz."});
+      Object.assign(I18N.en, {"page_title": "Free Image Tools — Compress, Convert, Remove EXIF | VideoKare", "page_desc": "Compress, resize and convert WebP, PNG and JPG images, and create new copies without source EXIF location data.", "priv_tab": "Remove metadata", "priv_tab_sub": "EXIF / GPS / XMP", "priv_title": "Remove Photo Metadata and Location Data", "priv_desc": "Create new copies of JPEG, PNG or WebP photographs without copying their original EXIF, GPS, IPTC or XMP metadata.", "priv_select": "Select photos", "priv_format": "Output format", "priv_same": "Keep original format", "priv_note": "Photos are re-encoded at the same pixel dimensions; JPEG/WebP quality and size may change. PNG preserves transparency; JPEG uses a white background. Animated files are unsupported. Your browser may add new technical metadata.", "priv_run": "Prepare clean copies", "priv_cancel": "Cancel", "priv_zip": "Download ZIP", "priv_empty": "Select photos first.", "priv_work": "Processing", "priv_done": "Clean copy ready", "priv_failed": "Unsupported, animated, corrupt or oversized image (maximum 24 MP).", "priv_download": "Download", "priv_cancelled": "Cancelled. Completed results can still be downloaded.", "priv_zip_error": "ZIP could not be created. Download files individually.", "priv_zip_ok": "ZIP file ready.", "priv_zip_missing": "ZIP library did not load. Download files individually."});
+
+      Object.assign(I18N.tr, {"bg_tab": "Arka Plan Kaldır", "bg_sub": "Düz renk → Şeffaf PNG", "bg_title": "Düz Renk Arka Plan Kaldırma", "bg_desc": "Düz beyaz veya tek renkli ürün ve logo arka planlarını şeffaf PNG yapın. Araç yapay zekâ kullanmaz; karmaşık fotoğraf arka planları için uygun olmayabilir.", "bg_select": "Fotoğraf seçin", "bg_hint": "Önizlemede arka plan rengine tıklayın veya renk seçiciyi kullanın. Yalnızca kenarlara bağlı benzer renkler temizlenir.", "bg_color": "Arka plan rengi", "bg_tolerance": "Renk toleransı", "bg_apply": "Arka planı kaldır", "bg_reset": "Orijinali göster", "bg_download": "Şeffaf PNG indir", "bg_loading": "Görsel açılıyor…", "bg_work": "Arka plan temizleniyor…", "bg_done": "Arka plan temizlendi. Sonucu kontrol edip PNG indirebilirsiniz.", "bg_none": "Eşleşen kenar bölgesi bulunamadı. Rengi ya da toleransı değiştirin.", "bg_error": "Görsel açılamadı veya çok büyük (en fazla 12 MP, animasyonsuz JPEG/PNG/WebP)."});
+      Object.assign(I18N.en, {"bg_tab": "Remove background", "bg_sub": "Solid color → Transparent PNG", "bg_title": "Remove a Solid Color Background", "bg_desc": "Make solid white or single-color product and logo backgrounds transparent. This tool does not use AI and may not work on complex photo backgrounds.", "bg_select": "Choose a photo", "bg_hint": "Click the background color in the preview or use the color picker. Only matching colors connected to an image edge are cleared.", "bg_color": "Background color", "bg_tolerance": "Color tolerance", "bg_apply": "Remove background", "bg_reset": "Show original", "bg_download": "Download transparent PNG", "bg_loading": "Opening image…", "bg_work": "Removing background…", "bg_done": "Background removed. Check the preview and download the PNG.", "bg_none": "No matching edge region. Change the color or tolerance.", "bg_error": "Could not open the image, or it is too large (max 12 MP, still JPEG/PNG/WebP)."});
+
       const urlLang = new URLSearchParams(window.location.search).get('lang');
       const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
       const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
@@ -670,6 +745,9 @@
         if (compItems.length) renderCompList();
         if (convItems.length) renderConvList();
         if (resImg) drawResizeCanvas();
+        langBtnTr.setAttribute('aria-pressed', String(currentLang === 'tr'));
+        langBtnEn.setAttribute('aria-pressed', String(currentLang === 'en'));
+        renderPrivacy();
       }
 
       langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
@@ -747,19 +825,28 @@
       const panels = {
         compress: document.getElementById('panel-compress'),
         convert: document.getElementById('panel-convert'),
-        resize: document.getElementById('panel-resize')
+        resize: document.getElementById('panel-resize'),
+        privacy: document.getElementById('panel-privacy'),
+        background: document.getElementById('panel-background')
       };
       function switchTab(name) {
         Object.entries(panels).forEach(([k, el]) => el.classList.toggle('hidden', k !== name));
         tabBtns.forEach(btn => {
           const active = btn.dataset.tab === name;
+          btn.setAttribute('aria-pressed', String(active));
           btn.className = active
             ? 'img-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer bg-emerald-600 text-white border-emerald-500 shadow-lg shadow-emerald-600/20'
             : 'img-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 hover:border-emerald-400';
         });
       }
-      tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-      switchTab('compress');
+      tabBtns.forEach(b => b.addEventListener('click', () => {
+        switchTab(b.dataset.tab);
+        const url = new URL(location.href);
+        url.searchParams.set('tool', b.dataset.tab);
+        history.replaceState(null, '', url);
+      }));
+      const requestedTab = new URLSearchParams(location.search).get('tool');
+      switchTab(Object.prototype.hasOwnProperty.call(panels, requestedTab) ? requestedTab : 'compress');
 
       /* ========== 1. GÖRSEL SIKIŞTIR ========== */
       let compItems = [];
@@ -1037,6 +1124,205 @@
           showToast(t('toast_res_done'));
         }, mime, 0.92);
       };
+
+
+      /* ========== 4. GÖRSEL METADATA TEMİZLE ========== */
+      const pEl = id => document.getElementById(id);
+      const pInput = pEl('vkPrivInput'), pFormat = pEl('vkPrivFormat'), pRun = pEl('vkPrivRun');
+      const pCancel = pEl('vkPrivCancel'), pZip = pEl('vkPrivZip'), pProgress = pEl('vkPrivProgress'), pStatus = pEl('vkPrivStatus');
+      let privacyResults = [], pBusy = false, pCancelled = false;
+      // Inspect container headers, not EXIF data. Reject animations instead of silently exporting one frame.
+      function inspectImageHeader(bytes) {
+        const b = new Uint8Array(bytes), view = new DataView(b.buffer, b.byteOffset, b.byteLength);
+        const tag = offset => String.fromCharCode(...b.subarray(offset, offset + 4));
+        if (b.length >= 3 && b[0] === 255 && b[1] === 216 && b[2] === 255) return { mime: 'image/jpeg', animated: false };
+        if (b.length >= 8 && b[0] === 137 && tag(1) === 'PNG\r' && b[5] === 10 && b[6] === 26 && b[7] === 10) {
+          let offset = 8;
+          while (offset + 12 <= b.length) {
+            const size = view.getUint32(offset), type = tag(offset + 4);
+            if (size > b.length - offset - 12) break;
+            if (type === 'acTL') return { mime: 'image/png', animated: true };
+            if (type === 'IDAT' || type === 'IEND') break;
+            offset += size + 12;
+          }
+          return { mime: 'image/png', animated: false };
+        }
+        if (b.length >= 12 && tag(0) === 'RIFF' && tag(8) === 'WEBP') {
+          let offset = 12;
+          while (offset + 8 <= b.length) {
+            const type = tag(offset), size = view.getUint32(offset + 4, true);
+            if (size > b.length - offset - 8) break;
+            if (type === 'ANIM' || type === 'ANMF' || (type === 'VP8X' && size >= 1 && (b[offset + 8] & 2))) return { mime: 'image/webp', animated: true };
+            offset += 8 + size + (size % 2);
+          }
+          return { mime: 'image/webp', animated: false };
+        }
+        return null;
+      }
+      function renderPrivacy() {
+        const list = pEl('vkPrivResults'); list.replaceChildren();
+        for (const item of privacyResults) {
+          const row = document.createElement('li');
+          row.className = 'flex flex-wrap items-center gap-2 p-3 rounded-xl border border-slate-200 dark:border-slate-800';
+          const name = document.createElement('span');
+          name.className = 'flex-1 text-sm font-semibold min-w-[8rem] break-all';
+          name.textContent = item.name + ' · ' + (item.blob ? formatBytes(item.blob.size) : t('priv_failed'));
+          row.appendChild(name);
+          if (item.blob) {
+            const button = document.createElement('button'); button.type = 'button';
+            button.className = 'px-3 py-2 rounded-lg bg-emerald-600 text-white text-sm font-bold';
+            button.textContent = t('priv_download');
+            button.addEventListener('click', () => downloadBlob(item.blob, item.name));
+            row.appendChild(button);
+          }
+          list.appendChild(row);
+        }
+        pZip.disabled = pBusy || !privacyResults.some(item => item.blob);
+      }
+      function pSetBusy(value) {
+        pBusy = value; [pInput, pFormat, pRun].forEach(el => el.disabled = value);
+        pCancel.disabled = !value;
+        pProgress.classList.toggle('hidden', !value);
+        renderPrivacy();
+      }
+      pInput.addEventListener('change', () => { privacyResults = []; pStatus.textContent = ''; renderPrivacy(); });
+      pCancel.addEventListener('click', () => { pCancelled = true; pCancel.disabled = true; });
+      pRun.addEventListener('click', async () => {
+        if (pBusy) return;
+        const files = Array.from(pInput.files);
+        if (!files.length) { pStatus.textContent = t('priv_empty'); return; }
+        privacyResults = []; pCancelled = false; pSetBusy(true); pProgress.value = 0;
+        try {
+          for (let i = 0; i < files.length && !pCancelled; i++) {
+            const file = files[i]; let loaded = null, canvas = null;
+            pStatus.textContent = t('priv_work') + ' ' + (i + 1) + '/' + files.length;
+            try {
+              const header = inspectImageHeader(await file.arrayBuffer());
+              if (!header || header.animated) throw new Error('Unsupported');
+              loaded = await loadImageFromFile(file);
+              const width = loaded.img.naturalWidth, height = loaded.img.naturalHeight;
+              if (!width || !height || width * height > 24000000 || Math.max(width, height) > 16384) throw new Error('Too large');
+              canvas = document.createElement('canvas'); canvas.width = width; canvas.height = height;
+              const ctx = canvas.getContext('2d');
+              const mime = pFormat.value === 'same' ? header.mime : pFormat.value;
+              if (!ctx) throw new Error('Canvas');
+              if (mime === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, width, height); }
+              ctx.drawImage(loaded.img, 0, 0, width, height);
+              const blob = await new Promise(resolve => canvas.toBlob(resolve, mime, 0.95));
+              if (!blob || !['image/jpeg', 'image/png', 'image/webp'].includes(blob.type)) throw new Error('Encoding');
+              if (!pCancelled) privacyResults.push({ name: baseName(file.name).replace(/[\\/]/g, '_') + '-clean.' + extFromMime(blob.type), blob });
+            } catch { if (!pCancelled) privacyResults.push({ name: file.name, blob: null }); }
+            finally { if (loaded) URL.revokeObjectURL(loaded.url); if (canvas) canvas.width = canvas.height = 1; }
+            pProgress.value = (i + 1) / files.length * 100;
+            renderPrivacy();
+            await new Promise(resolve => setTimeout(resolve, 0));
+          }
+          const successful = privacyResults.filter(item => item.blob).length;
+          pStatus.textContent = pCancelled ? t('priv_cancelled') : successful + '/' + files.length + ' · ' + (successful ? t('priv_done') : t('priv_failed'));
+        } finally { pSetBusy(false); }
+      });
+      pZip.addEventListener('click', async () => {
+        if (pBusy || !privacyResults.some(item => item.blob)) return;
+        if (typeof JSZip === 'undefined') { pStatus.textContent = t('priv_zip_missing'); return; }
+        pZip.disabled = true; pRun.disabled = true; pInput.disabled = true; pBusy = true;
+        try {
+          const zip = new JSZip(), used = new Set();
+          for (const item of privacyResults.filter(item => item.blob)) {
+            let name = item.name, suffix = 2;
+            while (used.has(name)) { name = baseName(item.name) + '-' + suffix++ + '.' + extFromMime(item.blob.type); }
+            used.add(name); zip.file(name, item.blob);
+          }
+          downloadBlob(await zip.generateAsync({ type: 'blob' }), 'videokare-clean-images.zip');
+          pStatus.textContent = t('priv_zip_ok');
+        } catch { pStatus.textContent = t('priv_zip_error'); }
+        finally { pBusy = false; pRun.disabled = false; pInput.disabled = false; renderPrivacy(); }
+      });
+
+
+      /* ========== 5. DÜZ RENK ARKA PLAN KALDIRMA ========== */
+      const bgInput = pEl('vkBgInput'), bgCanvas = pEl('vkBgCanvas'), bgColor = pEl('vkBgColor');
+      const bgTolerance = pEl('vkBgTolerance'), bgApply = pEl('vkBgApply'), bgReset = pEl('vkBgReset'), bgDownload = pEl('vkBgDownload'), bgStatus = pEl('vkBgStatus');
+      let bgOriginal = null, bgFileName = '', bgBusy = false, bgResult = false;
+      function bgControls(value) {
+        bgBusy = value; [bgInput, bgColor, bgTolerance, bgApply, bgReset].forEach(el => el.disabled = value);
+        bgDownload.disabled = value || !bgResult;
+      }
+      function pixelHex(data, index = 0) { return '#' + [data[index],data[index+1],data[index+2]].map(v=>v.toString(16).padStart(2,'0')).join(''); }
+      function restoreBg() {
+        if (!bgOriginal) return;
+        bgCanvas.getContext('2d').putImageData(bgOriginal, 0, 0);
+        bgColor.value = pixelHex(bgOriginal.data);
+        bgResult = false; bgDownload.disabled = true; bgStatus.textContent = '';
+      }
+      bgInput.addEventListener('change', async () => {
+        if (bgBusy || !bgInput.files[0]) return;
+        const file = bgInput.files[0]; let loaded = null;
+        bgOriginal = null; bgResult = false; bgControls(true); bgStatus.textContent = t('bg_loading');
+        pEl('vkBgWorkspace').classList.add('hidden');
+        try {
+          const header = inspectImageHeader(await file.arrayBuffer());
+          if (!header || header.animated) throw new Error('Unsupported');
+          loaded = await loadImageFromFile(file);
+          const width = loaded.img.naturalWidth, height = loaded.img.naturalHeight;
+          if (!width || !height || width * height > 12000000 || Math.max(width,height) > 12000) throw new Error('Too large');
+          bgCanvas.width = width; bgCanvas.height = height;
+          const ctx = bgCanvas.getContext('2d', { willReadFrequently: true });
+          if (!ctx) throw new Error('Canvas');
+          ctx.drawImage(loaded.img,0,0,width,height); bgOriginal = ctx.getImageData(0,0,width,height);
+          bgFileName = baseName(file.name); pEl('vkBgWorkspace').classList.remove('hidden'); restoreBg();
+        } catch { bgStatus.textContent = t('bg_error'); bgCanvas.width = bgCanvas.height = 1; }
+        finally { if (loaded) URL.revokeObjectURL(loaded.url); bgControls(false); bgInput.value = ''; }
+      });
+      bgTolerance.addEventListener('input', () => { pEl('vkBgTolValue').textContent = bgTolerance.value; bgResult = false; bgDownload.disabled = true; });
+      bgColor.addEventListener('input', () => { bgResult = false; bgDownload.disabled = true; });
+      bgCanvas.addEventListener('click', event => {
+        if (!bgOriginal || bgBusy) return;
+        const rect = bgCanvas.getBoundingClientRect();
+        const x = Math.max(0, Math.min(bgOriginal.width-1, Math.floor((event.clientX-rect.left)*bgOriginal.width/rect.width)));
+        const y = Math.max(0, Math.min(bgOriginal.height-1, Math.floor((event.clientY-rect.top)*bgOriginal.height/rect.height)));
+        bgColor.value = pixelHex(bgOriginal.data, (y*bgOriginal.width+x)*4);
+        bgResult = false; bgDownload.disabled = true;
+      });
+      bgReset.addEventListener('click', restoreBg);
+      // Flood-fill only edge-connected pixels close to the chosen color; keep interior details.
+      async function removeEdgeBackground(source, width, height, rgb, tolerance, yieldWork = () => Promise.resolve()) {
+        const output = new Uint8ClampedArray(source), count = width*height;
+        const seen = new Uint8Array(count), queue = new Int32Array(count);
+        let head = 0, tail = 0, removed = 0;
+        const threshold = tolerance*tolerance;
+        const visit = p => {
+          if (seen[p]) return; seen[p] = 1;
+          const off = p*4, r=source[off]-rgb[0], g=source[off+1]-rgb[1], b=source[off+2]-rgb[2];
+          if (source[off+3] !== 0 && r*r+g*g+b*b > threshold) return;
+          queue[tail++] = p;
+          if (output[off+3] !== 0) { output[off+3] = 0; removed++; }
+        };
+        for (let x=0; x<width; x++) { visit(x); visit((height-1)*width+x); }
+        for (let y=0; y<height; y++) { visit(y*width); visit(y*width+width-1); }
+        while (head < tail) {
+          const p = queue[head++], x=p%width, y=Math.floor(p/width);
+          if (x>0) visit(p-1); if (x<width-1) visit(p+1);
+          if (y>0) visit(p-width); if (y<height-1) visit(p+width);
+          if (head%100000===0) await yieldWork();
+        }
+        return { data: output, removed };
+      }
+      bgApply.addEventListener('click', async () => {
+        if (!bgOriginal || bgBusy) return;
+        bgResult = false; bgControls(true); bgStatus.textContent = t('bg_work');
+        try {
+          const rgb = [1,3,5].map(i=>parseInt(bgColor.value.slice(i,i+2),16));
+          await new Promise(r=>setTimeout(r,0));
+          const result = await removeEdgeBackground(bgOriginal.data,bgOriginal.width,bgOriginal.height,rgb,Number(bgTolerance.value),()=>new Promise(r=>setTimeout(r,0)));
+          bgCanvas.getContext('2d').putImageData(new ImageData(result.data,bgOriginal.width,bgOriginal.height),0,0);
+          bgResult = result.removed > 0; bgStatus.textContent = t(bgResult ? 'bg_done' : 'bg_none');
+        } catch { bgStatus.textContent = t('bg_error'); }
+        finally { bgControls(false); }
+      });
+      bgDownload.addEventListener('click', () => {
+        if (!bgResult || bgBusy) return;
+        bgCanvas.toBlob(blob => { if (blob) downloadBlob(blob,bgFileName+'-transparent.png'); else bgStatus.textContent=t('bg_error'); },'image/png');
+      });
 
       // İlk yüklemede dili uygula
       applyLanguage(currentLang, false);
