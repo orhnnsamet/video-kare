@@ -2646,5 +2646,64 @@
       applyLanguage(currentLang, false);
     })();
   </script>
+  <!-- Ortak TR/EN Dil Eşitleme (Video, PDF, Görsel) -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        const btnTr = document.getElementById('langBtnTr');
+        const btnEn = document.getElementById('langBtnEn');
+
+        function syncNavButtons(lang) {
+          const pdfLink = document.querySelector('header a[href="/pdf"]');
+          const imgLink = document.querySelector('header a[href="/gorsel"]');
+          if (pdfLink) {
+            pdfLink.innerHTML = lang === 'en'
+              ? '<span class="hidden sm:inline">📄</span><span>PDF<span class="hidden sm:inline"> Tools</span></span>'
+              : '<span class="hidden sm:inline">📄</span><span>PDF<span class="hidden sm:inline"> Araçları</span></span>';
+          }
+          if (imgLink) {
+            imgLink.innerHTML = lang === 'en'
+              ? '<span class="hidden sm:inline">🖼️</span><span>Image</span>'
+              : '<span class="hidden sm:inline">🖼️</span><span>Görsel</span>';
+          }
+        }
+
+        function saveSharedLang(lang) {
+          localStorage.setItem('vk_lang', lang);
+          localStorage.setItem('videokare_lang', lang);
+          localStorage.setItem('lang', lang);
+        }
+
+        if (btnTr) {
+          btnTr.addEventListener('click', (e) => {
+            if (e.isTrusted) saveSharedLang('tr');
+            syncNavButtons('tr');
+          });
+        }
+
+        if (btnEn) {
+          btnEn.addEventListener('click', (e) => {
+            if (e.isTrusted) saveSharedLang('en');
+            syncNavButtons('en');
+          });
+        }
+
+        const urlLang = new URLSearchParams(window.location.search).get('lang');
+        const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+        const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+        const targetLang = (urlLang === 'tr' || urlLang === 'en')
+          ? urlLang
+          : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
+
+        if (targetLang === 'en' && btnEn) {
+          btnEn.click();
+        } else if (targetLang === 'tr' && btnTr) {
+          btnTr.click();
+        } else {
+          syncNavButtons(targetLang);
+        }
+      }, 0);
+    });
+  </script>
 </body>
 </html>
