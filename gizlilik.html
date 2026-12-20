@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VideoKare — Gizlilik Politikası ve Kullanım Koşulları</title>
+  <link rel="canonical" href="https://videokare.pages.dev/gizlilik" />
+  <meta name="description" content="VideoKare gizlilik politikası, %100 tarayıcı içi dosya işleme güvencesi, çerezler, reklam ortakları ve kullanım koşulları." />
+  <meta name="robots" content="index, follow" />
+
+  <meta property="og:url" content="https://videokare.pages.dev/gizlilik" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="VideoKare — Gizlilik Politikası / Privacy Policy" />
+  <meta property="og:description" content="VideoKare dosyalarınızı sunucuya yüklemez. Tüm video, PDF ve görsel işlemleri cihazınızda gerçekleşir." />
+  <meta property="og:locale" content="tr_TR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'%3EVK%3C/text%3E%3C/svg%3E" />
+
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+  </style>
+
+  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
+  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <meta name="theme-color" content="#020617" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
+
+  <!-- Üst Menü -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-4xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
+      <a href="/" class="flex items-center gap-2 shrink-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-white font-extrabold text-xs shadow-lg shadow-indigo-500/20">
+          VK
+        </div>
+        <span class="font-extrabold text-sm sm:text-base tracking-tight">VideoKare</span>
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+        <a href="/" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition" data-i18n="nav_video">Video</a>
+        <a href="/pdf" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition">PDF</a>
+        <a href="/gorsel" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition" data-i18n="nav_image">Görsel</a>
+
+        <!-- TR | EN Dil Seçici -->
+        <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
+          <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+        </div>
+
+        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <div class="mb-8">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-3">
+        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span data-i18n="badge">Sıfır Sunucu Yüklemesi • Tam Gizlilik</span>
+      </div>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-2" data-i18n="title">Gizlilik Politikası ve Kullanım Koşulları</h1>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="updated">Son güncelleme: 20 Aralık 2026</p>
+    </div>
+
+    <div class="space-y-6 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="s1_title">1. Dosyalarınız Asla Sunuculara Yüklenmez</h2>
+        <p data-i18n="s1_body">
+          VideoKare (videokare.pages.dev) üzerindeki tüm video, ses (MP3/WAV), PDF ve görsel işleme araçları %100 istemci tarafında (tarayıcınızın kendi belleğinde) çalışır. Seçtiğiniz videolar, belgeler veya fotoğraflar hiçbir sunucuya gönderilmez, kopyalanmaz, depolanmaz veya üçüncü taraflarla paylaşılmaz. Sekmeyi kapattığınızda geçici bellek tamamen temizlenir.
+        </p>
+      </section>
+
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="s2_title">2. Yerel Depolama (LocalStorage) ve Tercihler</h2>
+        <p data-i18n="s2_body">
+          Site, yalnızca seçtiğiniz tema (koyu/açık mod) ve dil tercihini (Türkçe/İngilizce) hatırlamak amacıyla tarayıcınızın yerel depolama alanını (localStorage) kullanır. Üyelik sistemi bulunmadığı için ad, şifre veya kişisel hesap bilgisi toplanmaz.
+        </p>
+      </section>
+
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="s3_title">3. Ziyaretçi İstatistikleri ve Üçüncü Taraf Reklamlar</h2>
+        <p class="mb-3" data-i18n="s3_p1">
+          Sitenin performansını ve ziyaretçi yoğunluğunu anlamak için gizlilik odaklı, kişisel veri ve takip çerezi kullanmayan Cloudflare Web Analytics kullanılmaktadır.
+        </p>
+        <p data-i18n="s3_p2">
+          VideoKare'nin ücretsiz kalabilmesi için araç sayfalarında üçüncü taraf reklam ağları (Adsterra ve/veya ileride Google AdSense) aracılığıyla reklamlar gösterilebilir. Bu reklam sağlayıcıları, kendi gizlilik politikaları kapsamında çerez veya benzeri teknolojiler kullanarak ilgili reklamlar sunabilir. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman sınırlandırabilir veya temizleyebilirsiniz.
+        </p>
+      </section>
+
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="s4_title">4. Kullanım Koşulları ve Sorumluluk</h2>
+        <ul class="list-disc pl-5 space-y-1.5">
+          <li data-i18n="s4_li1">VideoKare araçları "olduğu gibi" ücretsiz olarak sunulmaktadır; önemli belgelerinizin her zaman yedeğini bulundurmanız önerilir.</li>
+          <li data-i18n="s4_li2">Kullanıcılar, araçlarla işledikleri medya ve belgelerin telif hakları ile yasal kullanım izinlerinden bizzat sorumludur.</li>
+          <li data-i18n="s4_li3">Hizmet, önceden bildirim yapılmaksızın güncellenebilir veya geliştirilebilir.</li>
+        </ul>
+      </section>
+
+      <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2" data-i18n="s5_title">5. İletişim ve Geri Bildirim</h2>
+        <p class="mb-3" data-i18n="s5_body">
+          Gizlilik politikası, telif hakları, hata bildirimleri veya yeni araç önerileri için aşağıdaki kanallardan bizimle iletişime geçebilirsiniz:
+        </p>
+        <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-semibold">
+          <a href="https://github.com/orhnnsamet/video-kare/issues" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-indigo-500/15 text-indigo-600 dark:text-indigo-300 border border-indigo-500/30 hover:bg-indigo-600 hover:text-white transition" data-i18n="s5_github">
+            GitHub Geri Bildirim Sayfası
+          </a>
+          <!-- İsteğe bağlı: Aşağıdaki adresi kendi iletişim e-postanla değiştirip yorum satırını kaldırabilirsin -->
+          <!-- <a href="mailto:ILETISIM_EPOSTANIZ@gmail.com" class="px-4 py-2 rounded-xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-300 border border-emerald-500/30 hover:bg-emerald-600 hover:text-white transition">ILETISIM_EPOSTANIZ@gmail.com</a> -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
+    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <a href="/" class="underline hover:text-indigo-500" data-i18n="nav_video">Video</a>,
+    <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>,
+    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Görsel</a> •
+    <a href="/gizlilik" class="underline hover:text-indigo-500" data-i18n="nav_privacy">Gizlilik Politikası</a>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const I18N = {
+        tr: {
+          page_title: 'VideoKare — Gizlilik Politikası ve Kullanım Koşulları',
+          nav_video: 'Video',
+          nav_image: 'Görsel',
+          nav_privacy: 'Gizlilik Politikası',
+          badge: 'Sıfır Sunucu Yüklemesi • Tam Gizlilik',
+          title: 'Gizlilik Politikası ve Kullanım Koşulları',
+          updated: 'Son güncelleme: 20 Aralık 2026',
+          s1_title: '1. Dosyalarınız Asla Sunuculara Yüklenmez',
+          s1_body: "VideoKare (videokare.pages.dev) üzerindeki tüm video, ses (MP3/WAV), PDF ve görsel işleme araçları %100 istemci tarafında (tarayıcınızın kendi belleğinde) çalışır. Seçtiğiniz videolar, belgeler veya fotoğraflar hiçbir sunucuya gönderilmez, kopyalanmaz, depolanmaz veya üçüncü taraflarla paylaşılmaz. Sekmeyi kapattığınızda geçici bellek tamamen temizlenir.",
+          s2_title: '2. Yerel Depolama (LocalStorage) ve Tercihler',
+          s2_body: 'Site, yalnızca seçtiğiniz tema (koyu/açık mod) ve dil tercihini (Türkçe/İngilizce) hatırlamak amacıyla tarayıcınızın yerel depolama alanını (localStorage) kullanır. Üyelik sistemi bulunmadığı için ad, şifre veya kişisel hesap bilgisi toplanmaz.',
+          s3_title: '3. Ziyaretçi İstatistikleri ve Üçüncü Taraf Reklamlar',
+          s3_p1: 'Sitenin performansını ve ziyaretçi yoğunluğunu anlamak için gizlilik odaklı, kişisel veri ve takip çerezi kullanmayan Cloudflare Web Analytics kullanılmaktadır.',
+          s3_p2: "VideoKare'nin ücretsiz kalabilmesi için araç sayfalarında üçüncü taraf reklam ağları (Adsterra ve/veya ileride Google AdSense) aracılığıyla reklamlar gösterilebilir. Bu reklam sağlayıcıları, kendi gizlilik politikaları kapsamında çerez veya benzeri teknolojiler kullanarak ilgili reklamlar sunabilir. Tarayıcı ayarlarınızdan çerezleri dilediğiniz zaman sınırlandırabilir veya temizleyebilirsiniz.",
+          s4_title: '4. Kullanım Koşulları ve Sorumluluk',
+          s4_li1: 'VideoKare araçları "olduğu gibi" ücretsiz olarak sunulmaktadır; önemli belgelerinizin her zaman yedeğini bulundurmanız önerilir.',
+          s4_li2: 'Kullanıcılar, araçlarla işledikleri medya ve belgelerin telif hakları ile yasal kullanım izinlerinden bizzat sorumludur.',
+          s4_li3: 'Hizmet, önceden bildirim yapılmaksızın güncellenebilir veya geliştirilebilir.',
+          s5_title: '5. İletişim ve Geri Bildirim',
+          s5_body: 'Gizlilik politikası, telif hakları, hata bildirimleri veya yeni araç önerileri için aşağıdaki kanallardan bizimle iletişime geçebilirsiniz:',
+          s5_github: 'GitHub Geri Bildirim Sayfası',
+          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz'
+        },
+        en: {
+          page_title: 'VideoKare — Privacy Policy & Terms of Use',
+          nav_video: 'Video',
+          nav_image: 'Image',
+          nav_privacy: 'Privacy Policy',
+          badge: 'Zero Server Uploads • Complete Privacy',
+          title: 'Privacy Policy & Terms of Use',
+          updated: 'Last updated: December 20, 2026',
+          s1_title: '1. Your Files Are Never Uploaded to Any Server',
+          s1_body: 'All video, audio (MP3/WAV), PDF, and image tools on VideoKare (videokare.pages.dev) run 100% client-side inside your web browser. Your videos, documents, and photos never leave your device, and are never uploaded, stored, or shared with third parties. Closing the browser tab clears all temporary memory.',
+          s2_title: '2. Local Storage & Preferences',
+          s2_body: 'We use your browser’s localStorage solely to remember your theme (dark/light mode) and language preference (Turkish/English). Because there is no account or login system, we do not collect names, passwords, or personal profile data.',
+          s3_title: '3. Analytics & Third-Party Advertising',
+          s3_p1: 'To measure site traffic and performance without tracking individual users, we use privacy-first, cookie-free Cloudflare Web Analytics.',
+          s3_p2: 'To keep VideoKare completely free, tool pages may display advertisements served by third-party ad networks (such as Adsterra and/or Google AdSense). These partners may use cookies or similar technologies under their own privacy policies to deliver relevant ads. You can restrict or clear cookies at any time via your browser settings.',
+          s4_title: '4. Terms of Use & Disclaimer',
+          s4_li1: 'VideoKare tools are provided free of charge "as is"; we recommend keeping backups of important files.',
+          s4_li2: 'Users are solely responsible for ensuring they have the legal rights and permissions for any media or documents they process.',
+          s4_li3: 'Features and tools may be updated or improved at any time without prior notice.',
+          s5_title: '5. Contact & Feedback',
+          s5_body: 'For privacy inquiries, copyright notices, bug reports, or feature requests, you can reach us through the link below:',
+          s5_github: 'GitHub Feedback Page',
+          footer_pre: 'VideoKare — 100% Browser-Based Free'
+        }
+      };
+
+      const urlLang = new URLSearchParams(window.location.search).get('lang');
+      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
+
+      const langBtnTr = document.getElementById('langBtnTr');
+      const langBtnEn = document.getElementById('langBtnEn');
+
+      function applyLanguage(lang, persist = false) {
+        currentLang = lang === 'en' ? 'en' : 'tr';
+        if (persist) {
+          localStorage.setItem('vk_lang', currentLang);
+          localStorage.setItem('videokare_lang', currentLang);
+          localStorage.setItem('lang', currentLang);
+        }
+        document.documentElement.lang = currentLang;
+        document.title = I18N[currentLang].page_title;
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (I18N[currentLang][key]) el.textContent = I18N[currentLang][key];
+        });
+
+        const activeCls = 'px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer bg-indigo-600 text-white shadow-sm';
+        const idleCls = 'px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white';
+        langBtnTr.className = currentLang === 'tr' ? activeCls : idleCls;
+        langBtnEn.className = currentLang === 'en' ? activeCls : idleCls;
+      }
+
+      langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
+      langBtnEn.addEventListener('click', () => applyLanguage('en', true));
+
+      const htmlEl = document.documentElement;
+      const themeBtn = document.getElementById('themeToggle');
+      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const syncThemeIcon = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
+      syncThemeIcon();
+      themeBtn.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        syncThemeIcon();
+      });
+
+      applyLanguage(currentLang, false);
+    });
+  </script>
+</body>
+</html>
