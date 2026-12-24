@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wi-Fi QR Kod Oluşturucu — Ücretsiz Wi-Fi Şifre Paylaşım QR Kodu | VideoKare</title>
-  <link rel="canonical" href="https://videokare.pages.dev/wifi-qr-kod" />
+  <title>Wi-Fi QR Kod Oluşturucu — Ücretsiz Wi-Fi Şifre Paylaşım QR Kodu | AnyFileBox</title>
+  <link rel="canonical" href="https://anyfilebox.com/wifi-qr-kod" />
   <meta name="description" content="Ev, kafe ve ofis interneti için saniyeler içinde ücretsiz Wi-Fi QR kodu ve yazdırılabilir Wi-Fi kartı oluşturun. Şifreniz sunucuya gönderilmez, iPhone ve Android ile tam uyumlu." />
   <meta name="robots" content="index, follow" />
 
-  <meta property="og:url" content="https://videokare.pages.dev/wifi-qr-kod" />
+  <meta property="og:url" content="https://anyfilebox.com/wifi-qr-kod" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Wi-Fi QR Kod Oluşturucu — %100 Tarayıcı İçi ve Yazdırılabilir Kart | VideoKare" />
+  <meta property="og:site_name" content="AnyFileBox" />
+  <meta property="og:title" content="Wi-Fi QR Kod Oluşturucu — %100 Tarayıcı İçi ve Yazdırılabilir Kart | AnyFileBox" />
   <meta property="og:description" content="Wi-Fi adınızı ve şifrenizi yazın; misafirlerinizin kamerayla tek dokunuşta bağlanacağı QR kodu ve yazdırılabilir kartı anında indirin." />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Wi-Fi QR Kod Oluşturucu — %100 Tarayıcı İçi ve Yazdırılabilir Kart | AnyFileBox" />
+  <meta name="twitter:description" content="Wi-Fi adınızı ve şifrenizi yazın; QR kodu ve yazdırılabilir kartı anında indirin." />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='18'%3EWiFi%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google JSON-LD (Yazılım + SSS Zengin Sonuç) -->
+  <!-- Google JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "VideoKare Wi-Fi QR Kod Oluşturucu",
-        "url": "https://videokare.pages.dev/wifi-qr-kod",
+        "name": "AnyFileBox Wi-Fi QR Kod Oluşturucu",
+        "url": "https://anyfilebox.com/wifi-qr-kod",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "Web",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -49,7 +52,7 @@
             "name": "Girdiğim Wi-Fi şifresi internete veya sunucuya gönderiliyor mu?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hayır. VideoKare Wi-Fi QR Oluşturucu %100 tarayıcı içinde çalışır. Yazdığınız ağ adı ve şifre hiçbir sunucuya gönderilmez, kaydedilmez ve sayfa açıldıktan sonra internet kapalıyken bile QR kod üretebilirsiniz."
+              "text": "Hayır. AnyFileBox Wi-Fi QR Oluşturucu %100 tarayıcı içinde çalışır. Yazdığınız ağ adı ve şifre hiçbir sunucuya gönderilmez, kaydedilmez ve sayfa açıldıktan sonra internet kapalıyken bile QR kod üretebilirsiniz."
             }
           },
           {
@@ -80,24 +83,24 @@
     };
   </script>
 
-  <!-- Tarayıcı İçi QR Kütüphanesi -->
+  <!-- Client-Side QR Library -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
 
   <style>
     html, body { font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
   </style>
 
-  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
-  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <!-- Social Share Image (og:image) & PWA -->
+  <meta property="og:image" content="https://anyfilebox.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta name="twitter:image" content="https://anyfilebox.com/og-image.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <meta name="apple-mobile-web-app-title" content="AnyFileBox" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -108,7 +111,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- Üst Menü -->
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
       <a href="/wifi-qr-kod" class="flex items-center gap-2 shrink-0">
@@ -116,7 +119,7 @@
           WiFi
         </div>
         <div>
-          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-cyan-500">Wi-Fi</span></span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">AnyFileBox <span class="hidden sm:inline text-cyan-500">Wi-Fi</span></span>
           <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Wi-Fi QR Kod Oluşturucu</span>
         </div>
       </a>
@@ -128,13 +131,13 @@
         <a href="/qr" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-600 text-cyan-600 dark:text-cyan-300 hover:text-white border border-cyan-500/30 transition" data-i18n="nav_all_qr">Tüm QR</a>
         <a href="/ses" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-pink-500/15 hover:bg-pink-600 text-pink-600 dark:text-pink-300 hover:text-white border border-pink-500/30 transition">MP3</a>
 
-        <!-- TR | EN Dil Seçici -->
+        <!-- EN | TR Language Switcher -->
         <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
-          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
           <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
         </div>
 
-        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle Theme" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm cursor-pointer">☀️</button>
       </div>
     </div>
   </header>
@@ -150,9 +153,9 @@
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">Ev, kafe veya ofis internetiniz için tek dokunuşla bağlanılan QR kod ve yazdırılabilir Wi-Fi kartı oluşturun. Süre sınırı ve filigran yok.</p>
     </section>
 
-    <!-- Ana Wi-Fi QR Paneli -->
+    <!-- Main Wi-Fi QR Panel -->
     <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm grid md:grid-cols-2 gap-7 items-start">
-      <!-- Sol Form -->
+      <!-- Left Form -->
       <div class="space-y-4">
         <div>
           <label for="wifiSsid" class="block text-xs font-bold mb-1.5" data-i18n="label_ssid">Wi-Fi Ağ Adı (SSID)</label>
@@ -205,7 +208,7 @@
         </div>
       </div>
 
-      <!-- Sağ Canlı Önizleme & İndirme -->
+      <!-- Right Live Preview & Download -->
       <div class="bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col items-center text-center gap-4">
         <div class="bg-white text-slate-900 rounded-2xl p-5 shadow-xl border border-slate-200 w-full max-w-[290px]">
           <div id="previewCardTitle" class="text-sm font-extrabold tracking-tight text-cyan-600 mb-3">📶 Ücretsiz Wi-Fi</div>
@@ -227,20 +230,20 @@
       </div>
     </section>
 
-    <!-- Reklam Alanı (Adsterra Native Banner) -->
+    <!-- Sponsored Area (Adsterra Native Banner) -->
     <div id="adsterra-slot" class="my-8">
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/725801b399a50db511dba451868a7cac"></script>
       <div id="container-725801b399a50db511dba451868a7cac"></div>
     </div>
 
-    <!-- SEO Bilgi & SSS -->
+    <!-- SEO Info & FAQ -->
     <section class="mt-10 grid md:grid-cols-2 gap-6">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-3">
         <h2 class="text-base font-bold" data-i18n="how_title">Wi-Fi QR Kodu Nerelerde Kullanılır?</h2>
         <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 list-disc pl-5">
-          <li data-i18n="how_1"><strong>Ev &amp; Misafirler:</strong> Karmaşık modem şifresini tek tek söylemek yerine çerçeveleyip veya telefon ekranından okutup saniyede bağlanın.</li>
-          <li data-i18n="how_2"><strong>Kafe, Restoran &amp; Otel:</strong> "Wi-Fi Kartı İndir" ile yüksek çözünürlüklü masa kartı oluşturup yazıcıdan doğrudan çıktı alın.</li>
-          <li data-i18n="how_3"><strong>Ofis &amp; Toplantı Odaları:</strong> Konuk ağı şifresini paylaşmadan güvenli bağlantı sağlayın.</li>
+          <li><strong data-i18n="how_1_b">Ev &amp; Misafirler:</strong> <span data-i18n="how_1">Karmaşık modem şifresini tek tek söylemek yerine çerçeveleyip veya telefon ekranından okutup saniyede bağlanın.</span></li>
+          <li><strong data-i18n="how_2_b">Kafe, Restoran &amp; Otel:</strong> <span data-i18n="how_2">"Wi-Fi Kartı İndir" ile yüksek çözünürlüklü masa kartı oluşturup yazıcıdan doğrudan çıktı alın.</span></li>
+          <li><strong data-i18n="how_3_b">Ofis &amp; Toplantı Odaları:</strong> <span data-i18n="how_3">Konuk ağı şifresini paylaşmadan güvenli bağlantı sağlayın.</span></li>
         </ul>
         <p class="text-xs text-slate-500 dark:text-slate-400 pt-1">
           <span data-i18n="cross_pre">Bağlantı, WhatsApp, vCard QR kodu oluşturmak veya kameradan QR okutmak için</span>
@@ -264,7 +267,7 @@
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <span data-i18n="footer_pre">AnyFileBox — %100 Tarayıcı İçi Ücretsiz</span>
     <a href="/" class="underline hover:text-indigo-500" data-i18n="nav_video">Video</a>,
     <a href="/videodan-mp3" class="underline hover:text-amber-500" data-i18n="nav_v2mp3">Videodan MP3</a>,
     <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>,
@@ -272,8 +275,8 @@
     <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Görsel</a>,
     <a href="/fotograf-kucultme" class="underline hover:text-emerald-500" data-i18n="nav_kb">KB Küçült</a>,
     <a href="/qr" class="underline hover:text-cyan-500">QR</a>,
-    <a href="/ses" class="underline hover:text-pink-500">MP3 / Ses</a> •
-    <a href="/gizlilik" class="underline hover:text-indigo-500">Gizlilik / Privacy</a>
+    <a href="/ses" class="underline hover:text-pink-500" data-i18n="nav_audio">MP3 / Ses</a> ·
+    <a href="/gizlilik" class="underline hover:text-indigo-500" data-i18n="nav_privacy">Gizlilik</a>
   </footer>
 
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white bg-cyan-600"></div>
@@ -282,9 +285,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       const I18N = {
         tr: {
-          page_title: 'Wi-Fi QR Kod Oluşturucu — Ücretsiz Wi-Fi Şifre Paylaşım QR Kodu | VideoKare',
+          page_title: 'Wi-Fi QR Kod Oluşturucu — Ücretsiz Wi-Fi Şifre Paylaşım QR Kodu | AnyFileBox',
+          page_desc: 'Ev, kafe ve ofis interneti için saniyeler içinde ücretsiz Wi-Fi QR kodu ve yazdırılabilir Wi-Fi kartı oluşturun. Şifreniz sunucuya gönderilmez.',
           brand_tagline: 'Wi-Fi QR Kod Oluşturucu',
-          nav_video: 'Video', nav_image: 'Görsel', nav_all_qr: 'Tüm QR', nav_v2mp3: 'Videodan MP3', nav_pdf_merge: 'PDF Birleştir', nav_kb: 'KB Küçült',
+          nav_video: 'Video', nav_image: 'Görsel', nav_all_qr: 'Tüm QR', nav_v2mp3: 'Videodan MP3', nav_pdf_merge: 'PDF Birleştir', nav_kb: 'KB Küçült', nav_audio: 'MP3 / Ses', nav_privacy: 'Gizlilik',
           hero_badge: '%100 Tarayıcı İçi • Wi-Fi Şifreniz Sunucuya Gönderilmez',
           hero_title: 'Ücretsiz Wi-Fi QR Kod Oluşturucu',
           hero_desc: 'Ev, kafe veya ofis internetiniz için tek dokunuşla bağlanılan QR kod ve yazdırılabilir Wi-Fi kartı oluşturun. Süre sınırı ve filigran yok.',
@@ -301,6 +305,12 @@
           btn_dl_qr: 'Sadece QR İndir (PNG)',
           btn_dl_card: '🖨️ Wi-Fi Kartı İndir',
           how_title: 'Wi-Fi QR Kodu Nerelerde Kullanılır?',
+          how_1_b: 'Ev & Misafirler:',
+          how_1: 'Karmaşık modem şifresini tek tek söylemek yerine çerçeveleyip veya telefon ekranından okutup saniyede bağlanın.',
+          how_2_b: 'Kafe, Restoran & Otel:',
+          how_2: '"Wi-Fi Kartı İndir" ile yüksek çözünürlüklü masa kartı oluşturup yazıcıdan doğrudan çıktı alın.',
+          how_3_b: 'Ofis & Toplantı Odaları:',
+          how_3: 'Konuk ağı şifresini paylaşmadan güvenli bağlantı sağlayın.',
           cross_pre: 'Bağlantı, WhatsApp, vCard QR kodu oluşturmak veya kameradan QR okutmak için',
           cross_link: 'tüm QR Araçları sayfasına',
           cross_post: 'geçebilirsiniz.',
@@ -309,14 +319,15 @@
           faq1_a: 'Evet. Hem iPhone (iOS 11+) hem de güncel tüm Android telefonların kendi kamera uygulaması Wi-Fi QR kodlarını doğrudan tanır ve "Ağa Katıl" bildirimi çıkarır.',
           faq2_q: 'Wi-Fi şifrem sunucuya kaydediliyor mu?',
           faq2_a: 'Kesinlikle hayır. QR kod tamamen kendi cihazınızın tarayıcısında üretilir. İnternet bağlantınızı kesseniz bile bu sayfa QR kodu sorunsuz oluşturur.',
-          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
+          footer_pre: 'AnyFileBox — %100 Tarayıcı İçi Ücretsiz',
           toast_qr_dl: 'Wi-Fi QR kodu PNG olarak indirildi!',
           toast_card_dl: 'Yazdırılabilir Wi-Fi kartı indirildi!'
         },
         en: {
-          page_title: 'Free Wi-Fi QR Code Generator & Printable Wi-Fi Card | VideoKare',
+          page_title: 'Free Wi-Fi QR Code Generator & Printable Wi-Fi Card | AnyFileBox',
+          page_desc: 'Create an instant Wi-Fi QR code and a printable Wi-Fi sign for your home, cafe, or office locally in your browser. Works on iPhone & Android.',
           brand_tagline: 'Wi-Fi QR Code Generator',
-          nav_video: 'Video', nav_image: 'Image', nav_all_qr: 'All QR', nav_v2mp3: 'Video to MP3', nav_pdf_merge: 'Merge PDF', nav_kb: 'Resize KB',
+          nav_video: 'Video', nav_image: 'Image', nav_all_qr: 'All QR', nav_v2mp3: 'Video to MP3', nav_pdf_merge: 'Merge PDF', nav_kb: 'Resize KB', nav_audio: 'MP3 / Audio', nav_privacy: 'Privacy',
           hero_badge: '100% Client-Side • Your Wi-Fi Password Never Leaves Your Device',
           hero_title: 'Free Wi-Fi QR Code Generator',
           hero_desc: 'Create an instant Wi-Fi QR code and a printable Wi-Fi sign for your home, cafe, or office. Works on iPhone & Android with no limits.',
@@ -333,6 +344,12 @@
           btn_dl_qr: 'Download QR Only (PNG)',
           btn_dl_card: '🖨️ Download Wi-Fi Card',
           how_title: 'Where to Use a Wi-Fi QR Code?',
+          how_1_b: 'Home & Guests:',
+          how_1: 'Let guests connect in one scan instead of spelling out long router passwords.',
+          how_2_b: 'Cafes, Restaurants & Hotels:',
+          how_2: 'Use "Download Wi-Fi Card" to export a crisp printable table sign.',
+          how_3_b: 'Offices & Meeting Rooms:',
+          how_3: 'Provide quick guest Wi-Fi access without manually sharing credentials.',
           cross_pre: 'Want URL, WhatsApp, vCard QR codes or a live QR scanner? Open',
           cross_link: 'all QR Tools',
           cross_post: '.',
@@ -341,18 +358,18 @@
           faq1_a: 'Yes. Both iOS (11+) and modern Android built-in camera apps recognize Wi-Fi QR codes natively and prompt to join the network.',
           faq2_q: 'Is my Wi-Fi password sent to any server?',
           faq2_a: 'Never. Everything is generated locally in your browser. Once loaded, this tool works even with your internet disconnected.',
-          footer_pre: 'VideoKare — 100% Browser-Based Free',
+          footer_pre: 'AnyFileBox — 100% Browser-Based Free',
           toast_qr_dl: 'Wi-Fi QR code downloaded!',
           toast_card_dl: 'Printable Wi-Fi card downloaded!'
         }
       };
 
-      const urlLang = new URLSearchParams(window.location.search).get('lang');
-      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
-      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      const savedLang = localStorage.getItem('anyfilebox_lang') || localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
       let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
 
-      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.tr[k] || k;
+      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k;
       const langBtnTr = document.getElementById('langBtnTr');
       const langBtnEn = document.getElementById('langBtnEn');
       const cardTitleInput = document.getElementById('cardTitleInput');
@@ -360,14 +377,18 @@
       const togglePassBtn = document.getElementById('togglePassBtn');
 
       function applyLanguage(lang, persist = false) {
-        currentLang = lang === 'en' ? 'en' : 'tr';
+        currentLang = lang === 'tr' ? 'tr' : 'en';
         if (persist) {
+          localStorage.setItem('anyfilebox_lang', currentLang);
           localStorage.setItem('vk_lang', currentLang);
           localStorage.setItem('videokare_lang', currentLang);
           localStorage.setItem('lang', currentLang);
         }
         document.documentElement.lang = currentLang;
         document.title = t('page_title');
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', t('page_desc'));
+
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.getAttribute('data-i18n');
           if (el.id === 'togglePassBtn') {
@@ -388,15 +409,19 @@
       langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
       langBtnEn.addEventListener('click', () => applyLanguage('en', true));
 
-      // Tema
+      // Theme
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
-      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const savedTheme = localStorage.getItem('anyfilebox_theme') || localStorage.getItem('videokare_theme') || localStorage.getItem('vk_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
       const syncTheme = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
       syncTheme();
       themeBtn.addEventListener('click', () => {
         htmlEl.classList.toggle('dark');
-        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        const nextTheme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('anyfilebox_theme', nextTheme);
+        localStorage.setItem('videokare_theme', nextTheme);
+        localStorage.setItem('vk_theme', nextTheme);
         syncTheme();
       });
 
@@ -422,7 +447,7 @@
       const qrCanvas = document.getElementById('qrCanvas');
 
       function getWifiData() {
-        const ssid = document.getElementById('wifiSsid').value.trim() || 'Ev_WiFi_5G';
+        const ssid = document.getElementById('wifiSsid').value.trim() || (currentLang === 'en' ? 'My_WiFi_5G' : 'Ev_WiFi_5G');
         const auth = document.getElementById('wifiAuth').value;
         const pass = auth === 'nopass' ? '' : wifiPass.value;
         const hidden = document.getElementById('wifiHidden').checked;
@@ -459,7 +484,7 @@
       document.getElementById('downloadQrBtn').onclick = () => {
         const { ssid } = getWifiData();
         const a = document.createElement('a');
-        a.download = `wifi-qr-${ssid.replace(/[^a-zA-Z0-9_-]/g, '') || 'kod'}.png`;
+        a.download = `wifi-qr-${ssid.replace(/[^a-zA-Z0-9_-]/g, '') || 'code'}.png`;
         a.href = qrCanvas.toDataURL('image/png');
         a.click();
         toast(t('toast_qr_dl'));
@@ -483,32 +508,32 @@
           card.height = 1140;
           const ctx = card.getContext('2d');
 
-          // Beyaz kart zemini
+          // White card background
           ctx.fillStyle = '#ffffff';
           ctx.fillRect(0, 0, card.width, card.height);
 
-          // Üst şerit
+          // Top banner
           const grad = ctx.createLinearGradient(0, 0, card.width, 0);
           grad.addColorStop(0, '#06b6d4');
           grad.addColorStop(1, '#2563eb');
           ctx.fillStyle = grad;
           ctx.fillRect(0, 0, card.width, 190);
 
-          // Başlık
+          // Title
           ctx.fillStyle = '#ffffff';
           ctx.font = '800 54px Inter, sans-serif';
           ctx.textAlign = 'center';
           ctx.fillText(data.title, card.width / 2, 115);
 
-          // Alt ipucu
+          // Scan hint
           ctx.fillStyle = '#475569';
           ctx.font = '600 28px Inter, sans-serif';
           ctx.fillText(t('card_scan_hint'), card.width / 2, 260);
 
-          // QR Kodu çiz
+          // Draw QR code
           ctx.drawImage(hiQr, (card.width - 560) / 2, 300, 560, 560);
 
-          // Ağ adı ve şifre
+          // Network name & password
           ctx.fillStyle = '#0f172a';
           ctx.font = '800 38px Inter, sans-serif';
           ctx.fillText(`${t('card_net')} ${data.ssid}`, card.width / 2, 955);
@@ -521,10 +546,10 @@
 
           ctx.fillStyle = '#94a3b8';
           ctx.font = '600 22px Inter, sans-serif';
-          ctx.fillText('videokare.pages.dev', card.width / 2, 1095);
+          ctx.fillText('anyfilebox.com', card.width / 2, 1095);
 
           const a = document.createElement('a');
-          a.download = `wifi-karti-${data.ssid.replace(/[^a-zA-Z0-9_-]/g, '') || 'kart'}.png`;
+          a.download = `wifi-card-${data.ssid.replace(/[^a-zA-Z0-9_-]/g, '') || 'card'}.png`;
           a.href = card.toDataURL('image/png');
           a.click();
           toast(t('toast_card_dl'));
