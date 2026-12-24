@@ -1,35 +1,38 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VideoKare QR — Ücretsiz QR Kod Oluşturucu ve Okuyucu</title>
-  <link rel="canonical" href="https://videokare.pages.dev/qr" />
-  <meta name="description" content="Link, Wi-Fi şifresi, WhatsApp ve vCard için ücretsiz QR kod oluşturun; görsel veya kameradan QR kod okuyun. %100 tarayıcı içi, filigran yok." />
+  <title>Free QR Code Generator &amp; Scanner — URL, Wi-Fi, WhatsApp &amp; vCard | AnyFileBox</title>
+  <link rel="canonical" href="https://anyfilebox.com/qr" />
+  <meta name="description" content="Generate free QR codes for URLs, Wi-Fi passwords, WhatsApp messages, and vCards, or scan QR codes from images and your camera. 100% browser-based with no watermarks." />
   <meta name="robots" content="index, follow" />
 
-  <meta property="og:url" content="https://videokare.pages.dev/qr" />
+  <meta property="og:url" content="https://anyfilebox.com/qr" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VideoKare QR — Free QR Code Generator & Scanner" />
-  <meta property="og:description" content="Create Wi-Fi, WhatsApp, vCard and URL QR codes or scan QR codes locally in your browser." />
-  <meta property="og:locale" content="tr_TR" />
-  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="AnyFileBox" />
+  <meta property="og:title" content="AnyFileBox QR — Free QR Code Generator &amp; Scanner" />
+  <meta property="og:description" content="Create Wi-Fi, WhatsApp, vCard, and URL QR codes or scan QR codes locally in your browser with zero uploads." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="tr_TR" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AnyFileBox QR — Free QR Code Generator &amp; Scanner" />
+  <meta name="twitter:description" content="Create Wi-Fi, WhatsApp, vCard, and URL QR codes or scan QR codes locally in your browser." />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='100%25' stop-color='%234f46e5'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'%3EQR%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google JSON-LD Yapısal Veri -->
+  <!-- Google JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "VideoKare QR Code Generator & Scanner",
-    "url": "https://videokare.pages.dev/qr",
+    "name": "AnyFileBox QR Code Generator & Scanner",
+    "url": "https://anyfilebox.com/qr",
     "applicationCategory": "UtilitiesApplication",
     "operatingSystem": "Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Free 100% client-side QR code generator for URL, Wi-Fi, WhatsApp, vCard and QR scanner from image or camera."
+    "description": "Free 100% client-side QR code generator for URL, Wi-Fi, WhatsApp, vCard, and QR scanner from image or camera."
   }
   </script>
 
@@ -47,7 +50,7 @@
     };
   </script>
 
-  <!-- QR Üretici ve Okuyucu Kütüphaneleri -->
+  <!-- QR Generator & Scanner Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js" defer></script>
 
@@ -56,17 +59,17 @@
     .drop-active { border-color: #06b6d4 !important; background-color: rgba(6, 182, 212, 0.1) !important; }
   </style>
 
-  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
-  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <!-- Social Share Image (og:image) & PWA -->
+  <meta property="og:image" content="https://anyfilebox.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta name="twitter:image" content="https://anyfilebox.com/og-image.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <meta name="apple-mobile-web-app-title" content="AnyFileBox" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -77,7 +80,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- Üst Menü -->
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
       <a href="/qr" class="flex items-center gap-2 shrink-0">
@@ -85,25 +88,27 @@
           QR
         </div>
         <div>
-          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-cyan-500">QR</span></span>
-          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Tarayıcı İçi QR Araçları</span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">AnyFileBox <span class="hidden sm:inline text-cyan-500">QR</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">In-Browser QR Tools</span>
         </div>
       </a>
 
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <a href="/" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition" data-i18n="nav_video">Video</a>
         <a href="/pdf" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition">PDF</a>
-        <a href="/gorsel" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition" data-i18n="nav_image">Görsel</a>
-<a href="/ses" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-500/15 hover:bg-pink-600 text-pink-600 dark:text-pink-300 hover:text-white border border-pink-500/30 transition shrink-0">
+        <a href="/gorsel" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition" data-i18n="nav_image">Image</a>
+        <a href="/ses" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-500/15 hover:bg-pink-600 text-pink-600 dark:text-pink-300 hover:text-white border border-pink-500/30 transition shrink-0">
           <span>🎵</span>
           <span>MP3</span>
         </a>
+
+        <!-- EN | TR Language Switcher -->
         <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
-          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
           <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
         </div>
 
-        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle Theme" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm cursor-pointer">☀️</button>
       </div>
     </div>
   </header>
@@ -112,68 +117,68 @@
     <section class="text-center max-w-2xl mx-auto mb-8">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20 mb-4">
         <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
-        <span data-i18n="hero_badge">%100 Tarayıcı İçi • Filigran ve Süre Sınırı Yok</span>
+        <span data-i18n="hero_badge">100% Client-Side • No Watermarks or Limits</span>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3" data-i18n="hero_title">Ücretsiz QR Kod Oluşturucu ve Okuyucu</h1>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">Bağlantı, Wi-Fi şifresi, WhatsApp veya kişi kartı (vCard) için anında QR kod üretin; görsel veya kameradan tarayın.</p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3" data-i18n="hero_title">Free QR Code Generator &amp; Scanner</h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">Generate QR codes for links, Wi-Fi passwords, WhatsApp, or vCards, and scan QR codes from images or your camera.</p>
     </section>
 
-    <!-- Mod Seçimi -->
+    <!-- Mode Switcher -->
     <div class="grid grid-cols-2 gap-3 mb-6">
-      <button type="button" data-mode="gen" class="qr-mode-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="mode_gen">✨ QR Kod Oluştur</button>
-      <button type="button" data-mode="scan" class="qr-mode-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="mode_scan">📷 QR Kod Oku (Görsel / Kamera)</button>
+      <button type="button" data-mode="gen" class="qr-mode-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="mode_gen">✨ Generate QR Code</button>
+      <button type="button" data-mode="scan" class="qr-mode-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="mode_scan">📷 Scan QR (Image / Camera)</button>
     </div>
 
-    <!-- OLUŞTURUCU -->
+    <!-- GENERATOR -->
     <section id="panel-gen" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm grid md:grid-cols-2 gap-6 items-start">
       <div class="space-y-4">
         <div>
-          <label class="block text-xs font-semibold mb-1.5" data-i18n="label_type">QR İçerik Türü</label>
+          <label class="block text-xs font-semibold mb-1.5" data-i18n="label_type">QR Content Type</label>
           <select id="qrType" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
-            <option value="url" data-i18n="type_url">Bağlantı / Metin (URL)</option>
-            <option value="wifi">Wi-Fi Ağ Bilgisi</option>
-            <option value="whatsapp">WhatsApp Mesaj</option>
-            <option value="vcard" data-i18n="type_vcard">Kişi Kartı (vCard)</option>
+            <option value="url" data-i18n="type_url">URL / Plain Text</option>
+            <option value="wifi" data-i18n="type_wifi">Wi-Fi Network</option>
+            <option value="whatsapp" data-i18n="type_wa">WhatsApp Message</option>
+            <option value="vcard" data-i18n="type_vcard">Contact Card (vCard)</option>
           </select>
         </div>
 
         <div id="fields-url">
-          <label class="block text-xs font-semibold mb-1.5" data-i18n="label_url">Bağlantı veya Metin</label>
-          <textarea id="qrText" rows="3" placeholder="https://videokare.pages.dev" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></textarea>
+          <label class="block text-xs font-semibold mb-1.5" data-i18n="label_url">URL or Text</label>
+          <textarea id="qrText" rows="3" placeholder="https://anyfilebox.com" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></textarea>
         </div>
 
         <div id="fields-wifi" class="hidden space-y-3">
-          <input id="wifiSsid" type="text" placeholder="Wi-Fi Adı (SSID)" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
-          <input id="wifiPass" type="text" placeholder="Şifre / Password" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+          <input id="wifiSsid" type="text" placeholder="Wi-Fi Name (SSID)" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+          <input id="wifiPass" type="text" placeholder="Password" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
           <select id="wifiAuth" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
             <option value="WPA">WPA / WPA2 / WPA3</option>
             <option value="WEP">WEP</option>
-            <option value="nopass">Şifresiz (Open)</option>
+            <option value="nopass" data-i18n="opt_wifi_open">Open (No Password)</option>
           </select>
         </div>
 
         <div id="fields-whatsapp" class="hidden space-y-3">
-          <input id="waPhone" type="text" placeholder="905551234567" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
-          <textarea id="waMsg" rows="2" placeholder="Merhaba, bilgi almak istiyorum." class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></textarea>
+          <input id="waPhone" type="text" placeholder="15551234567" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+          <textarea id="waMsg" rows="2" placeholder="Hello, I would like more information." class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"></textarea>
         </div>
 
         <div id="fields-vcard" class="hidden space-y-3">
-          <input id="vcName" type="text" placeholder="Ad Soyad / Full Name" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
-          <input id="vcTel" type="text" placeholder="+90 555 000 00 00" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
-          <input id="vcEmail" type="email" placeholder="ornek@alanadi.com" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+          <input id="vcName" type="text" placeholder="Full Name" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+          <input id="vcTel" type="text" placeholder="+1 555 000 0000" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
+          <input id="vcEmail" type="email" placeholder="name@example.com" class="w-full text-sm rounded-xl px-3.5 py-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700" />
         </div>
 
         <div class="grid grid-cols-3 gap-3 pt-1">
           <div>
-            <label class="block text-[11px] font-semibold mb-1" data-i18n="label_fg">Ön Renk</label>
+            <label class="block text-[11px] font-semibold mb-1" data-i18n="label_fg">Foreground</label>
             <input id="qrFg" type="color" value="#0f172a" class="w-full h-10 rounded-xl cursor-pointer bg-transparent" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold mb-1" data-i18n="label_bg">Arka Plan</label>
+            <label class="block text-[11px] font-semibold mb-1" data-i18n="label_bg">Background</label>
             <input id="qrBg" type="color" value="#ffffff" class="w-full h-10 rounded-xl cursor-pointer bg-transparent" />
           </div>
           <div>
-            <label class="block text-[11px] font-semibold mb-1" data-i18n="label_ecc">Hata Payı</label>
+            <label class="block text-[11px] font-semibold mb-1" data-i18n="label_ecc">Error Level</label>
             <select id="qrEcc" class="w-full h-10 text-xs rounded-xl px-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
               <option value="M">M (15%)</option>
               <option value="Q">Q (25%)</option>
@@ -187,26 +192,26 @@
       <div class="bg-slate-100 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 flex flex-col items-center justify-center gap-4">
         <canvas id="qrCanvas" class="rounded-2xl shadow-lg max-w-full"></canvas>
         <div class="flex flex-wrap justify-center gap-2.5">
-          <button id="qrDownloadBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-600/20 transition cursor-pointer" data-i18n="btn_download_png">PNG İndir</button>
-          <button id="qrCopyPayloadBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btn_copy_text">Metni Kopyala</button>
+          <button id="qrDownloadBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow-lg shadow-cyan-600/20 transition cursor-pointer" data-i18n="btn_download_png">Download PNG</button>
+          <button id="qrCopyPayloadBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btn_copy_text">Copy Payload</button>
         </div>
       </div>
     </section>
 
-    <!-- OKUYUCU -->
+    <!-- SCANNER -->
     <section id="panel-scan" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold" data-i18n="scan_title">QR Kod Tarayıcı</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="scan_desc">Ekran görüntüsü/fotoğraf yükleyin veya kameranızı açıp QR kodu okutun.</p>
+          <h2 class="text-lg font-bold" data-i18n="scan_title">QR Code Scanner</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="scan_desc">Upload an image/screenshot or open your camera to scan a QR code.</p>
         </div>
-        <button id="camToggleBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer" data-i18n="btn_cam_open">Kamerayı Aç</button>
+        <button id="camToggleBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer" data-i18n="btn_cam_open">Open Camera</button>
       </div>
 
       <label id="scanDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-cyan-500 rounded-2xl p-7 text-center cursor-pointer transition">
         <input id="scanInput" type="file" accept="image/*" class="hidden" />
         <div class="text-3xl mb-2">🖼️</div>
-        <p class="font-semibold text-sm" data-i18n="scan_drop">QR kod içeren görseli sürükleyin veya seçin</p>
+        <p class="font-semibold text-sm" data-i18n="scan_drop">Drag &amp; drop or choose an image with a QR code</p>
       </label>
 
       <div id="camBox" class="hidden rounded-2xl overflow-hidden border border-slate-800 bg-black relative">
@@ -214,16 +219,16 @@
       </div>
 
       <div id="scanResultBox" class="hidden p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 space-y-3">
-        <div class="text-xs font-bold text-cyan-500 uppercase" data-i18n="scan_result_label">Okunan İçerik</div>
+        <div class="text-xs font-bold text-cyan-500 uppercase" data-i18n="scan_result_label">Decoded Content</div>
         <p id="scanResultText" class="text-sm font-mono break-all select-all"></p>
         <div class="flex flex-wrap gap-2">
-          <button id="scanCopyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white cursor-pointer" data-i18n="btn_copy">Kopyala</button>
-          <a id="scanOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white" data-i18n="btn_open_link">Bağlantıyı Aç</a>
+          <button id="scanCopyBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-500 text-white cursor-pointer" data-i18n="btn_copy">Copy</button>
+          <a id="scanOpenLink" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white" data-i18n="btn_open_link">Open Link</a>
         </div>
       </div>
     </section>
 
-    <!-- Reklam Alanı (Adsterra Native Banner) -->
+    <!-- Sponsored Area (Adsterra Native Banner) -->
     <div id="adsterra-slot" class="my-8">
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/725801b399a50db511dba451868a7cac"></script>
       <div id="container-725801b399a50db511dba451868a7cac"></div>
@@ -231,13 +236,13 @@
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <span data-i18n="footer_pre">AnyFileBox — 100% Browser-Based Free</span>
     <a href="/" class="underline hover:text-indigo-500" data-i18n="nav_video">Video</a>,
     <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>,
-    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Görsel</a>,
-    <a href="/qr" class="underline hover:text-cyan-500">QR</a> •
-   <a href="/ses" class="underline hover:text-pink-500">MP3 / Ses</a> •
-    <a href="/gizlilik" class="underline hover:text-indigo-500">Gizlilik / Privacy</a>
+    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Image</a>,
+    <a href="/qr" class="underline hover:text-cyan-500">QR</a> ·
+    <a href="/ses" class="underline hover:text-pink-500" data-i18n="nav_audio">MP3 / Audio</a> ·
+    <a href="/gizlilik" class="underline hover:text-indigo-500" data-i18n="nav_privacy">Privacy</a>
   </footer>
 
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white bg-cyan-600"></div>
@@ -246,61 +251,73 @@
     document.addEventListener('DOMContentLoaded', () => {
       const I18N = {
         tr: {
-          page_title: 'VideoKare QR — Ücretsiz QR Kod Oluşturucu ve Okuyucu',
+          page_title: 'Ücretsiz QR Kod Oluşturucu ve Okuyucu — URL, Wi-Fi, WhatsApp | AnyFileBox',
+          page_desc: 'Link, Wi-Fi şifresi, WhatsApp ve vCard için ücretsiz QR kod oluşturun; görsel veya kameradan QR kod okuyun. %100 tarayıcı içi, filigran yok.',
           brand_tagline: 'Tarayıcı İçi QR Araçları',
-          nav_video: 'Video', nav_image: 'Görsel',
+          nav_video: 'Video', nav_image: 'Görsel', nav_audio: 'MP3 / Ses', nav_privacy: 'Gizlilik',
           hero_badge: '%100 Tarayıcı İçi • Filigran ve Süre Sınırı Yok',
           hero_title: 'Ücretsiz QR Kod Oluşturucu ve Okuyucu',
           hero_desc: 'Bağlantı, Wi-Fi şifresi, WhatsApp veya kişi kartı (vCard) için anında QR kod üretin; görsel veya kameradan tarayın.',
           mode_gen: '✨ QR Kod Oluştur', mode_scan: '📷 QR Kod Oku (Görsel / Kamera)',
-          label_type: 'QR İçerik Türü', type_url: 'Bağlantı / Metin (URL)', type_vcard: 'Kişi Kartı (vCard)',
+          label_type: 'QR İçerik Türü', type_url: 'Bağlantı / Metin (URL)', type_wifi: 'Wi-Fi Ağ Bilgisi', type_wa: 'WhatsApp Mesaj', type_vcard: 'Kişi Kartı (vCard)',
+          opt_wifi_open: 'Şifresiz (Open)',
           label_url: 'Bağlantı veya Metin', label_fg: 'Ön Renk', label_bg: 'Arka Plan', label_ecc: 'Hata Payı',
           btn_download_png: 'PNG İndir', btn_copy_text: 'Metni Kopyala',
           scan_title: 'QR Kod Tarayıcı', scan_desc: 'Ekran görüntüsü/fotoğraf yükleyin veya kameranızı açıp QR kodu okutun.',
           btn_cam_open: 'Kamerayı Aç', btn_cam_close: 'Kamerayı Kapat',
           scan_drop: 'QR kod içeren görseli sürükleyin veya seçin',
           scan_result_label: 'Okunan İçerik', btn_copy: 'Kopyala', btn_open_link: 'Bağlantıyı Aç',
-          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
-          toast_copied: 'Panoya kopyalandı!', toast_not_found: 'Görselde QR kod bulunamadı.'
+          footer_pre: 'AnyFileBox — %100 Tarayıcı İçi Ücretsiz',
+          toast_copied: 'Panoya kopyalandı!', toast_not_found: 'Görselde QR kod bulunamadı.', toast_cam_err: 'Kamera açılamadı.'
         },
         en: {
-          page_title: 'VideoKare QR — Free QR Code Generator & Scanner',
+          page_title: 'Free QR Code Generator & Scanner — URL, Wi-Fi, WhatsApp & vCard | AnyFileBox',
+          page_desc: 'Generate free QR codes for URLs, Wi-Fi passwords, WhatsApp messages, and vCards, or scan QR codes from images and your camera. 100% browser-based.',
           brand_tagline: 'In-Browser QR Tools',
-          nav_video: 'Video', nav_image: 'Image',
+          nav_video: 'Video', nav_image: 'Image', nav_audio: 'MP3 / Audio', nav_privacy: 'Privacy',
           hero_badge: '100% Client-Side • No Watermarks or Limits',
           hero_title: 'Free QR Code Generator & Scanner',
           hero_desc: 'Generate QR codes for links, Wi-Fi passwords, WhatsApp, or vCards, and scan QR codes from images or your camera.',
           mode_gen: '✨ Generate QR Code', mode_scan: '📷 Scan QR (Image / Camera)',
-          label_type: 'QR Content Type', type_url: 'URL / Plain Text', type_vcard: 'Contact Card (vCard)',
+          label_type: 'QR Content Type', type_url: 'URL / Plain Text', type_wifi: 'Wi-Fi Network', type_wa: 'WhatsApp Message', type_vcard: 'Contact Card (vCard)',
+          opt_wifi_open: 'Open (No Password)',
           label_url: 'URL or Text', label_fg: 'Foreground', label_bg: 'Background', label_ecc: 'Error Level',
           btn_download_png: 'Download PNG', btn_copy_text: 'Copy Payload',
           scan_title: 'QR Code Scanner', scan_desc: 'Upload an image/screenshot or open your camera to scan a QR code.',
           btn_cam_open: 'Open Camera', btn_cam_close: 'Close Camera',
           scan_drop: 'Drag & drop or choose an image with a QR code',
           scan_result_label: 'Decoded Content', btn_copy: 'Copy', btn_open_link: 'Open Link',
-          footer_pre: 'VideoKare — 100% Browser-Based Free',
-          toast_copied: 'Copied to clipboard!', toast_not_found: 'No QR code found in image.'
+          footer_pre: 'AnyFileBox — 100% Browser-Based Free',
+          toast_copied: 'Copied to clipboard!', toast_not_found: 'No QR code found in image.', toast_cam_err: 'Could not open camera.'
         }
       };
 
-      const urlLang = new URLSearchParams(window.location.search).get('lang');
-      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
-      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      const savedLang = localStorage.getItem('anyfilebox_lang') || localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
       let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
 
       const langBtnTr = document.getElementById('langBtnTr');
       const langBtnEn = document.getElementById('langBtnEn');
-      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.tr[k] || k;
+      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k;
 
       function applyLanguage(lang, persist = false) {
-        currentLang = lang === 'en' ? 'en' : 'tr';
+        currentLang = lang === 'tr' ? 'tr' : 'en';
         if (persist) {
+          localStorage.setItem('anyfilebox_lang', currentLang);
           localStorage.setItem('vk_lang', currentLang);
           localStorage.setItem('videokare_lang', currentLang);
           localStorage.setItem('lang', currentLang);
         }
         document.documentElement.lang = currentLang;
         document.title = t('page_title');
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', t('page_desc'));
+        const ogLocale = document.querySelector('meta[property="og:locale"]');
+        if (ogLocale) ogLocale.setAttribute('content', currentLang === 'tr' ? 'tr_TR' : 'en_US');
+        const ogAlt = document.querySelector('meta[property="og:locale:alternate"]');
+        if (ogAlt) ogAlt.setAttribute('content', currentLang === 'tr' ? 'en_US' : 'tr_TR');
+
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.getAttribute('data-i18n');
           if (k === 'btn_cam_open' && camStream) { el.textContent = t('btn_cam_close'); return; }
@@ -317,12 +334,16 @@
 
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
-      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const savedTheme = localStorage.getItem('anyfilebox_theme') || localStorage.getItem('videokare_theme') || localStorage.getItem('vk_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
       const syncTheme = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
       syncTheme();
       themeBtn.addEventListener('click', () => {
         htmlEl.classList.toggle('dark');
-        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        const nextTheme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('anyfilebox_theme', nextTheme);
+        localStorage.setItem('videokare_theme', nextTheme);
+        localStorage.setItem('vk_theme', nextTheme);
         syncTheme();
       });
 
@@ -335,7 +356,7 @@
         toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
       }
 
-      // Mod geçişi
+      // Mode switching
       let camStream = null, camRaf = null;
       const modeBtns = document.querySelectorAll('.qr-mode-btn');
       function setMode(mode) {
@@ -352,7 +373,7 @@
       modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
       setMode('gen');
 
-      // Oluşturucu
+      // Generator
       const qrType = document.getElementById('qrType');
       function buildPayload() {
         const type = qrType.value;
@@ -374,7 +395,7 @@
           const mail = document.getElementById('vcEmail').value.trim();
           return `BEGIN:VCARD\nVERSION:3.0\nFN:${n}\nTEL:${tel}\nEMAIL:${mail}\nEND:VCARD`;
         }
-        return document.getElementById('qrText').value.trim() || 'https://videokare.pages.dev';
+        return document.getElementById('qrText').value.trim() || 'https://anyfilebox.com';
       }
 
       const qrCanvas = document.getElementById('qrCanvas');
@@ -394,7 +415,7 @@
 
       document.getElementById('qrDownloadBtn').onclick = () => {
         const a = document.createElement('a');
-        a.download = 'videokare-qr.png';
+        a.download = 'anyfilebox-qr.png';
         a.href = qrCanvas.toDataURL('image/png');
         a.click();
       };
@@ -404,7 +425,7 @@
         toast(t('toast_copied'));
       };
 
-      // Okuyucu
+      // Scanner
       function showScanResult(text) {
         document.getElementById('scanResultBox').classList.remove('hidden');
         document.getElementById('scanResultText').textContent = text;
@@ -469,7 +490,7 @@
             camRaf = requestAnimationFrame(tick);
           };
           camRaf = requestAnimationFrame(tick);
-        } catch { toast('Kamera açılamadı.'); }
+        } catch { toast(t('toast_cam_err')); }
       };
 
       document.getElementById('scanCopyBtn').onclick = () => {
