@@ -1,35 +1,36 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ücretsiz PDF Araçları — Birleştir, Böl, Düzenle, Sıkıştır | VideoKare</title>
-  <link rel="canonical" href="https://videokare.pages.dev/pdf" />
-  <meta name="description" content="PDF birleştir, böl, sayfaları sırala ve döndür, sayfa numarası ekle, PDF boyutunu küçült veya JPG/PNG'ye dönüştür. Dosyalar tarayıcında işlenir." />
+  <title>Free PDF Tools — Merge, Split, Organize &amp; Compress | AnyFileBox</title>
+  <link rel="canonical" href="https://anyfilebox.com/pdf" />
+  <meta name="description" content="Merge, split, reorder, rotate, number, and compress PDFs or convert between PDF and JPG/PNG. 100% private and browser-based." />
   <meta name="robots" content="index, follow" />
 
-  <meta property="og:url" content="https://videokare.pages.dev/pdf" />
+  <meta property="og:url" content="https://anyfilebox.com/pdf" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VideoKare PDF — %100 Tarayıcı İçi Ücretsiz PDF Araçları" />
-  <meta property="og:description" content="PDF birleştirin, bölün, sayfa sıralayın, döndürün, numaralandırın ve sıkıştırın. Belgeleriniz tarayıcınızda işlenir." />
-  <meta property="og:locale" content="tr_TR" />
-  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="AnyFileBox" />
+  <meta property="og:title" content="AnyFileBox PDF — 100% Browser-Based Free PDF Tools" />
+  <meta property="og:description" content="Merge, split, organize, number, compress, and convert PDF files locally in your browser with zero uploads." />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="tr_TR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="VideoKare PDF — Free Private Merge, Split & Convert PDF Tools" />
-  <meta name="twitter:description" content="Merge, split, convert images to PDF and PDF to JPG/PNG 100% locally in your browser." />
+  <meta name="twitter:title" content="AnyFileBox PDF — Free Private Merge, Split &amp; Convert PDF Tools" />
+  <meta name="twitter:description" content="Merge, split, organize, compress, and convert images to PDF or PDF to JPG/PNG 100% locally in your browser." />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='20'%3EPDF%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google JSON-LD Yapısal Veri -->
+  <!-- Google JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "VideoKare PDF Tools — PDF Araçları",
-        "url": "https://videokare.pages.dev/pdf",
+        "name": "AnyFileBox PDF Tools",
+        "url": "https://anyfilebox.com/pdf",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "offers": {
@@ -37,25 +38,25 @@
           "price": "0",
           "priceCurrency": "USD"
         },
-        "description": "Free client-side PDF tools: merge, split, reorder, rotate, number, compress and convert PDF pages in your browser."
+        "description": "Free client-side PDF tools: merge, split, reorder, rotate, number, compress, and convert PDF pages locally in your browser."
       },
       {
         "@type": "FAQPage",
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "PDF belgelerim sunucuya yükleniyor mu? / Are my PDF files uploaded to a server?",
+            "name": "Are my PDF files uploaded to a server?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hayır. Tüm PDF birleştirme, bölme ve dönüştürme işlemleri tamamen tarayıcınızda çalışır. Kimlik, sözleşme veya kişisel belgeleriniz cihazınızdan çıkmaz."
+              "text": "No. All PDF merging, splitting, organizing, compression, and conversion run 100% locally inside your browser. Your documents never leave your device."
             }
           },
           {
             "@type": "Question",
-            "name": "Günlük dosya sınırı veya filigran var mı?",
+            "name": "Are there daily file limits or watermarks?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hayır. Üyelik gerekmez, günlük limit yoktur ve oluşturulan PDF dosyalarına filigran eklenmez."
+              "text": "No. There is no account required, no daily file limit, and zero watermarks added to your PDF files."
             }
           }
         ]
@@ -84,7 +85,7 @@
     };
   </script>
 
-  <!-- Tarayıcı İçi PDF ve ZIP Kütüphaneleri -->
+  <!-- Client-Side PDF & ZIP Libraries -->
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
@@ -94,17 +95,17 @@
     .drop-active { border-color: #6366f1 !important; background-color: rgba(99, 102, 241, 0.1) !important; }
   </style>
 
-  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
-  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <!-- Social Share Image (og:image) & PWA -->
+  <meta property="og:image" content="https://anyfilebox.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta name="twitter:image" content="https://anyfilebox.com/og-image.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <meta name="apple-mobile-web-app-title" content="AnyFileBox" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -123,7 +124,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- Üst Menü (Mobil Uyumlu) -->
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
       <a href="/pdf" class="flex items-center gap-2 sm:gap-2.5 shrink-0">
@@ -131,8 +132,8 @@
           PDF
         </div>
         <div>
-          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-indigo-500">PDF</span></span>
-          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Tarayıcı İçi PDF Araçları</span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">AnyFileBox <span class="hidden sm:inline text-indigo-500">PDF</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">In-Browser PDF Tools</span>
         </div>
       </a>
 
@@ -143,26 +144,25 @@
         </a>
         <a href="/gorsel" class="inline-flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition">
           <span class="hidden sm:inline">🖼️</span>
-          <span data-i18n="nav_image">Görsel</span>
+          <span data-i18n="nav_image">Image</span>
         </a>
-
         <a href="/qr" class="inline-flex items-center gap-1 sm:gap-1.5 px-1.5 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-bold bg-cyan-500/15 hover:bg-cyan-600 text-cyan-600 dark:text-cyan-300 hover:text-white border border-cyan-500/30 transition shrink-0">
           <span class="hidden sm:inline">📱</span>
           <span>QR</span>
         </a>
-        <!-- TR | EN Dil Seçici -->
-       <a href="/ses" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-500/15 hover:bg-pink-600 text-pink-600 dark:text-pink-300 hover:text-white border border-pink-500/30 transition shrink-0">
+        <a href="/ses" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-500/15 hover:bg-pink-600 text-pink-600 dark:text-pink-300 hover:text-white border border-pink-500/30 transition shrink-0">
           <span>🎵</span>
           <span>MP3</span>
         </a>
-      
+
+        <!-- EN | TR Language Switcher -->
         <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
-          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
           <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
         </div>
 
-        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">
-          🌙
+        <button id="themeToggle" type="button" aria-label="Toggle Theme" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm cursor-pointer">
+          ☀️
         </button>
       </div>
     </div>
@@ -170,68 +170,69 @@
 
   <main class="max-w-5xl mx-auto px-4 py-8">
 
-    <!-- Başlık Alanı -->
+    <!-- Hero -->
     <section class="text-center max-w-2xl mx-auto mb-8">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-4">
         <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-        <span data-i18n="hero_badge">%100 Tarayıcı İçi • Dosyalarınız Cihazınızdan Çıkmaz</span>
+        <span data-i18n="hero_badge">100% Client-Side • Your Files Never Leave Your Device</span>
       </div>
       <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3" data-i18n="hero_title">
-        Ücretsiz PDF Dönüştürme ve Düzenleme
+        Free Private PDF Converter &amp; Editor
       </h1>
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">
-        PDF dosyalarını birleştirin, bölün, sayfaları düzenleyin, numaralandırın, sıkıştırın ve dönüştürün. Dosyalar tarayıcınızda işlenir.
+        Merge, split, organize, number, compress, and convert PDFs. Your files are processed locally in your browser.
       </p>
     </section>
 
-    <!-- Araç Sekmeleri -->
+    <!-- Tool Tabs -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-6" aria-label="PDF tools">
       <button type="button" data-tab="merge" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-indigo-500/15 text-indigo-500 text-lg font-bold">📑</span>
-        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_merge">PDF Birleştir</span>
-        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="tab_merge_sub">Çoklu PDF → Tek PDF</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_merge">Merge PDF</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="tab_merge_sub">Multiple → Single PDF</span>
       </button>
 
       <button type="button" data-tab="split" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-pink-500/15 text-pink-500 text-lg font-bold">✂️</span>
-        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_split">PDF Böl</span>
-        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="tab_split_sub">Sayfa Ayır & Çıkar</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_split">Split PDF</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="tab_split_sub">Extract Pages</span>
       </button>
 
       <button type="button" data-tab="img2pdf" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-emerald-500/15 text-emerald-500 text-lg font-bold">🖼️</span>
-        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_img2pdf">Görselden PDF</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_img2pdf">Images to PDF</span>
         <span class="text-[11px] opacity-70 mt-0.5">JPG / PNG / WebP → PDF</span>
       </button>
 
       <button type="button" data-tab="pdf2img" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-amber-500/15 text-amber-500 text-lg font-bold">📸</span>
-        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_pdf2img">PDF'den Görsel</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="tab_pdf2img">PDF to Images</span>
         <span class="text-[11px] opacity-70 mt-0.5">PDF → JPG / PNG</span>
       </button>
 
       <button type="button" data-tab="organize" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-purple-500/15 text-purple-500 text-lg font-bold" aria-hidden="true">↕</span>
-        <span class="text-xs sm:text-sm font-bold" data-i18n="org_tab">PDF Düzenle</span>
-        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="org_tab_sub">Sırala, döndür, numaralandır</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="org_tab">Organize PDF</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="org_tab_sub">Reorder, rotate, number</span>
       </button>
+
       <button type="button" data-tab="compress" class="pdf-tab-btn p-3.5 rounded-2xl border text-center transition flex flex-col items-center cursor-pointer">
         <span class="w-9 h-9 rounded-xl flex items-center justify-center mb-2 bg-cyan-500/15 text-cyan-500 text-lg font-bold" aria-hidden="true">↓</span>
-        <span class="text-xs sm:text-sm font-bold" data-i18n="cmp_tab">PDF Sıkıştır</span>
-        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="cmp_tab_sub">PDF boyutunu küçült</span>
+        <span class="text-xs sm:text-sm font-bold" data-i18n="cmp_tab">Compress PDF</span>
+        <span class="text-[11px] opacity-70 mt-0.5" data-i18n="cmp_tab_sub">Reduce PDF size</span>
       </button>
     </div>
 
-    <!-- ARAÇ 1: PDF BİRLEŞTİR -->
+    <!-- TOOL 1: MERGE PDF -->
     <section id="panel-merge" class="tool-panel bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1" data-i18n="merge_title">PDF Birleştirme</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="merge_desc">Birden fazla PDF dosyasını seçin, sırasını ayarlayın ve tek bir PDF olarak indirin.</p>
+      <h2 class="text-lg font-bold mb-1" data-i18n="merge_title">Merge PDF Files</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="merge_desc">Select multiple PDF files, arrange their order, and combine them into one clean PDF.</p>
 
       <label id="mergeDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="mergeInput" type="file" accept="application/pdf,.pdf" multiple class="hidden" />
         <div class="text-3xl mb-2">📑</div>
-        <p class="font-semibold text-sm" data-i18n="merge_drop_title">Birleştirilecek PDF dosyalarını sürükleyin veya seçin</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="merge_drop_sub">En az 2 PDF dosyası ekleyin — sırayı oklarla değiştirebilirsiniz</p>
+        <p class="font-semibold text-sm" data-i18n="merge_drop_title">Drag &amp; drop PDF files to merge or click to browse</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="merge_drop_sub">Add at least 2 PDF files — reorder anytime with arrow buttons</p>
       </label>
 
       <div id="mergeControls" class="hidden mt-6 space-y-4">
@@ -239,76 +240,76 @@
         <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
           <span id="mergeCount" class="text-xs font-semibold text-slate-500 dark:text-slate-400"></span>
           <div class="flex items-center gap-2">
-            <button id="mergeClearBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition" data-i18n="btn_clear">Temizle</button>
-            <button id="mergeRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition" data-i18n="btn_merge_run">PDF'leri Birleştir ve İndir</button>
+            <button id="mergeClearBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btn_clear">Clear</button>
+            <button id="mergeRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition cursor-pointer" data-i18n="btn_merge_run">Merge &amp; Download PDF</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ARAÇ 2: PDF BÖL -->
+    <!-- TOOL 2: SPLIT PDF -->
     <section id="panel-split" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1" data-i18n="split_title">PDF Bölme ve Sayfa Çıkarma</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="split_desc">Belirli sayfaları yeni bir PDF olarak ayırın veya tüm sayfaları tek tek ZIP olarak indirin.</p>
+      <h2 class="text-lg font-bold mb-1" data-i18n="split_title">Split PDF &amp; Extract Pages</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="split_desc">Extract specific pages into a new PDF or split every page into separate PDF files in a ZIP.</p>
 
       <label id="splitDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-pink-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="splitInput" type="file" accept="application/pdf,.pdf" class="hidden" />
         <div class="text-3xl mb-2">✂️</div>
-        <p class="font-semibold text-sm" data-i18n="split_drop_title">Bölünecek PDF dosyasını seçin veya sürükleyin</p>
-        <p id="splitFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="split_drop_sub">Tek PDF dosyası — sayfa aralığı girerek anında çıkarın</p>
+        <p class="font-semibold text-sm" data-i18n="split_drop_title">Select or drag a PDF file to split</p>
+        <p id="splitFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="split_drop_sub">Single PDF — enter page ranges to extract instantly</p>
       </label>
 
       <div id="splitControls" class="hidden mt-6 space-y-4">
         <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70 space-y-4">
           <div>
-            <label for="splitRange" class="block text-xs font-semibold mb-1.5" data-i18n="split_range_label">Çıkarılacak Sayfa Aralığı (Örn: 1-3, 5, 7-9)</label>
+            <label for="splitRange" class="block text-xs font-semibold mb-1.5" data-i18n="split_range_label">Page Range to Extract (e.g., 1-3, 5, 7-9)</label>
             <input id="splitRange" type="text" placeholder="1-3, 5" class="w-full text-sm font-semibold px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:outline-none focus:border-pink-500" />
             <p id="splitPageHint" class="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5"></p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <button id="splitRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pink-600 hover:bg-pink-500 text-white shadow-lg shadow-pink-600/20 transition" data-i18n="btn_split_range">Seçili Sayfaları PDF İndir</button>
-            <button id="splitAllZipBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition" data-i18n="btn_split_all_zip">Her Sayfayı Ayrı PDF Yap (ZIP)</button>
+            <button id="splitRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pink-600 hover:bg-pink-500 text-white shadow-lg shadow-pink-600/20 transition cursor-pointer" data-i18n="btn_split_range">Download Selected Pages</button>
+            <button id="splitAllZipBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 text-white transition cursor-pointer" data-i18n="btn_split_all_zip">Split Every Page (ZIP)</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ARAÇ 3: GÖRSELDEN PDF -->
+    <!-- TOOL 3: IMAGES TO PDF -->
     <section id="panel-img2pdf" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1" data-i18n="i2p_title">Fotoğraflardan PDF Oluştur</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="i2p_desc">JPG, PNG veya WebP görsellerini sıralayıp tek bir temiz PDF belgesine dönüştürün.</p>
+      <h2 class="text-lg font-bold mb-1" data-i18n="i2p_title">Convert Images to PDF</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="i2p_desc">Arrange your JPG, PNG, or WebP images and combine them into a single PDF document.</p>
 
       <label id="i2pDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-emerald-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="i2pInput" type="file" accept="image/*" multiple class="hidden" />
         <div class="text-3xl mb-2">🖼️</div>
-        <p class="font-semibold text-sm" data-i18n="i2p_drop_title">PDF yapılacak görselleri sürükleyin veya seçin</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="i2p_drop_sub">JPG, PNG, WebP desteklenir — birden fazla fotoğraf ekleyebilirsiniz</p>
+        <p class="font-semibold text-sm" data-i18n="i2p_drop_title">Drag &amp; drop images to convert or click to browse</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="i2p_drop_sub">Supports JPG, PNG, WebP — multiple images supported</p>
       </label>
 
       <div id="i2pControls" class="hidden mt-6 space-y-4">
         <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3">
             <div>
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_page_size">Sayfa Boyutu</label>
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_page_size">Page Size</label>
               <select id="i2pPageSize" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">
-                <option value="a4" data-i18n="opt_a4">A4 (Standart Belge)</option>
-                <option value="fit" data-i18n="opt_fit_img">Görsel Boyutuna Göre</option>
+                <option value="a4" data-i18n="opt_a4">A4 (Standard Document)</option>
+                <option value="fit" data-i18n="opt_fit_img">Fit to Image Size</option>
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_margin">Kenar Boşluğu</label>
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_margin">Page Margin</label>
               <select id="i2pMargin" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
                 <option value="20" data-i18n="opt_margin_normal">Normal</option>
-                <option value="0" data-i18n="opt_margin_none">Boşluksuz</option>
-                <option value="40" data-i18n="opt_margin_wide">Geniş</option>
+                <option value="0" data-i18n="opt_margin_none">No Margin</option>
+                <option value="40" data-i18n="opt_margin_wide">Wide</option>
               </select>
             </div>
           </div>
 
           <div class="flex items-center gap-2">
-            <button id="i2pClearBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition" data-i18n="btn_clear">Temizle</button>
-            <button id="i2pRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition" data-i18n="btn_i2p_run">PDF Oluştur ve İndir</button>
+            <button id="i2pClearBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 transition cursor-pointer" data-i18n="btn_clear">Clear</button>
+            <button id="i2pRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/20 transition cursor-pointer" data-i18n="btn_i2p_run">Create &amp; Download PDF</button>
           </div>
         </div>
 
@@ -316,41 +317,41 @@
       </div>
     </section>
 
-    <!-- ARAÇ 4: PDF'DEN GÖRSEL -->
+    <!-- TOOL 4: PDF TO IMAGES -->
     <section id="panel-pdf2img" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1" data-i18n="p2i_title">PDF Sayfalarını Görsele Çevir (JPG / PNG)</h2>
-      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="p2i_desc">PDF sayfalarını yüksek çözünürlüklü JPG veya PNG görsellerine dönüştürün, tek tek veya ZIP olarak indirin.</p>
+      <h2 class="text-lg font-bold mb-1" data-i18n="p2i_title">Convert PDF Pages to Images (JPG / PNG)</h2>
+      <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-5" data-i18n="p2i_desc">Render PDF pages into sharp JPG or PNG images and download individually or as a ZIP archive.</p>
 
       <label id="p2iDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-amber-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="p2iInput" type="file" accept="application/pdf,.pdf" class="hidden" />
         <div class="text-3xl mb-2">📸</div>
-        <p class="font-semibold text-sm" data-i18n="p2i_drop_title">Görsele çevrilecek PDF dosyasını seçin veya sürükleyin</p>
-        <p id="p2iFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="p2i_drop_sub">Tüm sayfalar tarayıcınızda yüksek netlikte işlenir</p>
+        <p class="font-semibold text-sm" data-i18n="p2i_drop_title">Select or drag a PDF file to export as images</p>
+        <p id="p2iFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="p2i_drop_sub">All pages are rendered locally in high clarity</p>
       </label>
 
       <div id="p2iControls" class="hidden mt-6 space-y-4">
         <div class="bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70 flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-3">
             <div>
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_output_fmt">Çıktı Formatı</label>
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_output_fmt">Output Format</label>
               <select id="p2iFormat" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">
                 <option value="image/jpeg">JPG (.jpg)</option>
                 <option value="image/png">PNG (.png)</option>
               </select>
             </div>
             <div>
-              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_resolution">Çözünürlük</label>
+              <label class="block text-[11px] font-semibold mb-1 text-slate-500 dark:text-slate-400" data-i18n="label_resolution">Resolution</label>
               <select id="p2iScale" class="text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-medium">
-                <option value="1.5" data-i18n="opt_res_std">Standart (Hızlı)</option>
-                <option value="2.0" selected data-i18n="opt_res_hd">Yüksek Netlik (2x HD)</option>
-                <option value="2.5" data-i18n="opt_res_ultra">Ultra Net (2.5x)</option>
+                <option value="1.5" data-i18n="opt_res_std">Standard (Fast)</option>
+                <option value="2.0" selected data-i18n="opt_res_hd">High Clarity (2x HD)</option>
+                <option value="2.5" data-i18n="opt_res_ultra">Ultra Sharp (2.5x)</option>
               </select>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button id="p2iRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-600/20 transition" data-i18n="btn_p2i_run">Sayfaları Çevir</button>
-            <button id="p2iZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition" data-i18n="btn_zip_all">Tümünü ZIP İndir</button>
+            <button id="p2iRunBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-600 hover:bg-amber-500 text-white shadow-lg shadow-amber-600/20 transition cursor-pointer" data-i18n="btn_p2i_run">Convert Pages</button>
+            <button id="p2iZipBtn" type="button" class="hidden px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition cursor-pointer" data-i18n="btn_zip_all">Download All ZIP</button>
           </div>
         </div>
 
@@ -359,98 +360,97 @@
       </div>
     </section>
 
-
-    <!-- ARAÇ 5: PDF SAYFALARINI DÜZENLE -->
+    <!-- TOOL 5: ORGANIZE PDF PAGES -->
     <section id="panel-organize" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1" data-i18n="org_title">PDF Sayfalarını Sırala, Döndür ve Numaralandır</h2>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-i18n="org_desc">Bir PDF seçin, sayfaları oklarla düzenleyin, gereksiz sayfaları çıkarın ve yeni PDF olarak indirin.</p>
-      <label for="vkOrgFile" class="block font-semibold text-sm mb-2" data-i18n="select_pdf">PDF dosyası seçin</label>
+      <h2 class="text-lg font-bold mb-1" data-i18n="org_title">Reorder, Rotate &amp; Number PDF Pages</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-i18n="org_desc">Choose a PDF, reorder pages with arrows, remove pages you do not need, and download a new PDF.</p>
+      <label for="vkOrgFile" class="block font-semibold text-sm mb-2" data-i18n="select_pdf">Choose a PDF file</label>
       <input id="vkOrgFile" type="file" accept=".pdf,application/pdf" class="block w-full text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:px-3 file:py-2 file:font-bold">
       <p id="vkOrgStatus" role="status" aria-live="polite" class="mt-3 text-sm text-slate-600 dark:text-slate-300"></p>
       <div id="vkOrgControls" class="hidden mt-4 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
           <p id="vkOrgCount" class="text-sm font-semibold"></p>
-          <button type="button" id="vkOrgReset" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold" data-i18n="org_reset">Orijinal sıraya dön</button>
+          <button type="button" id="vkOrgReset" class="px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold cursor-pointer" data-i18n="org_reset">Restore original order</button>
         </div>
         <ol id="vkOrgPages" aria-label="PDF pages" class="space-y-2 max-h-[26rem] overflow-y-auto pr-1"></ol>
-        <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" id="vkOrgNumber" class="w-5 h-5 accent-indigo-600"><span data-i18n="org_number">Alt ortaya sayfa numarası ekle</span></label>
-        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="org_note">Yeni PDF, seçilen sayfaların kopyasıdır. Etkileşimli formlar, yer imleri ve dijital imzalar korunmayabilir.</p>
-        <button id="vkOrgSave" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50" data-i18n="org_save">Düzenlenen PDF'yi indir</button>
+        <label class="flex items-center gap-2 text-sm font-semibold"><input type="checkbox" id="vkOrgNumber" class="w-5 h-5 accent-indigo-600"><span data-i18n="org_number">Add page numbers at bottom center</span></label>
+        <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="org_note">The new PDF copies selected pages. Interactive forms, bookmarks, and digital signatures may not be preserved.</p>
+        <button id="vkOrgSave" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50 cursor-pointer" data-i18n="org_save">Download organized PDF</button>
       </div>
     </section>
 
-    <!-- ARAÇ 6: PDF SIKIŞTIR -->
+    <!-- TOOL 6: COMPRESS PDF -->
     <section id="panel-compress" class="tool-panel hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm">
-      <h2 class="text-lg font-bold mb-1" data-i18n="cmp_title">PDF Boyutunu Küçült</h2>
-      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-i18n="cmp_desc">PDF dosyanız için yeniden paketleme veya görüntü tabanlı sıkıştırma seçin.</p>
-      <label for="vkCmpFile" class="block font-semibold text-sm mb-2" data-i18n="select_pdf">PDF dosyası seçin</label>
+      <h2 class="text-lg font-bold mb-1" data-i18n="cmp_title">Reduce PDF File Size</h2>
+      <p class="text-sm text-slate-600 dark:text-slate-400 mb-4" data-i18n="cmp_desc">Choose PDF repacking or image-based compression.</p>
+      <label for="vkCmpFile" class="block font-semibold text-sm mb-2" data-i18n="select_pdf">Choose a PDF file</label>
       <input id="vkCmpFile" type="file" accept=".pdf,application/pdf" class="block w-full text-sm file:mr-3 file:rounded-xl file:border-0 file:bg-indigo-600 file:text-white file:px-3 file:py-2 file:font-bold">
       <div class="mt-4 grid sm:grid-cols-2 gap-3">
         <div>
-          <label for="vkCmpMode" class="block text-sm font-semibold mb-1" data-i18n="cmp_mode">Sıkıştırma yöntemi</label>
+          <label for="vkCmpMode" class="block text-sm font-semibold mb-1" data-i18n="cmp_mode">Compression method</label>
           <select id="vkCmpMode" class="w-full rounded-xl p-2.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
-            <option value="repack" data-i18n="cmp_repack">Yeniden paketle (metin ve içerik korunur)</option>
-            <option value="raster" data-i18n="cmp_raster">Görüntüye çevirerek sıkıştır</option>
+            <option value="repack" data-i18n="cmp_repack">Repack (preserve text and content)</option>
+            <option value="raster" data-i18n="cmp_raster">Compress as images</option>
           </select>
         </div>
         <div id="vkCmpQualityWrap" class="hidden">
-          <label for="vkCmpQuality" class="block text-sm font-semibold mb-1" data-i18n="cmp_quality">Görüntü kalitesi</label>
+          <label for="vkCmpQuality" class="block text-sm font-semibold mb-1" data-i18n="cmp_quality">Image quality</label>
           <select id="vkCmpQuality" class="w-full rounded-xl p-2.5 border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-sm">
-            <option value="0.8" data-i18n="cmp_high">Yüksek</option>
-            <option value="0.65" selected data-i18n="cmp_medium">Dengeli</option>
-            <option value="0.45" data-i18n="cmp_low">Daha küçük dosya</option>
+            <option value="0.8" data-i18n="cmp_high">High</option>
+            <option value="0.65" selected data-i18n="cmp_medium">Balanced</option>
+            <option value="0.45" data-i18n="cmp_low">Smaller file</option>
           </select>
         </div>
       </div>
-      <p class="mt-3 text-xs text-slate-500 dark:text-slate-400" data-i18n="cmp_repack_note">Zaten sıkıştırılmış PDF'ler küçülmeyebilir. Dijital imzalı dosyaların orijinalini saklayın.</p>
-      <label id="vkCmpConsentWrap" class="hidden mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-2 text-sm"><input id="vkCmpConsent" type="checkbox" class="w-5 h-5 shrink-0 accent-amber-500"><span data-i18n="cmp_consent">Görüntü yöntemi metin seçimini, aramayı, bağlantıları ve formları kaldırır. Bunu kabul ediyorum.</span></label>
+      <p class="mt-3 text-xs text-slate-500 dark:text-slate-400" data-i18n="cmp_repack_note">Already compressed PDFs may not get smaller. Keep originals of digitally signed files.</p>
+      <label id="vkCmpConsentWrap" class="hidden mt-3 p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-start gap-2 text-sm"><input id="vkCmpConsent" type="checkbox" class="w-5 h-5 shrink-0 accent-amber-500"><span data-i18n="cmp_consent">Image mode removes text selection, search, links, and interactive forms. I understand.</span></label>
       <div class="mt-4 flex flex-wrap gap-2">
-        <button id="vkCmpRun" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50" data-i18n="cmp_run">PDF'yi sıkıştır ve indir</button>
-        <button id="vkCmpCancel" type="button" disabled class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold disabled:opacity-40" data-i18n="cmp_cancel">İptal et</button>
+        <button id="vkCmpRun" type="button" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white disabled:opacity-50 cursor-pointer" data-i18n="cmp_run">Compress and download PDF</button>
+        <button id="vkCmpCancel" type="button" disabled class="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold disabled:opacity-40 cursor-pointer" data-i18n="cmp_cancel">Cancel</button>
       </div>
       <progress id="vkCmpProgress" value="0" max="100" class="hidden w-full mt-4 accent-indigo-600" aria-label="Compression progress"></progress>
       <p id="vkCmpStatus" role="status" aria-live="polite" class="mt-3 text-sm font-semibold break-words"></p>
     </section>
 
-    <!-- Reklam Alanı (Adsterra Native Banner) -->
+    <!-- Sponsored Area (Adsterra Native Banner) -->
     <div id="adsterra-slot" class="my-8">
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/725801b399a50db511dba451868a7cac"></script>
       <div id="container-725801b399a50db511dba451868a7cac"></div>
     </div>
 
-    <!-- SEO Bilgilendirme ve SSS -->
+    <!-- SEO Info & FAQ -->
     <section class="mt-12 grid md:grid-cols-2 gap-6">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
-        <h2 class="text-base font-bold mb-3" data-i18n="why_title">Neden VideoKare PDF Araçları?</h2>
+        <h2 class="text-base font-bold mb-3" data-i18n="why_title">Why AnyFileBox PDF Tools?</h2>
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3" data-i18n="why_desc">
-          Kimlik fotokopisi, sözleşme, fatura veya başvuru belgelerinizi çevrimiçi sunuculara göndermenize gerek yok. VideoKare PDF, tüm birleştirme, bölme ve dönüştürme işlemlerini doğrudan tarayıcınızda gerçekleştirir.
+          Keep your IDs, contracts, invoices, and personal documents off unknown cloud servers. AnyFileBox handles merging, splitting, organizing, compression, and conversion directly inside your browser.
         </p>
         <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5 list-disc pl-5">
-          <li data-i18n="why_li1">Belgeleriniz asla internete veya uzak sunuculara yüklenmez.</li>
-          <li data-i18n="why_li2">İnternet bağlantınız kesilse bile açılmış sekmede işlem yapmaya devam edebilirsiniz.</li>
-          <li data-i18n="why_li3">Üyelik, günlük dosya sınırı veya filigran yoktur.</li>
+          <li data-i18n="why_li1">Your documents are never uploaded to any remote server.</li>
+          <li data-i18n="why_li2">Works even offline once the page is loaded.</li>
+          <li data-i18n="why_li3">No account required, no daily limits, and zero watermarks.</li>
         </ul>
       </div>
 
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
-        <h2 class="text-base font-bold mb-3" data-i18n="faq_title">Sık Sorulan Sorular</h2>
+        <h2 class="text-base font-bold mb-3" data-i18n="faq_title">Frequently Asked Questions</h2>
         <div class="space-y-3 text-xs sm:text-sm">
           <div>
-            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q1">PDF birleştirirken sayfa sırasını değiştirebilir miyim?</h3>
-            <p class="text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="faq_a1">Evet. Eklediğiniz her PDF dosyasının sağındaki yukarı/aşağı ok butonlarıyla birleştirme sırasını dilediğiniz gibi düzenleyebilirsiniz.</p>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q1">Can I change the file order before merging PDFs?</h3>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="faq_a1">Yes. Use the up and down arrow buttons next to each file to set the exact merge order.</p>
           </div>
           <div>
-            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q2">PDF bölmede aralık nasıl yazılır?</h3>
-            <p class="text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="faq_a2">Tekil sayfalar için virgül, aralıklar için tire kullanın. Örneğin "1-3, 5, 8-10" yazdığınızda sadece bu sayfalar yeni PDF dosyasına aktarılır.</p>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q2">How do I format page ranges when splitting a PDF?</h3>
+            <p class="text-slate-600 dark:text-slate-400 mt-0.5" data-i18n="faq_a2">Use commas for individual pages and dashes for ranges. For example, "1-3, 5, 8-10" extracts only those pages into a new PDF.</p>
           </div>
           <div>
-            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q3">Diğer araçlara nereden ulaşabilirim?</h3>
+            <h3 class="font-semibold text-slate-800 dark:text-slate-200" data-i18n="faq_q3">Where can I find the other tools?</h3>
             <p class="text-slate-600 dark:text-slate-400 mt-0.5">
-              <span data-i18n="faq_a3_pre">Üst menüden</span>
-              <a href="/" class="text-indigo-500 underline" data-i18n="link_video_tools">Video & MP3 Araçları</a>
-              <span data-i18n="faq_a3_and">ve</span>
-              <a href="/gorsel" class="text-emerald-500 underline" data-i18n="link_img_tools">Görsel Araçları</a>
-              <span data-i18n="faq_a3_post">sayfalarına tek tıkla geçebilirsiniz.</span>
+              <span data-i18n="faq_a3_pre">Use the top navigation bar to switch to</span>
+              <a href="/" class="text-indigo-500 underline" data-i18n="link_video_tools">Video &amp; MP3 Tools</a>
+              <span data-i18n="faq_a3_and">and</span>
+              <a href="/gorsel" class="text-emerald-500 underline" data-i18n="link_img_tools">Image Tools</a>
+              <span data-i18n="faq_a3_post">in one click.</span>
             </p>
           </div>
         </div>
@@ -460,32 +460,33 @@
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <span data-i18n="footer_pre">AnyFileBox — 100% Browser-Based Free</span>
     <a href="/" class="underline hover:text-indigo-500" data-i18n="footer_video">Video</a>,
     <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>
-    <span data-i18n="faq_a3_and">ve</span>
-    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="footer_image">Görsel</a>
-    <span data-i18n="footer_post">Araçları</span>
-  • <a href="/qr" class="underline hover:text-cyan-500">QR</a>
-    • <a href="/gizlilik" class="underline hover:text-indigo-500">Gizlilik / Privacy</a>
+    <span data-i18n="faq_a3_and">and</span>
+    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="footer_image">Image</a>
+    <span data-i18n="footer_post">Tools</span>
+    · <a href="/qr" class="underline hover:text-cyan-500">QR</a>
+    · <a href="/ses" class="underline hover:text-pink-500" data-i18n="footer_audio">MP3 / Audio</a>
+    · <a href="/gizlilik" class="underline hover:text-indigo-500" data-i18n="footer_privacy">Privacy</a>
   </footer>
 
-  <!-- Bildirim (Toast) -->
+  <!-- Toast -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white transition"></div>
 
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      /* ========== ÇİFT DİL SÖZLÜĞÜ (TR / EN) ========== */
+      /* ========== EN / TR DICTIONARY ========== */
       const I18N = {
         tr: {
-          page_title: "VideoKare PDF — Ücretsiz PDF Birleştir, Böl, Fotoğraftan PDF ve PDF'den Görsel",
-          page_desc: "Sunucuya yüklemeden %100 tarayıcı içi ücretsiz PDF birleştirme, PDF bölme, fotoğrafları PDF yapma ve PDF sayfalarını JPG/PNG'ye çevirme araçları.",
+          page_title: "Ücretsiz PDF Araçları — Birleştir, Böl, Düzenle, Sıkıştır | AnyFileBox",
+          page_desc: "PDF birleştir, böl, sayfaları sırala, döndür, numaralandır ve sıkıştır. JPG/PNG dönüşümleri de tarayıcında çalışır.",
           brand_tagline: 'Tarayıcı İçi PDF Araçları',
           nav_video: 'Video',
           nav_image: 'Görsel',
           hero_badge: '%100 Tarayıcı İçi • Dosyalarınız Cihazınızdan Çıkmaz',
           hero_title: 'Ücretsiz PDF Dönüştürme ve Düzenleme',
-          hero_desc: 'Sunucuya yükleme yok, bekleme yok, filigran yok. PDF birleştirin, bölün, fotoğraflardan PDF oluşturun veya PDF sayfalarını görsele çevirin.',
+          hero_desc: 'PDF dosyalarını birleştirin, bölün, sayfaları düzenleyin, numaralandırın, sıkıştırın ve dönüştürün. Dosyalar tarayıcınızda işlenir.',
           tab_merge: 'PDF Birleştir',
           tab_merge_sub: 'Çoklu PDF → Tek PDF',
           tab_split: 'PDF Böl',
@@ -529,8 +530,8 @@
           btn_p2i_run: 'Sayfaları Çevir',
           btn_zip_all: 'Tümünü ZIP İndir',
           btn_download: 'İndir',
-          why_title: 'Neden VideoKare PDF Araçları?',
-          why_desc: 'Kimlik fotokopisi, sözleşme, fatura veya başvuru belgelerinizi çevrimiçi sunuculara göndermenize gerek yok. VideoKare PDF, tüm birleştirme, bölme ve dönüştürme işlemlerini doğrudan tarayıcınızda gerçekleştirir.',
+          why_title: 'Neden AnyFileBox PDF Araçları?',
+          why_desc: 'Kimlik fotokopisi, sözleşme, fatura veya başvuru belgelerinizi çevrimiçi sunuculara göndermenize gerek yok. AnyFileBox PDF, tüm birleştirme, bölme, düzenleme, sıkıştırma ve dönüştürme işlemlerini doğrudan tarayıcınızda gerçekleştirir.',
           why_li1: 'Belgeleriniz asla internete veya uzak sunuculara yüklenmez.',
           why_li2: 'İnternet bağlantınız kesilse bile açılmış sekmede işlem yapmaya devam edebilirsiniz.',
           why_li3: 'Üyelik, günlük dosya sınırı veya filigran yoktur.',
@@ -545,9 +546,11 @@
           faq_a3_and: 've',
           link_img_tools: 'Görsel Araçları',
           faq_a3_post: 'sayfalarına tek tıkla geçebilirsiniz.',
-          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
+          footer_pre: 'AnyFileBox — %100 Tarayıcı İçi Ücretsiz',
           footer_video: 'Video',
           footer_image: 'Görsel',
+          footer_audio: 'MP3 / Ses',
+          footer_privacy: 'Gizlilik',
           footer_post: 'Araçları',
           label_files_count: 'PDF dosyası seçildi',
           label_total_pages: 'Toplam sayfa',
@@ -563,21 +566,65 @@
           toast_i2p_ok: 'Fotoğraflardan PDF oluşturuldu!',
           toast_i2p_err: 'Görseller işlenirken hata oluştu.',
           toast_p2i_ok: 'Tüm PDF sayfaları görsele çevrildi!',
-          file_merged: 'videokare-birlestirilmis.pdf',
+          file_merged: 'anyfilebox-birlestirilmis.pdf',
           file_split_suffix: 'bolunmus',
-          file_split_zip: 'videokare-pdf-sayfalar.zip',
-          file_i2p: 'videokare-gorseller.pdf',
-          file_p2i_zip: 'videokare-pdf-gorseller.zip'
+          file_split_zip: 'anyfilebox-pdf-sayfalar.zip',
+          file_i2p: 'anyfilebox-gorseller.pdf',
+          file_p2i_zip: 'anyfilebox-pdf-gorseller.zip',
+          org_tab: 'PDF Düzenle',
+          org_tab_sub: 'Sırala, döndür, numaralandır',
+          org_title: 'PDF Sayfalarını Sırala, Döndür ve Numaralandır',
+          org_desc: 'Bir PDF seçin, sayfaları oklarla düzenleyin, gereksiz sayfaları çıkarın ve yeni PDF olarak indirin.',
+          select_pdf: 'PDF dosyası seçin',
+          org_reset: 'Orijinal sıraya dön',
+          org_number: 'Alt ortaya sayfa numarası ekle',
+          org_note: 'Yeni PDF, seçilen sayfaların kopyasıdır. Etkileşimli formlar, yer imleri ve dijital imzalar korunmayabilir.',
+          org_save: "Düzenlenen PDF'yi indir",
+          org_page: 'Sayfa',
+          org_selected: 'seçili sayfa',
+          org_up: 'Yukarı taşı',
+          org_down: 'Aşağı taşı',
+          org_rotate: '90° döndür',
+          org_remove: 'Sayfayı çıkar',
+          org_read: 'PDF okunuyor…',
+          org_ready: 'Hazır',
+          org_done: 'Düzenlenen PDF indirildi.',
+          org_empty: 'En az bir sayfa seçmelisiniz.',
+          pdf_invalid: 'PDF açılamadı. Dosyayı, parolayı ve internet bağlantınızı kontrol edin.',
+          pdf_lib: 'PDF kütüphanesi yüklenemedi. Sayfayı yenileyip tekrar deneyin.',
+          cmp_tab: 'PDF Sıkıştır',
+          cmp_tab_sub: 'PDF boyutunu küçült',
+          cmp_title: 'PDF Boyutunu Küçült',
+          cmp_desc: 'PDF dosyanız için yeniden paketleme veya görüntü tabanlı sıkıştırma seçin.',
+          cmp_mode: 'Sıkıştırma yöntemi',
+          cmp_repack: 'Yeniden paketle (metin ve içerik korunur)',
+          cmp_raster: 'Görüntüye çevirerek sıkıştır',
+          cmp_quality: 'Görüntü kalitesi',
+          cmp_high: 'Yüksek',
+          cmp_medium: 'Dengeli',
+          cmp_low: 'Daha küçük dosya',
+          cmp_repack_note: "Zaten sıkıştırılmış PDF'ler küçülmeyebilir. Dijital imzalı dosyaların orijinalini saklayın.",
+          cmp_consent: 'Görüntü yöntemi metin seçimini, aramayı, bağlantıları ve formları kaldırır. Bunu kabul ediyorum.',
+          cmp_run: "PDF'yi sıkıştır ve indir",
+          cmp_cancel: 'İptal et',
+          cmp_cancelling: 'İptal ediliyor…',
+          cmp_cancelled: 'İşlem iptal edildi.',
+          cmp_work: 'İşleniyor',
+          cmp_need_file: 'Önce PDF dosyası seçin.',
+          cmp_need_consent: 'Görüntü yöntemi için onay kutusunu işaretleyin.',
+          cmp_no_gain: 'Dosya küçülmedi; orijinal dosyanız korunuyor.',
+          cmp_saved: 'küçüldü',
+          cmp_error: 'PDF sıkıştırılamadı. Dosyanın şifreli veya bozuk olmadığını kontrol edin.'
         },
         en: {
-          page_title: 'VideoKare PDF — Free Merge, Split, Images to PDF & PDF to JPG/PNG Tools',
-          page_desc: '100% private in-browser PDF tools. Merge PDFs, split pages, convert JPG/PNG/WebP images to PDF, and export PDF pages to images with no uploads or watermarks.',
+          page_title: 'Free PDF Tools — Merge, Split, Organize & Compress | AnyFileBox',
+          page_desc: 'Merge, split, reorder, rotate, number, and compress PDFs. Convert images and PDF pages locally in your browser.',
           brand_tagline: 'In-Browser PDF Tools',
           nav_video: 'Video',
           nav_image: 'Image',
           hero_badge: '100% Client-Side • Your Files Never Leave Your Device',
           hero_title: 'Free Private PDF Converter & Editor',
-          hero_desc: 'No server uploads, no waiting, no watermarks. Merge or split PDFs, turn photos into PDF, or export PDF pages as images locally.',
+          hero_desc: 'Merge, split, organize, number, compress, and convert PDFs. Your files are processed locally in your browser.',
           tab_merge: 'Merge PDF',
           tab_merge_sub: 'Multiple → Single PDF',
           tab_split: 'Split PDF',
@@ -621,8 +668,8 @@
           btn_p2i_run: 'Convert Pages',
           btn_zip_all: 'Download All ZIP',
           btn_download: 'Download',
-          why_title: 'Why VideoKare PDF Tools?',
-          why_desc: 'Keep your IDs, contracts, invoices, and personal documents off unknown cloud servers. VideoKare handles merging, splitting, and converting directly inside your browser.',
+          why_title: 'Why AnyFileBox PDF Tools?',
+          why_desc: 'Keep your IDs, contracts, invoices, and personal documents off unknown cloud servers. AnyFileBox handles merging, splitting, organizing, compression, and conversion directly inside your browser.',
           why_li1: 'Your documents are never uploaded to any remote server.',
           why_li2: 'Works even offline once the page is loaded.',
           why_li3: 'No account required, no daily limits, and zero watermarks.',
@@ -637,9 +684,11 @@
           faq_a3_and: 'and',
           link_img_tools: 'Image Tools',
           faq_a3_post: 'in one click.',
-          footer_pre: 'VideoKare — 100% Browser-Based Free',
+          footer_pre: 'AnyFileBox — 100% Browser-Based Free',
           footer_video: 'Video',
           footer_image: 'Image',
+          footer_audio: 'MP3 / Audio',
+          footer_privacy: 'Privacy',
           footer_post: 'Tools',
           label_files_count: 'PDF files selected',
           label_total_pages: 'Total pages',
@@ -655,30 +704,72 @@
           toast_i2p_ok: 'PDF created from images!',
           toast_i2p_err: 'An error occurred while processing images.',
           toast_p2i_ok: 'All PDF pages converted to images!',
-          file_merged: 'videokare-merged.pdf',
+          file_merged: 'anyfilebox-merged.pdf',
           file_split_suffix: 'split',
-          file_split_zip: 'videokare-pdf-pages.zip',
-          file_i2p: 'videokare-images.pdf',
-          file_p2i_zip: 'videokare-pdf-images.zip'
+          file_split_zip: 'anyfilebox-pdf-pages.zip',
+          file_i2p: 'anyfilebox-images.pdf',
+          file_p2i_zip: 'anyfilebox-pdf-images.zip',
+          org_tab: 'Organize PDF',
+          org_tab_sub: 'Reorder, rotate, number',
+          org_title: 'Reorder, Rotate & Number PDF Pages',
+          org_desc: 'Choose a PDF, reorder pages with arrows, remove pages you do not need, and download a new PDF.',
+          select_pdf: 'Choose a PDF file',
+          org_reset: 'Restore original order',
+          org_number: 'Add page numbers at bottom center',
+          org_note: 'The new PDF copies selected pages. Interactive forms, bookmarks, and digital signatures may not be preserved.',
+          org_save: 'Download organized PDF',
+          org_page: 'Page',
+          org_selected: 'selected pages',
+          org_up: 'Move up',
+          org_down: 'Move down',
+          org_rotate: 'Rotate 90°',
+          org_remove: 'Remove page',
+          org_read: 'Reading PDF…',
+          org_ready: 'Ready',
+          org_done: 'Organized PDF downloaded.',
+          org_empty: 'Select at least one page.',
+          pdf_invalid: 'Could not open the PDF. Check the file, password, and internet connection.',
+          pdf_lib: 'PDF library did not load. Refresh the page and try again.',
+          cmp_tab: 'Compress PDF',
+          cmp_tab_sub: 'Reduce PDF size',
+          cmp_title: 'Reduce PDF File Size',
+          cmp_desc: 'Choose PDF repacking or image-based compression.',
+          cmp_mode: 'Compression method',
+          cmp_repack: 'Repack (preserve text and content)',
+          cmp_raster: 'Compress as images',
+          cmp_quality: 'Image quality',
+          cmp_high: 'High',
+          cmp_medium: 'Balanced',
+          cmp_low: 'Smaller file',
+          cmp_repack_note: 'Already compressed PDFs may not get smaller. Keep originals of digitally signed files.',
+          cmp_consent: 'Image mode removes text selection, search, links, and interactive forms. I understand.',
+          cmp_run: 'Compress and download PDF',
+          cmp_cancel: 'Cancel',
+          cmp_cancelling: 'Cancelling…',
+          cmp_cancelled: 'Processing cancelled.',
+          cmp_work: 'Processing',
+          cmp_need_file: 'Choose a PDF first.',
+          cmp_need_consent: 'Confirm image mode using the checkbox.',
+          cmp_no_gain: 'No reduction was achieved; your original file is unchanged.',
+          cmp_saved: 'smaller',
+          cmp_error: 'Could not compress the PDF. Check whether it is encrypted or damaged.'
         }
       };
 
-      Object.assign(I18N.tr, {"page_title": "Ücretsiz PDF Araçları — Birleştir, Böl, Düzenle, Sıkıştır | VideoKare", "page_desc": "PDF birleştir, böl, sayfaları sırala, döndür, numaralandır ve sıkıştır. JPG/PNG dönüşümleri de tarayıcında çalışır.", "hero_desc": "PDF dosyalarını birleştirin, bölün, sayfaları düzenleyin, numaralandırın, sıkıştırın ve dönüştürün. Dosyalar tarayıcınızda işlenir.", "org_tab": "PDF Düzenle", "org_tab_sub": "Sırala, döndür, numaralandır", "org_title": "PDF Sayfalarını Sırala, Döndür ve Numaralandır", "org_desc": "Bir PDF seçin, sayfaları oklarla düzenleyin, gereksiz sayfaları çıkarın ve yeni PDF olarak indirin.", "select_pdf": "PDF dosyası seçin", "org_reset": "Orijinal sıraya dön", "org_number": "Alt ortaya sayfa numarası ekle", "org_note": "Yeni PDF, seçilen sayfaların kopyasıdır. Etkileşimli formlar, yer imleri ve dijital imzalar korunmayabilir.", "org_save": "Düzenlenen PDF'yi indir", "org_page": "Sayfa", "org_selected": "seçili sayfa", "org_up": "Yukarı taşı", "org_down": "Aşağı taşı", "org_rotate": "90° döndür", "org_remove": "Sayfayı çıkar", "org_read": "PDF okunuyor…", "org_ready": "Hazır", "org_done": "Düzenlenen PDF indirildi.", "org_empty": "En az bir sayfa seçmelisiniz.", "pdf_invalid": "PDF açılamadı. Dosyayı, parolayı ve internet bağlantınızı kontrol edin.", "pdf_lib": "PDF kütüphanesi yüklenemedi. Sayfayı yenileyip tekrar deneyin.", "cmp_tab": "PDF Sıkıştır", "cmp_tab_sub": "PDF boyutunu küçült", "cmp_title": "PDF Boyutunu Küçült", "cmp_desc": "PDF dosyanız için yeniden paketleme veya görüntü tabanlı sıkıştırma seçin.", "cmp_mode": "Sıkıştırma yöntemi", "cmp_repack": "Yeniden paketle (metin ve içerik korunur)", "cmp_raster": "Görüntüye çevirerek sıkıştır", "cmp_quality": "Görüntü kalitesi", "cmp_high": "Yüksek", "cmp_medium": "Dengeli", "cmp_low": "Daha küçük dosya", "cmp_repack_note": "Zaten sıkıştırılmış PDF’ler küçülmeyebilir. Dijital imzalı dosyaların orijinalini saklayın.", "cmp_consent": "Görüntü yöntemi metin seçimini, aramayı, bağlantıları ve formları kaldırır. Bunu kabul ediyorum.", "cmp_run": "PDF’yi sıkıştır ve indir", "cmp_cancel": "İptal et", "cmp_cancelling": "İptal ediliyor…", "cmp_cancelled": "İşlem iptal edildi.", "cmp_work": "İşleniyor", "cmp_need_file": "Önce PDF dosyası seçin.", "cmp_need_consent": "Görüntü yöntemi için onay kutusunu işaretleyin.", "cmp_no_gain": "Dosya küçülmedi; orijinal dosyanız korunuyor.", "cmp_saved": "küçüldü", "cmp_error": "PDF sıkıştırılamadı. Dosyanın şifreli veya bozuk olmadığını kontrol edin."});
-      Object.assign(I18N.en, {"page_title": "Free PDF Tools — Merge, Split, Organize, Compress | VideoKare", "page_desc": "Merge, split, reorder, rotate, number and compress PDFs. Convert images and PDF pages locally in your browser.", "hero_desc": "Merge, split, organize, number, compress and convert PDFs. Your files are processed in your browser.", "org_tab": "Organize PDF", "org_tab_sub": "Reorder, rotate, number", "org_title": "Reorder, Rotate and Number PDF Pages", "org_desc": "Choose a PDF, reorder pages with arrows, remove pages you do not need and download a new PDF.", "select_pdf": "Choose a PDF file", "org_reset": "Restore original order", "org_number": "Add page numbers at bottom center", "org_note": "The new PDF copies selected pages. Interactive forms, bookmarks and digital signatures may not be preserved.", "org_save": "Download organized PDF", "org_page": "Page", "org_selected": "selected pages", "org_up": "Move up", "org_down": "Move down", "org_rotate": "Rotate 90°", "org_remove": "Remove page", "org_read": "Reading PDF…", "org_ready": "Ready", "org_done": "Organized PDF downloaded.", "org_empty": "Select at least one page.", "pdf_invalid": "Could not open the PDF. Check the file, password and internet connection.", "pdf_lib": "PDF library did not load. Refresh the page and try again.", "cmp_tab": "Compress PDF", "cmp_tab_sub": "Reduce PDF size", "cmp_title": "Reduce PDF File Size", "cmp_desc": "Choose PDF repacking or image-based compression.", "cmp_mode": "Compression method", "cmp_repack": "Repack (preserve text and content)", "cmp_raster": "Compress as images", "cmp_quality": "Image quality", "cmp_high": "High", "cmp_medium": "Balanced", "cmp_low": "Smaller file", "cmp_repack_note": "Already compressed PDFs may not get smaller. Keep originals of digitally signed files.", "cmp_consent": "Image mode removes text selection, search, links and interactive forms. I understand.", "cmp_run": "Compress and download PDF", "cmp_cancel": "Cancel", "cmp_cancelling": "Cancelling…", "cmp_cancelled": "Processing cancelled.", "cmp_work": "Processing", "cmp_need_file": "Choose a PDF first.", "cmp_need_consent": "Confirm image mode using the checkbox.", "cmp_no_gain": "No reduction was achieved; your original file is unchanged.", "cmp_saved": "smaller", "cmp_error": "Could not compress the PDF. Check whether it is encrypted or damaged."});
-
-      const urlLang = new URLSearchParams(window.location.search).get('lang');
-      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
-      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      const savedLang = localStorage.getItem('anyfilebox_lang') || localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
       let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
 
-      const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.tr[key] || key;
+      const t = (key) => (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
 
       const langBtnTr = document.getElementById('langBtnTr');
       const langBtnEn = document.getElementById('langBtnEn');
 
       function applyLanguage(lang, persist = false) {
-        currentLang = lang === 'en' ? 'en' : 'tr';
+        currentLang = lang === 'tr' ? 'tr' : 'en';
         if (persist) {
+          localStorage.setItem('anyfilebox_lang', currentLang);
           localStorage.setItem('vk_lang', currentLang);
           localStorage.setItem('videokare_lang', currentLang);
           localStorage.setItem('lang', currentLang);
@@ -687,6 +778,10 @@
         document.title = t('page_title');
         const descMeta = document.querySelector('meta[name="description"]');
         if (descMeta) descMeta.setAttribute('content', t('page_desc'));
+        const ogLocale = document.querySelector('meta[property="og:locale"]');
+        if (ogLocale) ogLocale.setAttribute('content', currentLang === 'tr' ? 'tr_TR' : 'en_US');
+        const ogAlt = document.querySelector('meta[property="og:locale:alternate"]');
+        if (ogAlt) ogAlt.setAttribute('content', currentLang === 'tr' ? 'en_US' : 'tr_TR');
 
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const key = el.getAttribute('data-i18n');
@@ -711,19 +806,23 @@
       langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
       langBtnEn.addEventListener('click', () => applyLanguage('en', true));
 
-      // Tema Ayarı
+      // Theme
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
-      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const savedTheme = localStorage.getItem('anyfilebox_theme') || localStorage.getItem('videokare_theme') || localStorage.getItem('vk_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
       const syncThemeIcon = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
       syncThemeIcon();
       themeBtn.addEventListener('click', () => {
         htmlEl.classList.toggle('dark');
-        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        const nextTheme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('anyfilebox_theme', nextTheme);
+        localStorage.setItem('videokare_theme', nextTheme);
+        localStorage.setItem('vk_theme', nextTheme);
         syncThemeIcon();
       });
 
-      // Yardımcılar
+      // Helpers
       let toastTimer;
       function showToast(msg, type = 'success') {
         const el = document.getElementById('toast');
@@ -762,7 +861,7 @@
         zone.addEventListener('drop', e => { if (e.dataTransfer.files.length) onFiles(e.dataTransfer.files); });
       }
 
-      // Sekme Yönetimi
+      // Tabs
       const tabBtns = document.querySelectorAll('.pdf-tab-btn');
       const panels = {
         merge: document.getElementById('panel-merge'),
@@ -791,7 +890,7 @@
       const requestedTab = new URLSearchParams(location.search).get('tool');
       switchTab(Object.prototype.hasOwnProperty.call(panels, requestedTab) ? requestedTab : 'merge');
 
-      /* ========== 1. PDF BİRLEŞTİR ========== */
+      /* ========== 1. MERGE PDF ========== */
       let mergeFiles = [];
       const mergeInput = document.getElementById('mergeInput');
       const mergeControls = document.getElementById('mergeControls');
@@ -822,9 +921,9 @@
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button data-act="up" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-indigo-500 hover:text-white text-xs">↑</button>
-              <button data-act="down" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-indigo-500 hover:text-white text-xs">↓</button>
-              <button data-act="del" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-xs">✕</button>
+              <button data-act="up" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-indigo-500 hover:text-white text-xs cursor-pointer">↑</button>
+              <button data-act="down" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-indigo-500 hover:text-white text-xs cursor-pointer">↓</button>
+              <button data-act="del" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-xs cursor-pointer">✕</button>
             </div>
           `;
           row.querySelector('[data-act="up"]').onclick = () => { if (idx > 0) { [mergeFiles[idx - 1], mergeFiles[idx]] = [mergeFiles[idx], mergeFiles[idx - 1]]; renderMergeList(); } };
@@ -857,7 +956,7 @@
         }
       };
 
-      /* ========== 2. PDF BÖL ========== */
+      /* ========== 2. SPLIT PDF ========== */
       let splitPdfBytes = null, splitFileName = 'document', splitTotalPages = 0;
       const splitInput = document.getElementById('splitInput');
       const splitControls = document.getElementById('splitControls');
@@ -950,7 +1049,7 @@
         }
       };
 
-      /* ========== 3. GÖRSELDEN PDF ========== */
+      /* ========== 3. IMAGES TO PDF ========== */
       let i2pItems = [];
       const i2pInput = document.getElementById('i2pInput');
       const i2pControls = document.getElementById('i2pControls');
@@ -979,9 +1078,9 @@
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button data-act="up" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-500 hover:text-white text-xs">↑</button>
-              <button data-act="down" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-500 hover:text-white text-xs">↓</button>
-              <button data-act="del" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-xs">✕</button>
+              <button data-act="up" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-500 hover:text-white text-xs cursor-pointer">↑</button>
+              <button data-act="down" class="p-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-emerald-500 hover:text-white text-xs cursor-pointer">↓</button>
+              <button data-act="del" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-500 hover:bg-rose-500 hover:text-white text-xs cursor-pointer">✕</button>
             </div>
           `;
           row.querySelector('[data-act="up"]').onclick = () => { if (idx > 0) { [i2pItems[idx - 1], i2pItems[idx]] = [i2pItems[idx], i2pItems[idx - 1]]; renderI2pList(); } };
@@ -1055,7 +1154,7 @@
         }
       };
 
-      /* ========== 4. PDF'DEN GÖRSEL ========== */
+      /* ========== 4. PDF TO IMAGES ========== */
       let p2iFileBytes = null, p2iFileName = 'document', p2iResults = [];
       const p2iInput = document.getElementById('p2iInput');
       const p2iControls = document.getElementById('p2iControls');
@@ -1089,7 +1188,7 @@
             </div>
             <div class="p-2.5 flex items-center justify-between gap-2">
               <span class="text-[11px] font-semibold truncate">${t('label_page')} ${item.pageNum}</span>
-              <button type="button" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold">${t('btn_download')}</button>
+              <button type="button" class="px-2.5 py-1 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-[11px] font-bold cursor-pointer">${t('btn_download')}</button>
             </div>
           `;
           card.querySelector('button').onclick = () => downloadBlob(item.blob, item.name);
@@ -1145,8 +1244,7 @@
         downloadBlob(await zip.generateAsync({ type: 'blob' }), t('file_p2i_zip'));
       };
 
-
-      /* ========== 5. PDF SAYFALARINI DÜZENLE ========== */
+      /* ========== 5. ORGANIZE PDF PAGES ========== */
       const vkEl = id => document.getElementById(id);
       const organizer = { doc: null, file: null, pages: [], busy: false };
       const orgFile = vkEl('vkOrgFile');
@@ -1166,7 +1264,7 @@
         const control = (labelKey, symbol, disabled, callback, tooltip) => {
           const button = document.createElement('button');
           button.type = 'button';
-          button.className = 'rounded-lg px-2 py-1 border border-slate-300 dark:border-slate-700 font-bold disabled:opacity-40 hover:bg-indigo-500/10';
+          button.className = 'rounded-lg px-2 py-1 border border-slate-300 dark:border-slate-700 font-bold disabled:opacity-40 hover:bg-indigo-500/10 cursor-pointer';
           button.textContent = symbol;
           button.title = tooltip || t(labelKey);
           button.setAttribute('aria-label', button.title);
@@ -1250,7 +1348,7 @@
         finally { organizer.busy = false; renderOrg(); }
       });
 
-      /* ========== 6. PDF SIKIŞTIR ========== */
+      /* ========== 6. COMPRESS PDF ========== */
       const cmpFile = vkEl('vkCmpFile'), cmpMode = vkEl('vkCmpMode'), cmpQuality = vkEl('vkCmpQuality');
       const cmpConsent = vkEl('vkCmpConsent'), cmpStatus = vkEl('vkCmpStatus'), cmpProgress = vkEl('vkCmpProgress');
       const cmpRun = vkEl('vkCmpRun'), cmpCancel = vkEl('vkCmpCancel');
@@ -1316,7 +1414,7 @@
           const savings = ((1 - bytes.length / file.size) * 100).toFixed(1);
           cmpProgress.value = 100;
           downloadBlob(new Blob([bytes], { type: 'application/pdf' }), baseName(file.name) + '-compressed.pdf');
-          cmpStatus.textContent = formatBytes(file.size) + ' → ' + formatBytes(bytes.length) + ' · %' + savings + ' ' + t('cmp_saved');
+          cmpStatus.textContent = formatBytes(file.size) + ' → ' + formatBytes(bytes.length) + ' · ' + savings + '% ' + t('cmp_saved');
         } catch { cmpStatus.textContent = cmpCancelled ? t('cmp_cancelled') : t('cmp_error'); }
         finally {
           if (renderedPdf) await renderedPdf.destroy().catch(() => {});
@@ -1324,7 +1422,7 @@
         }
       });
 
-      // İlk yüklemede dili uygula
+      // Apply initial language
       applyLanguage(currentLang, false);
     });
   </script>
