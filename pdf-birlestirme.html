@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PDF Birleştirme — Ücretsiz ve Programsız Online PDF Birleştirici | VideoKare</title>
-  <link rel="canonical" href="https://videokare.pages.dev/pdf-birlestirme" />
+  <title>PDF Birleştirme — Ücretsiz ve Programsız Online PDF Birleştirici | AnyFileBox</title>
+  <link rel="canonical" href="https://anyfilebox.com/pdf-birlestirme" />
   <meta name="description" content="Birden fazla PDF dosyasını program indirmeden ve sunucuya yüklemeden tek PDF'te birleştirin. Kimlik, sözleşme, dilekçe ve ders notları için %100 tarayıcı içi ücretsiz PDF birleştirici." />
   <meta name="robots" content="index, follow" />
 
-  <meta property="og:url" content="https://videokare.pages.dev/pdf-birlestirme" />
+  <meta property="og:url" content="https://anyfilebox.com/pdf-birlestirme" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="PDF Birleştirme — %100 Tarayıcı İçi Ücretsiz PDF Birleştirici | VideoKare" />
+  <meta property="og:site_name" content="AnyFileBox" />
+  <meta property="og:title" content="PDF Birleştirme — %100 Tarayıcı İçi Ücretsiz PDF Birleştirici | AnyFileBox" />
   <meta property="og:description" content="PDF dosyalarınızı cihazınızdan çıkmadan saniyeler içinde sıralayın ve tek belgede birleştirin. Üyelik ve filigran yok." />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PDF Birleştirme — %100 Tarayıcı İçi Ücretsiz PDF Birleştirici | AnyFileBox" />
+  <meta name="twitter:description" content="PDF dosyalarınızı cihazınızdan çıkmadan saniyeler içinde sıralayın ve tek belgede birleştirin." />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%234338ca'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='20'%3EPDF%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google JSON-LD (Yazılım + SSS Zengin Sonuç) -->
+  <!-- Google JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "VideoKare PDF Birleştirme",
-        "url": "https://videokare.pages.dev/pdf-birlestirme",
+        "name": "AnyFileBox PDF Birleştirme",
+        "url": "https://anyfilebox.com/pdf-birlestirme",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Web",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -49,7 +52,7 @@
             "name": "Kimlik, sözleşme veya banka belgelerim sunucuya yükleniyor mu?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Hayır. VideoKare PDF Birleştirici %100 tarayıcı içinde çalışır. Belgeleriniz hiçbir sunucuya gönderilmez, kaydedilmez ve sayfa açıldıktan sonra interneti kesseniz bile birleştirme yapabilirsiniz."
+              "text": "Hayır. AnyFileBox PDF Birleştirici %100 tarayıcı içinde çalışır. Belgeleriniz hiçbir sunucuya gönderilmez, kaydedilmez ve sayfa açıldıktan sonra interneti kesseniz bile birleştirme yapabilirsiniz."
             }
           },
           {
@@ -80,7 +83,7 @@
     };
   </script>
 
-  <!-- Tarayıcı İçi PDF Kütüphanesi (pdf-lib) -->
+  <!-- Client-Side PDF Library (pdf-lib) -->
   <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js" defer></script>
 
   <style>
@@ -88,17 +91,17 @@
     .drop-active { border-color: #6366f1 !important; background-color: rgba(99, 102, 241, 0.1) !important; }
   </style>
 
-  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
-  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <!-- Social Share Image (og:image) & PWA -->
+  <meta property="og:image" content="https://anyfilebox.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta name="twitter:image" content="https://anyfilebox.com/og-image.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <meta name="apple-mobile-web-app-title" content="AnyFileBox" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -109,7 +112,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- Üst Menü -->
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
       <a href="/pdf-birlestirme" class="flex items-center gap-2 shrink-0">
@@ -117,7 +120,7 @@
           PDF
         </div>
         <div>
-          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-indigo-500">PDF</span></span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">AnyFileBox <span class="hidden sm:inline text-indigo-500">PDF</span></span>
           <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Tarayıcı İçi PDF Birleştirici</span>
         </div>
       </a>
@@ -129,13 +132,13 @@
         <a href="/qr" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-600 text-cyan-600 dark:text-cyan-300 hover:text-white border border-cyan-500/30 transition">QR</a>
         <a href="/ses" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-pink-500/15 hover:bg-pink-600 text-pink-600 dark:text-pink-300 hover:text-white border border-pink-500/30 transition">MP3</a>
 
-        <!-- TR | EN Dil Seçici -->
+        <!-- EN | TR Language Switcher -->
         <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
-          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
           <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
         </div>
 
-        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle Theme" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm cursor-pointer">☀️</button>
       </div>
     </div>
   </header>
@@ -151,7 +154,7 @@
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">Birden fazla PDF dosyasını saniyeler içinde istediğiniz sırada tek bir belgede birleştirin. Filigran, üyelik ve dosya sayısı sınırı yok.</p>
     </section>
 
-    <!-- Ana PDF Birleştirme Paneli -->
+    <!-- Main PDF Merger -->
     <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
       <label id="dropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="pdfInput" type="file" accept="application/pdf,.pdf" multiple class="hidden" />
@@ -161,7 +164,7 @@
       </label>
 
       <div id="workspace" class="hidden space-y-4">
-        <!-- Özet Çubuğu -->
+        <!-- Summary Bar -->
         <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-slate-800/60 px-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700/70">
           <div id="summaryText" class="text-xs sm:text-sm font-bold text-indigo-600 dark:text-indigo-400"></div>
           <div class="flex flex-wrap gap-2">
@@ -173,10 +176,10 @@
           </div>
         </div>
 
-        <!-- Dosya Listesi -->
+        <!-- File List -->
         <div id="fileList" class="space-y-2.5"></div>
 
-        <!-- Çıktı Adı ve Birleştir Butonu -->
+        <!-- Output Name & Merge Button -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-3 border-t border-slate-200 dark:border-slate-800">
           <div class="flex items-center gap-2 flex-1 max-w-sm">
             <label for="outNameInput" class="text-xs font-semibold text-slate-500 dark:text-slate-400 shrink-0" data-i18n="label_filename">Dosya Adı:</label>
@@ -193,13 +196,13 @@
       </div>
     </section>
 
-    <!-- Reklam Alanı (Adsterra Native Banner) -->
+    <!-- Sponsored Area (Adsterra Native Banner) -->
     <div id="adsterra-slot" class="my-8">
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/725801b399a50db511dba451868a7cac"></script>
       <div id="container-725801b399a50db511dba451868a7cac"></div>
     </div>
 
-    <!-- SEO Bilgi & SSS -->
+    <!-- SEO Info & FAQ -->
     <section class="mt-10 grid md:grid-cols-2 gap-6">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-3">
         <h2 class="text-base font-bold" data-i18n="how_title">PDF Birleştirme Nasıl Yapılır?</h2>
@@ -230,14 +233,14 @@
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <span data-i18n="footer_pre">AnyFileBox — %100 Tarayıcı İçi Ücretsiz</span>
     <a href="/" class="underline hover:text-indigo-500" data-i18n="nav_video">Video</a>,
     <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>,
     <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Görsel</a>,
     <a href="/fotograf-kucultme" class="underline hover:text-emerald-500" data-i18n="nav_kb">KB Küçült</a>,
     <a href="/qr" class="underline hover:text-cyan-500">QR</a>,
-    <a href="/ses" class="underline hover:text-pink-500">MP3 / Ses</a> •
-    <a href="/gizlilik" class="underline hover:text-indigo-500">Gizlilik / Privacy</a>
+    <a href="/ses" class="underline hover:text-pink-500" data-i18n="nav_audio">MP3 / Ses</a> ·
+    <a href="/gizlilik" class="underline hover:text-indigo-500" data-i18n="nav_privacy">Gizlilik</a>
   </footer>
 
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white bg-indigo-600"></div>
@@ -246,9 +249,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       const I18N = {
         tr: {
-          page_title: 'PDF Birleştirme — Ücretsiz ve Programsız Online PDF Birleştirici | VideoKare',
+          page_title: 'PDF Birleştirme — Ücretsiz ve Programsız Online PDF Birleştirici | AnyFileBox',
+          page_desc: "Birden fazla PDF dosyasını program indirmeden ve sunucuya yüklemeden tek PDF'te birleştirin. %100 tarayıcı içi ücretsiz PDF birleştirici.",
           brand_tagline: 'Tarayıcı İçi PDF Birleştirici',
-          nav_video: 'Video', nav_all_pdf: 'Tüm PDF', nav_image: 'Görsel', nav_kb: 'KB Küçült',
+          nav_video: 'Video', nav_all_pdf: 'Tüm PDF', nav_image: 'Görsel', nav_kb: 'KB Küçült', nav_audio: 'MP3 / Ses', nav_privacy: 'Gizlilik',
           hero_badge: '%100 Tarayıcı İçi • Belgeleriniz Sunucuya Yüklenmez',
           hero_title: 'Ücretsiz PDF Birleştirme',
           hero_desc: 'Birden fazla PDF dosyasını saniyeler içinde istediğiniz sırada tek bir belgede birleştirin. Filigran, üyelik ve dosya sayısı sınırı yok.',
@@ -262,7 +266,7 @@
           how_1: 'Birleştirmek istediğiniz 2 veya daha fazla PDF belgesini yukarıdaki kutuya bırakın.',
           how_2: 'Her dosyanın sağındaki ↑ ve ↓ oklarıyla sayfaların birleşeceği sırayı belirleyin.',
           how_3: 'İsterseniz çıktı dosya adını düzenleyip "PDF Dosyalarını Birleştir ve İndir" butonuna tıklayın.',
-          cross_pre: 'PDF bölme, fotoğrafları PDF yapma veya PDF\'den JPG çıkarma için',
+          cross_pre: "PDF bölme, fotoğrafları PDF yapma veya PDF'den JPG çıkarma için",
           cross_link: 'tüm PDF Araçları sayfasını',
           cross_post: 'kullanabilirsiniz.',
           faq_title: 'Sıkça Sorulan Sorular',
@@ -270,7 +274,7 @@
           faq1_a: 'Evet. Belgeler hiçbir sunucuya gönderilmez; birleştirme işlemi tamamen sizin cihazınızda (tarayıcı belleğinde) yapılır. Sayfa açıldıktan sonra internet bağlantısını kesseniz bile çalışır.',
           faq2_q: 'Birleştirilen PDF kalitesi düşer mi veya filigran eklenir mi?',
           faq2_a: 'Hayır. Sayfalar orijinal vektör metin ve görsel kalitesi korunarak doğrudan kopyalanır; hiçbir filigran, logo veya reklam sayfası eklenmez.',
-          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
+          footer_pre: 'AnyFileBox — %100 Tarayıcı İçi Ücretsiz',
           pages_word: 'sayfa', files_word: 'dosya', total_word: 'Toplam',
           toast_need_2: 'Birleştirmek için en az 2 PDF dosyası ekleyin.',
           toast_err_read: 'Bazı PDF dosyaları şifreli veya bozuk olduğu için eklenemedi.',
@@ -278,9 +282,10 @@
           toast_err_merge: 'Birleştirme sırasında bir hata oluştu. Şifreli PDF olup olmadığını kontrol edin.'
         },
         en: {
-          page_title: 'Merge PDF Online Free — 100% Client-Side PDF Combiner | VideoKare',
+          page_title: 'Merge PDF Online Free — 100% Client-Side PDF Combiner | AnyFileBox',
+          page_desc: 'Combine multiple PDF documents into a single file locally in your browser. No uploads, no watermarks, no sign-up.',
           brand_tagline: 'In-Browser PDF Merger',
-          nav_video: 'Video', nav_all_pdf: 'All PDF', nav_image: 'Image', nav_kb: 'Resize KB',
+          nav_video: 'Video', nav_all_pdf: 'All PDF', nav_image: 'Image', nav_kb: 'Resize KB', nav_audio: 'MP3 / Audio', nav_privacy: 'Privacy',
           hero_badge: '100% Client-Side • Your Documents Never Leave Your Device',
           hero_title: 'Merge PDF Files Free',
           hero_desc: 'Combine multiple PDF documents into a single file locally in your browser. No uploads, no watermarks, no sign-up.',
@@ -302,7 +307,7 @@
           faq1_a: 'Yes. Files are never uploaded to any server; merging happens 100% locally in your browser memory and even works offline once loaded.',
           faq2_q: 'Does merging reduce PDF quality or add watermarks?',
           faq2_a: 'No. Original pages, text, and vector graphics are preserved intact with zero watermarks or extra pages.',
-          footer_pre: 'VideoKare — 100% Browser-Based Free',
+          footer_pre: 'AnyFileBox — 100% Browser-Based Free',
           pages_word: 'pages', files_word: 'files', total_word: 'Total',
           toast_need_2: 'Please add at least 2 PDF files to merge.',
           toast_err_read: 'Some PDF files could not be read (password-protected or corrupted).',
@@ -311,12 +316,12 @@
         }
       };
 
-      const urlLang = new URLSearchParams(window.location.search).get('lang');
-      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
-      const autoLang = 'tr';
+      const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      const savedLang = localStorage.getItem('anyfilebox_lang') || localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
       let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
 
-      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.tr[k] || k;
+      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k;
       const langBtnTr = document.getElementById('langBtnTr');
       const langBtnEn = document.getElementById('langBtnEn');
       const outNameInput = document.getElementById('outNameInput');
@@ -324,14 +329,18 @@
       let pdfItems = [];
 
       function applyLanguage(lang, persist = false) {
-        currentLang = lang === 'en' ? 'en' : 'tr';
+        currentLang = lang === 'tr' ? 'tr' : 'en';
         if (persist) {
+          localStorage.setItem('anyfilebox_lang', currentLang);
           localStorage.setItem('vk_lang', currentLang);
           localStorage.setItem('videokare_lang', currentLang);
           localStorage.setItem('lang', currentLang);
         }
         document.documentElement.lang = currentLang;
         document.title = t('page_title');
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', t('page_desc'));
+
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.getAttribute('data-i18n');
           if (I18N[currentLang][k]) el.textContent = I18N[currentLang][k];
@@ -348,15 +357,19 @@
       langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
       langBtnEn.addEventListener('click', () => applyLanguage('en', true));
 
-      // Tema
+      // Theme
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
-      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const savedTheme = localStorage.getItem('anyfilebox_theme') || localStorage.getItem('videokare_theme') || localStorage.getItem('vk_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
       const syncTheme = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
       syncTheme();
       themeBtn.addEventListener('click', () => {
         htmlEl.classList.toggle('dark');
-        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        const nextTheme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('anyfilebox_theme', nextTheme);
+        localStorage.setItem('videokare_theme', nextTheme);
+        localStorage.setItem('vk_theme', nextTheme);
         syncTheme();
       });
 
@@ -462,7 +475,7 @@
           }
           const outBytes = await mergedPdf.save();
           const blob = new Blob([outBytes], { type: 'application/pdf' });
-          const cleanName = (outNameInput.value.trim() || 'birlestirilmis-belge').replace(/\.pdf$/i, '') + '.pdf';
+          const cleanName = (outNameInput.value.trim() || (currentLang === 'en' ? 'merged-document' : 'birlestirilmis-belge')).replace(/\.pdf$/i, '') + '.pdf';
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url; a.download = cleanName;
