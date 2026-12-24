@@ -1,5 +1,5 @@
-const CACHE_NAME = 'videokare-v1';
-const CORE_ASSETS = ['/', '/pdf', '/gorsel', '/manifest.json'];
+const CACHE_NAME = 'anyfilebox-v2';
+const CORE_ASSETS = ['/', '/pdf', '/gorsel', '/qr', '/ses', '/manifest.json'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
