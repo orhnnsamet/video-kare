@@ -1,35 +1,38 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VideoKare Ses — Ücretsiz MP3 Kesici, Zil Sesi Yapıcı ve Ses Birleştirici</title>
-  <link rel="canonical" href="https://videokare.pages.dev/ses" />
-  <meta name="description" content="Program indirmeden %100 tarayıcı içi ücretsiz MP3 kesme, zil sesi yapma, ses seviyesi artırma ve birden fazla ses dosyasını birleştirme araçları." />
+  <title>Free MP3 Cutter, Ringtone Maker &amp; Audio Merger | AnyFileBox</title>
+  <link rel="canonical" href="https://anyfilebox.com/ses" />
+  <meta name="description" content="Trim MP3 and WAV audio, create ringtones with fade in/out, boost volume, and merge multiple audio tracks 100% locally in your browser." />
   <meta name="robots" content="index, follow" />
 
-  <meta property="og:url" content="https://videokare.pages.dev/ses" />
+  <meta property="og:url" content="https://anyfilebox.com/ses" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="VideoKare Audio — Free MP3 Cutter, Ringtone Maker & Audio Merger" />
+  <meta property="og:site_name" content="AnyFileBox" />
+  <meta property="og:title" content="AnyFileBox Audio — Free MP3 Cutter, Ringtone Maker &amp; Audio Merger" />
   <meta property="og:description" content="Trim MP3/WAV audio, boost volume, add fade effects, or merge multiple audio tracks 100% locally in your browser." />
-  <meta property="og:locale" content="tr_TR" />
-  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="tr_TR" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AnyFileBox Audio — Free MP3 Cutter, Ringtone Maker &amp; Audio Merger" />
+  <meta name="twitter:description" content="Trim MP3/WAV audio, boost volume, add fade effects, or merge multiple audio tracks 100% locally in your browser." />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23ec4899'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='20'%3EMP3%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google JSON-LD Yapısal Veri -->
+  <!-- Google JSON-LD Structured Data -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "VideoKare Audio — MP3 Cutter & Merger",
-    "url": "https://videokare.pages.dev/ses",
+    "name": "AnyFileBox Audio — MP3 Cutter & Merger",
+    "url": "https://anyfilebox.com/ses",
     "applicationCategory": "MultimediaApplication",
     "operatingSystem": "Web",
     "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-    "description": "Free 100% client-side MP3 trimmer, volume booster, and audio merger. Dosyalar cihazınızdan çıkmadan ücretsiz ses kesme ve birleştirme."
+    "description": "Free 100% client-side MP3 trimmer, ringtone maker, volume booster, and audio merger directly in your browser."
   }
   </script>
 
@@ -47,7 +50,7 @@
     };
   </script>
 
-  <!-- Tarayıcı İçi MP3 Kodlayıcı -->
+  <!-- Client-Side MP3 Encoder -->
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js" defer></script>
 
   <style>
@@ -55,17 +58,17 @@
     .drop-active { border-color: #ec4899 !important; background-color: rgba(236, 72, 153, 0.1) !important; }
   </style>
 
-  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
-  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <!-- Social Share Image (og:image) & PWA -->
+  <meta property="og:image" content="https://anyfilebox.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta name="twitter:image" content="https://anyfilebox.com/og-image.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <meta name="apple-mobile-web-app-title" content="AnyFileBox" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -76,7 +79,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- Üst Menü -->
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
       <a href="/ses" class="flex items-center gap-2 shrink-0">
@@ -84,24 +87,24 @@
           MP3
         </div>
         <div>
-          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-pink-500" data-i18n="brand_sub">Ses</span></span>
-          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Tarayıcı İçi Ses Araçları</span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">AnyFileBox <span class="hidden sm:inline text-pink-500" data-i18n="brand_sub">Audio</span></span>
+          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">In-Browser Audio Tools</span>
         </div>
       </a>
 
       <div class="flex items-center gap-1 sm:gap-2 shrink-0">
         <a href="/" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition" data-i18n="nav_video">Video</a>
         <a href="/pdf" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-indigo-500/15 hover:bg-indigo-600 text-indigo-600 dark:text-indigo-300 hover:text-white border border-indigo-500/30 transition">PDF</a>
-        <a href="/gorsel" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition" data-i18n="nav_image">Görsel</a>
+        <a href="/gorsel" class="px-2 sm:px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-semibold bg-emerald-500/15 hover:bg-emerald-600 text-emerald-600 dark:text-emerald-300 hover:text-white border border-emerald-500/30 transition" data-i18n="nav_image">Image</a>
         <a href="/qr" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-600 text-cyan-600 dark:text-cyan-300 hover:text-white border border-cyan-500/30 transition">QR</a>
 
-        <!-- TR | EN Dil Seçici -->
+        <!-- EN | TR Language Switcher -->
         <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
-          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
           <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
         </div>
 
-        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle Theme" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm cursor-pointer">☀️</button>
       </div>
     </div>
   </header>
@@ -110,34 +113,34 @@
     <section class="text-center max-w-2xl mx-auto mb-8">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-pink-500/10 text-pink-600 dark:text-pink-400 border border-pink-500/20 mb-4">
         <span class="w-2 h-2 rounded-full bg-pink-500"></span>
-        <span data-i18n="hero_badge">%100 Tarayıcı İçi • Ses Dosyalarınız Cihazınızdan Çıkmaz</span>
+        <span data-i18n="hero_badge">100% Client-Side • Your Audio Files Never Leave Your Device</span>
       </div>
-      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3" data-i18n="hero_title">Ücretsiz MP3 Kesici ve Ses Birleştirici</h1>
-      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">Şarkı veya ses kayıtlarını kesin, zil sesi hazırlayın, ses seviyesini artırın ya da birden fazla MP3/WAV dosyasını tek parçada birleştirin.</p>
+      <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3" data-i18n="hero_title">Free MP3 Cutter &amp; Audio Merger</h1>
+      <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">Trim songs or voice recordings, create ringtones, boost volume, or combine multiple MP3/WAV tracks directly in your browser.</p>
     </section>
 
-    <!-- Sekmeler -->
+    <!-- Tabs -->
     <div class="grid grid-cols-2 gap-3 mb-6">
-      <button type="button" data-tab="trim" class="aud-tab-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="tab_trim">✂️ Ses Kes & Düzenle</button>
-      <button type="button" data-tab="merge" class="aud-tab-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="tab_merge">🔗 Ses Dosyalarını Birleştir</button>
+      <button type="button" data-tab="trim" class="aud-tab-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="tab_trim">✂️ Trim &amp; Edit Audio</button>
+      <button type="button" data-tab="merge" class="aud-tab-btn p-3.5 rounded-2xl border text-center font-bold text-xs sm:text-sm transition cursor-pointer" data-i18n="tab_merge">🔗 Merge Audio Tracks</button>
     </div>
 
-    <!-- ARAÇ 1: SES KES & DÜZENLE -->
+    <!-- TOOL 1: TRIM & EDIT AUDIO -->
     <section id="panel-trim" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
       <div>
-        <h2 class="text-lg font-bold mb-1" data-i18n="trim_title">MP3 / WAV Kesici ve Ses Artırıcı</h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="trim_desc">Başlangıç ve bitiş saniyelerini seçip önizleyin, ardından MP3 veya kayıpsız WAV olarak indirin.</p>
+        <h2 class="text-lg font-bold mb-1" data-i18n="trim_title">MP3 / WAV Trimmer &amp; Volume Booster</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="trim_desc">Pick start and end times, preview your selection, then download as MP3 or lossless WAV.</p>
       </div>
 
       <label id="trimDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-pink-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="trimInput" type="file" accept="audio/*" class="hidden" />
         <div class="text-3xl mb-2">🎵</div>
-        <p class="font-semibold text-sm" data-i18n="trim_drop_title">Kesilecek ses dosyasını sürükleyin veya seçin</p>
-        <p id="trimFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="trim_drop_sub">MP3, WAV, M4A, OGG, WebM desteklenir</p>
+        <p class="font-semibold text-sm" data-i18n="trim_drop_title">Drag &amp; drop an audio file to trim or click to browse</p>
+        <p id="trimFileInfo" class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="trim_drop_sub">Supports MP3, WAV, M4A, OGG, WebM</p>
       </label>
 
       <div id="trimControls" class="hidden space-y-5">
-        <!-- Dalga Formu -->
+        <!-- Waveform -->
         <div class="bg-slate-950 rounded-2xl p-3 border border-slate-800">
           <canvas id="waveCanvas" width="900" height="140" class="w-full h-32 rounded-xl"></canvas>
           <div class="flex items-center justify-between text-[11px] font-mono text-slate-400 mt-2 px-1">
@@ -147,11 +150,11 @@
           </div>
         </div>
 
-        <!-- Başlangıç & Bitiş Kaydırıcıları -->
+        <!-- Start & End Sliders -->
         <div class="grid sm:grid-cols-2 gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70">
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1.5">
-              <span data-i18n="label_start">Başlangıç (sn)</span>
+              <span data-i18n="label_start">Start (sec)</span>
               <input id="startNum" type="number" step="0.1" min="0" value="0" class="w-20 text-right px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
             </div>
             <input id="startRange" type="range" min="0" max="100" step="0.1" value="0" class="w-full accent-pink-500 cursor-pointer" />
@@ -159,18 +162,18 @@
 
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1.5">
-              <span data-i18n="label_end">Bitiş (sn)</span>
+              <span data-i18n="label_end">End (sec)</span>
               <input id="endNum" type="number" step="0.1" min="0" value="10" class="w-20 text-right px-2 py-0.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-xs font-mono" />
             </div>
             <input id="endRange" type="range" min="0" max="100" step="0.1" value="100" class="w-full accent-indigo-500 cursor-pointer" />
           </div>
         </div>
 
-        <!-- Ses Seviyesi, Yumuşak Geçiş ve Çıktı -->
+        <!-- Volume, Fade & Output -->
         <div class="grid sm:grid-cols-3 gap-4 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70 items-center">
           <div>
             <div class="flex justify-between text-xs font-semibold mb-1.5">
-              <span data-i18n="label_volume">Ses Seviyesi</span>
+              <span data-i18n="label_volume">Volume</span>
               <span id="volVal" class="text-pink-500">100%</span>
             </div>
             <input id="volRange" type="range" min="20" max="200" step="5" value="100" class="w-full accent-pink-500 cursor-pointer" />
@@ -179,42 +182,42 @@
           <div class="flex flex-col gap-2 text-xs font-semibold">
             <label class="inline-flex items-center gap-2 cursor-pointer">
               <input id="fadeInChk" type="checkbox" class="rounded accent-pink-500" />
-              <span data-i18n="label_fade_in">Yumuşak Giriş (Fade In 1.5s)</span>
+              <span data-i18n="label_fade_in">Fade In (1.5s)</span>
             </label>
             <label class="inline-flex items-center gap-2 cursor-pointer">
               <input id="fadeOutChk" type="checkbox" class="rounded accent-pink-500" />
-              <span data-i18n="label_fade_out">Yumuşak Çıkış (Fade Out 1.5s)</span>
+              <span data-i18n="label_fade_out">Fade Out (1.5s)</span>
             </label>
           </div>
 
           <div>
-            <label class="block text-xs font-semibold mb-1.5" data-i18n="label_format">Çıktı Formatı</label>
+            <label class="block text-xs font-semibold mb-1.5" data-i18n="label_format">Output Format</label>
             <select id="trimFormat" class="w-full text-xs rounded-xl px-3 py-2 bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 font-semibold">
               <option value="mp3">MP3 (192 kbps)</option>
-              <option value="wav" data-i18n="opt_wav">WAV (Kayıpsız)</option>
+              <option value="wav" data-i18n="opt_wav">WAV (Lossless)</option>
             </select>
           </div>
         </div>
 
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <button id="playPreviewBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer" data-i18n="btn_preview">▶ Seçili Alanı Dinle</button>
-          <button id="trimExportBtn" type="button" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pink-600 hover:bg-pink-500 text-white shadow-lg shadow-pink-600/20 transition cursor-pointer" data-i18n="btn_trim_dl">Kes ve İndir</button>
+          <button id="playPreviewBtn" type="button" class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-slate-800 hover:bg-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 text-white border border-slate-700 transition cursor-pointer" data-i18n="btn_preview">▶ Preview Selection</button>
+          <button id="trimExportBtn" type="button" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-pink-600 hover:bg-pink-500 text-white shadow-lg shadow-pink-600/20 transition cursor-pointer" data-i18n="btn_trim_dl">Trim &amp; Download</button>
         </div>
       </div>
     </section>
 
-    <!-- ARAÇ 2: SES BİRLEŞTİR -->
+    <!-- TOOL 2: MERGE AUDIO -->
     <section id="panel-merge" class="hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-5">
       <div>
-        <h2 class="text-lg font-bold mb-1" data-i18n="merge_title">Çoklu Ses Birleştirici (MP3 / WAV)</h2>
-        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="merge_desc">Birden fazla ses kaydını veya şarkıyı ekleyip sıralayın, tek dosya olarak indirin.</p>
+        <h2 class="text-lg font-bold mb-1" data-i18n="merge_title">Multi-Track Audio Merger (MP3 / WAV)</h2>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400" data-i18n="merge_desc">Add multiple audio tracks, arrange their order, and export as a single file.</p>
       </div>
 
       <label id="mergeDropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-indigo-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="mergeInput" type="file" accept="audio/*" multiple class="hidden" />
         <div class="text-3xl mb-2">🔗</div>
-        <p class="font-semibold text-sm" data-i18n="merge_drop_title">Birleştirilecek ses dosyalarını sürükleyin veya seçin</p>
-        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="merge_drop_sub">En az 2 ses dosyası ekleyin — sırayı oklarla ayarlayabilirsiniz</p>
+        <p class="font-semibold text-sm" data-i18n="merge_drop_title">Drag &amp; drop audio files to merge or click to browse</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="merge_drop_sub">Add at least 2 audio files — reorder anytime with arrows</p>
       </label>
 
       <div id="mergeControls" class="hidden space-y-4">
@@ -223,46 +226,46 @@
           <div class="flex items-center gap-2">
             <select id="mergeFormat" class="text-xs rounded-xl px-3 py-2 bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 font-semibold">
               <option value="mp3">MP3 (192 kbps)</option>
-              <option value="wav" data-i18n="opt_wav">WAV (Kayıpsız)</option>
+              <option value="wav" data-i18n="opt_wav">WAV (Lossless)</option>
             </select>
-            <button id="mergeClearBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btn_clear">Temizle</button>
+            <button id="mergeClearBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 transition cursor-pointer" data-i18n="btn_clear">Clear</button>
           </div>
-          <button id="mergeRunBtn" type="button" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition cursor-pointer" data-i18n="btn_merge_run">Sesleri Birleştir ve İndir</button>
+          <button id="mergeRunBtn" type="button" class="px-6 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/20 transition cursor-pointer" data-i18n="btn_merge_run">Merge &amp; Download Audio</button>
         </div>
       </div>
     </section>
 
-    <!-- Reklam Alanı (Adsterra Native Banner) -->
+    <!-- Sponsored Area (Adsterra Native Banner) -->
     <div id="adsterra-slot" class="my-8">
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/725801b399a50db511dba451868a7cac"></script>
       <div id="container-725801b399a50db511dba451868a7cac"></div>
     </div>
 
-    <!-- Bilgilendirme -->
+    <!-- Info Cards -->
     <section class="mt-10 grid md:grid-cols-2 gap-6">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
-        <h2 class="text-base font-bold mb-2" data-i18n="why_title">Neden VideoKare Ses Araçları?</h2>
+        <h2 class="text-base font-bold mb-2" data-i18n="why_title">Why AnyFileBox Audio Tools?</h2>
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="why_desc">
-          Özel ses kayıtlarınızı, ders notlarınızı veya müzik dosyalarınızı harici sunuculara göndermenize gerek yok. Tüm kesme, ses yükseltme ve birleştirme işlemleri doğrudan tarayıcınızın Web Audio motorunda yapılır.
+          Keep private voice notes, lectures, and music off remote servers. All trimming, volume boosting, and merging run locally via your browser’s Web Audio engine.
         </p>
       </div>
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6">
-        <h2 class="text-base font-bold mb-2" data-i18n="tip_title">Zil Sesi İpucu</h2>
+        <h2 class="text-base font-bold mb-2" data-i18n="tip_title">Ringtone Tip</h2>
         <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="tip_desc">
-          Telefon zil sesi için şarkının nakarat kısmından 25–30 saniyelik bir aralık seçip "Yumuşak Giriş / Çıkış" kutucuklarını işaretleyerek profesyonel geçişli bir MP3 oluşturabilirsiniz.
+          Select a 25–30 second chorus clip and enable Fade In / Fade Out for a clean, smooth phone ringtone in MP3 format.
         </p>
       </div>
     </section>
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <span data-i18n="footer_pre">AnyFileBox — 100% Browser-Based Free</span>
     <a href="/" class="underline hover:text-indigo-500" data-i18n="nav_video">Video</a>,
     <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>,
-    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Görsel</a>,
+    <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Image</a>,
     <a href="/qr" class="underline hover:text-cyan-500">QR</a>,
-    <a href="/ses" class="underline hover:text-pink-500" data-i18n="brand_sub">Ses</a> •
-    <a href="/gizlilik" class="underline hover:text-indigo-500">Gizlilik / Privacy</a>
+    <a href="/ses" class="underline hover:text-pink-500" data-i18n="brand_sub">Audio</a> ·
+    <a href="/gizlilik" class="underline hover:text-indigo-500" data-i18n="nav_privacy">Privacy</a>
   </footer>
 
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white bg-pink-600"></div>
@@ -271,9 +274,10 @@
     document.addEventListener('DOMContentLoaded', () => {
       const I18N = {
         tr: {
-          page_title: 'VideoKare Ses — Ücretsiz MP3 Kesici, Zil Sesi Yapıcı ve Ses Birleştirici',
+          page_title: 'Ücretsiz MP3 Kesici, Zil Sesi Yapıcı ve Ses Birleştirici | AnyFileBox',
+          page_desc: 'Program indirmeden %100 tarayıcı içi ücretsiz MP3 kesme, zil sesi yapma, ses seviyesi artırma ve birden fazla ses dosyasını birleştirme araçları.',
           brand_sub: 'Ses', brand_tagline: 'Tarayıcı İçi Ses Araçları',
-          nav_video: 'Video', nav_image: 'Görsel',
+          nav_video: 'Video', nav_image: 'Görsel', nav_privacy: 'Gizlilik',
           hero_badge: '%100 Tarayıcı İçi • Ses Dosyalarınız Cihazınızdan Çıkmaz',
           hero_title: 'Ücretsiz MP3 Kesici ve Ses Birleştirici',
           hero_desc: 'Şarkı veya ses kayıtlarını kesin, zil sesi hazırlayın, ses seviyesini artırın ya da birden fazla MP3/WAV dosyasını tek parçada birleştirin.',
@@ -293,11 +297,11 @@
           merge_drop_title: 'Birleştirilecek ses dosyalarını sürükleyin veya seçin',
           merge_drop_sub: 'En az 2 ses dosyası ekleyin — sırayı oklarla ayarlayabilirsiniz',
           btn_clear: 'Temizle', btn_merge_run: 'Sesleri Birleştir ve İndir',
-          why_title: 'Neden VideoKare Ses Araçları?',
+          why_title: 'Neden AnyFileBox Ses Araçları?',
           why_desc: 'Özel ses kayıtlarınızı, ders notlarınızı veya müzik dosyalarınızı harici sunuculara göndermenize gerek yok. Tüm kesme, ses yükseltme ve birleştirme işlemleri doğrudan tarayıcınızın Web Audio motorunda yapılır.',
           tip_title: 'Zil Sesi İpucu',
           tip_desc: 'Telefon zil sesi için şarkının nakarat kısmından 25–30 saniyelik bir aralık seçip "Yumuşak Giriş / Çıkış" kutucuklarını işaretleyerek profesyonel geçişli bir MP3 oluşturabilirsiniz.',
-          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
+          footer_pre: 'AnyFileBox — %100 Tarayıcı İçi Ücretsiz',
           toast_err_decode: 'Ses dosyası okunamadı.',
           toast_done_trim: 'Ses başarıyla kesildi ve indirildi!',
           toast_need_2: 'Birleştirmek için en az 2 ses dosyası ekleyin.',
@@ -305,9 +309,10 @@
           sel_dur: 'Seçili Süre'
         },
         en: {
-          page_title: 'VideoKare Audio — Free MP3 Cutter, Ringtone Maker & Audio Merger',
+          page_title: 'Free MP3 Cutter, Ringtone Maker & Audio Merger | AnyFileBox',
+          page_desc: 'Trim MP3 and WAV audio, create ringtones with fade in/out, boost volume, and merge multiple audio tracks 100% locally in your browser.',
           brand_sub: 'Audio', brand_tagline: 'In-Browser Audio Tools',
-          nav_video: 'Video', nav_image: 'Image',
+          nav_video: 'Video', nav_image: 'Image', nav_privacy: 'Privacy',
           hero_badge: '100% Client-Side • Your Audio Files Never Leave Your Device',
           hero_title: 'Free MP3 Cutter & Audio Merger',
           hero_desc: 'Trim songs or voice recordings, create ringtones, boost volume, or combine multiple MP3/WAV tracks directly in your browser.',
@@ -327,11 +332,11 @@
           merge_drop_title: 'Drag & drop audio files to merge or click to browse',
           merge_drop_sub: 'Add at least 2 audio files — reorder anytime with arrows',
           btn_clear: 'Clear', btn_merge_run: 'Merge & Download Audio',
-          why_title: 'Why VideoKare Audio Tools?',
+          why_title: 'Why AnyFileBox Audio Tools?',
           why_desc: 'Keep private voice notes, lectures, and music off remote servers. All trimming, volume boosting, and merging run locally via your browser’s Web Audio engine.',
           tip_title: 'Ringtone Tip',
           tip_desc: 'Select a 25–30 second chorus clip and enable Fade In / Fade Out for a clean, smooth phone ringtone in MP3 format.',
-          footer_pre: 'VideoKare — 100% Browser-Based Free',
+          footer_pre: 'AnyFileBox — 100% Browser-Based Free',
           toast_err_decode: 'Could not decode audio file.',
           toast_done_trim: 'Audio trimmed and downloaded!',
           toast_need_2: 'Add at least 2 audio files to merge.',
@@ -340,24 +345,32 @@
         }
       };
 
-      const urlLang = new URLSearchParams(window.location.search).get('lang');
-      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
-      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      const savedLang = localStorage.getItem('anyfilebox_lang') || localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
       let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
 
       const langBtnTr = document.getElementById('langBtnTr');
       const langBtnEn = document.getElementById('langBtnEn');
-      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.tr[k] || k;
+      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k;
 
       function applyLanguage(lang, persist = false) {
-        currentLang = lang === 'en' ? 'en' : 'tr';
+        currentLang = lang === 'tr' ? 'tr' : 'en';
         if (persist) {
+          localStorage.setItem('anyfilebox_lang', currentLang);
           localStorage.setItem('vk_lang', currentLang);
           localStorage.setItem('videokare_lang', currentLang);
           localStorage.setItem('lang', currentLang);
         }
         document.documentElement.lang = currentLang;
         document.title = t('page_title');
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', t('page_desc'));
+        const ogLocale = document.querySelector('meta[property="og:locale"]');
+        if (ogLocale) ogLocale.setAttribute('content', currentLang === 'tr' ? 'tr_TR' : 'en_US');
+        const ogAlt = document.querySelector('meta[property="og:locale:alternate"]');
+        if (ogAlt) ogAlt.setAttribute('content', currentLang === 'tr' ? 'en_US' : 'tr_TR');
+
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.getAttribute('data-i18n');
           if (el.id === 'trimFileInfo' && trimBuffer) return;
@@ -373,19 +386,23 @@
       langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
       langBtnEn.addEventListener('click', () => applyLanguage('en', true));
 
-      // Tema
+      // Theme
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
-      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const savedTheme = localStorage.getItem('anyfilebox_theme') || localStorage.getItem('videokare_theme') || localStorage.getItem('vk_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
       const syncTheme = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
       syncTheme();
       themeBtn.addEventListener('click', () => {
         htmlEl.classList.toggle('dark');
-        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        const nextTheme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('anyfilebox_theme', nextTheme);
+        localStorage.setItem('videokare_theme', nextTheme);
+        localStorage.setItem('vk_theme', nextTheme);
         syncTheme();
       });
 
-      // Yardımcılar
+      // Helpers
       let toastTimer;
       function toast(msg, isErr = false) {
         const el = document.getElementById('toast');
@@ -482,7 +499,7 @@
         return { blob: new Blob(chunks, { type: 'audio/mpeg' }), ext: 'mp3' };
       }
 
-      // Sekmeler
+      // Tabs
       const tabBtns = document.querySelectorAll('.aud-tab-btn');
       function switchTab(name) {
         stopPreview();
@@ -498,7 +515,7 @@
       tabBtns.forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
       switchTab('trim');
 
-      /* ========== 1. SES KES & DÜZENLE ========== */
+      /* ========== 1. TRIM & EDIT AUDIO ========== */
       let trimBuffer = null, trimFileName = 'audio', activeSource = null;
       const trimInput = document.getElementById('trimInput');
       const startRange = document.getElementById('startRange');
@@ -553,7 +570,6 @@
         const eRatio = parseFloat(endRange.value) / dur;
         const sx = sRatio * w, ex = eRatio * w;
 
-        // Seçili alan arka planı
         ctx.fillStyle = 'rgba(236, 72, 153, 0.16)';
         ctx.fillRect(sx, 0, Math.max(2, ex - sx), h);
 
@@ -672,7 +688,7 @@
         }, 30);
       };
 
-      /* ========== 2. SES BİRLEŞTİR ========== */
+      /* ========== 2. MERGE AUDIO ========== */
       let mergeFiles = [];
       const mergeInput = document.getElementById('mergeInput');
       const mergeList = document.getElementById('mergeList');
@@ -742,10 +758,10 @@
           }
           const fmt = document.getElementById('mergeFormat').value;
           if (fmt === 'wav') {
-            downloadBlob(encodeWav(outBuf), 'videokare-merged.wav');
+            downloadBlob(encodeWav(outBuf), 'anyfilebox-merged.wav');
           } else {
             const { blob, ext } = encodeMp3(outBuf);
-            downloadBlob(blob, `videokare-merged.${ext}`);
+            downloadBlob(blob, `anyfilebox-merged.${ext}`);
           }
           toast(t('toast_done_merge'));
         } catch {
