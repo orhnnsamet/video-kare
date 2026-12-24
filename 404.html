@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr" class="dark">
+<html lang="en" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 — Sayfa Bulunamadı | VideoKare</title>
+  <title>404 — Page Not Found | AnyFileBox</title>
   <meta name="robots" content="noindex, nofollow" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,7 +12,7 @@
   <script>
     tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
   </script>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'%3EVK%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='22'%3EAF%3C/text%3E%3C/svg%3E" />
   <meta name="theme-color" content="#020617" />
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center px-4 font-sans">
@@ -20,43 +20,43 @@
     <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-500/15 text-indigo-400 font-extrabold text-xl mb-4">
       404
     </div>
-    <h1 id="title404" class="text-2xl font-extrabold tracking-tight mb-2">Sayfa Bulunamadı</h1>
+    <h1 id="title404" class="text-2xl font-extrabold tracking-tight mb-2">Page Not Found</h1>
     <p id="desc404" class="text-sm text-slate-400 mb-6">
-      Aradığınız bağlantı taşınmış veya hiç var olmamış olabilir. Tarayıcı içi araçlarımıza hemen dönebilirsiniz.
+      This link may have moved or never existed. Jump straight back to our browser tools.
     </p>
     <div class="grid grid-cols-1 gap-2.5 text-sm font-bold">
       <a href="/" id="btnVideo" class="py-3 rounded-2xl bg-indigo-600 hover:bg-indigo-500 text-white transition">
-        🎬 Video & MP3 Araçları
+        🎬 Video &amp; MP3 Tools
       </a>
       <div class="grid grid-cols-2 gap-2.5">
         <a href="/pdf" id="btnPdf" class="py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-indigo-300 transition">
-          📄 PDF Araçları
+          📄 PDF Tools
         </a>
         <a href="/gorsel" id="btnImg" class="py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-emerald-300 transition">
-          🖼️ Görsel Araçları
+          🖼️ Image Tools
         </a>
         <a href="/qr" id="btnQr" class="py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-cyan-300 transition">
-          📱 QR Araçları
+          📱 QR Tools
         </a>
         <a href="/ses" id="btnAudio" class="py-2.5 rounded-2xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-pink-300 transition">
-          🎵 MP3 / Ses
+          🎵 MP3 / Audio
         </a>
       </div>
     </div>
   </div>
   <script>
-    const saved = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
-    const isEn = saved === 'en' || (!saved && !(navigator.language || 'tr').toLowerCase().startsWith('tr'));
-    if (isEn) {
-      document.documentElement.lang = 'en';
-      document.title = '404 — Page Not Found | VideoKare';
-      document.getElementById('title404').textContent = 'Page Not Found';
-      document.getElementById('desc404').textContent = 'This link may have moved or never existed. Jump straight back to our browser tools.';
-      document.getElementById('btnVideo').textContent = '🎬 Video & MP3 Tools';
-      document.getElementById('btnPdf').textContent = '📄 PDF Tools';
-      document.getElementById('btnImg').textContent = '🖼️ Image Tools';
-      document.getElementById('btnQr').textContent = '📱 QR Tools';
-      document.getElementById('btnAudio').textContent = '🎵 MP3 / Audio';
+    const saved = localStorage.getItem('anyfilebox_lang') || localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+    const isTr = saved === 'tr' || (!saved && (navigator.language || navigator.userLanguage || 'en').toLowerCase().startsWith('tr'));
+    if (isTr) {
+      document.documentElement.lang = 'tr';
+      document.title = '404 — Sayfa Bulunamadı | AnyFileBox';
+      document.getElementById('title404').textContent = 'Sayfa Bulunamadı';
+      document.getElementById('desc404').textContent = 'Aradığınız bağlantı taşınmış veya hiç var olmamış olabilir. Tarayıcı içi araçlarımıza hemen dönebilirsiniz.';
+      document.getElementById('btnVideo').textContent = '🎬 Video & MP3 Araçları';
+      document.getElementById('btnPdf').textContent = '📄 PDF Araçları';
+      document.getElementById('btnImg').textContent = '🖼️ Görsel Araçları';
+      document.getElementById('btnQr').textContent = '📱 QR Araçları';
+      document.getElementById('btnAudio').textContent = '🎵 MP3 / Ses';
     }
   </script>
 </body>
