@@ -1,7 +1,7 @@
 {
-  "name": "VideoKare — Tarayıcı İçi Video, PDF, Görsel, QR & MP3 Araçları",
-  "short_name": "VideoKare",
-  "description": "%100 tarayıcı içi, sunucusuz ve ücretsiz Video, PDF, Görsel, QR ve MP3/Ses araçları.",
+  "name": "AnyFileBox — Free Browser Video, PDF, Image, QR & Audio Tools",
+  "short_name": "AnyFileBox",
+  "description": "100% browser-based, private, and free Video, PDF, Image, QR, and MP3/Audio tools.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#020617",
@@ -22,25 +22,25 @@
   ],
   "shortcuts": [
     {
-      "name": "PDF Araçları",
+      "name": "PDF Tools",
       "short_name": "PDF",
       "url": "/pdf",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "Görsel Araçları",
-      "short_name": "Görsel",
+      "name": "Image Tools",
+      "short_name": "Images",
       "url": "/gorsel",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "QR Kod Oluştur & Oku",
+      "name": "QR Code Generator & Scanner",
       "short_name": "QR",
       "url": "/qr",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
     },
     {
-      "name": "MP3 Kes & Birleştir",
+      "name": "Audio & MP3 Tools",
       "short_name": "MP3",
       "url": "/ses",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }]
