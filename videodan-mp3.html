@@ -3,31 +3,34 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Videodan MP3 Yapma — Ücretsiz MP4'ten Ses Çıkarma (320 kbps) | VideoKare</title>
-  <link rel="canonical" href="https://videokare.pages.dev/videodan-mp3" />
+  <title>Videodan MP3 Yapma — Ücretsiz MP4'ten Ses Çıkarma (320 kbps) | AnyFileBox</title>
+  <link rel="canonical" href="https://anyfilebox.com/videodan-mp3" />
   <meta name="description" content="MP4, MOV, WebM ve telefon videolarını program indirmeden anında MP3 veya WAV ses dosyasına dönüştürün. %100 tarayıcı içi, 320 kbps kalite, sunucuya yükleme yok." />
   <meta name="robots" content="index, follow" />
 
-  <meta property="og:url" content="https://videokare.pages.dev/videodan-mp3" />
+  <meta property="og:url" content="https://anyfilebox.com/videodan-mp3" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Videodan MP3 Yapma — %100 Tarayıcı İçi MP4 → MP3 Dönüştürücü | VideoKare" />
+  <meta property="og:site_name" content="AnyFileBox" />
+  <meta property="og:title" content="Videodan MP3 Yapma — %100 Tarayıcı İçi MP4 → MP3 Dönüştürücü | AnyFileBox" />
   <meta property="og:description" content="Videolarınız cihazınızdan çıkmadan saniyeler içinde MP3 (128/192/320 kbps) veya WAV ses dosyasına dönüştürün." />
   <meta property="og:locale" content="tr_TR" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Videodan MP3 Yapma — %100 Tarayıcı İçi MP4 → MP3 Dönüştürücü | AnyFileBox" />
+  <meta name="twitter:description" content="Videolarınız cihazınızdan çıkmadan saniyeler içinde MP3 veya WAV ses dosyasına dönüştürün." />
 
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f59e0b'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='20'%3EMP3%3C/text%3E%3C/svg%3E" />
 
-  <!-- Google JSON-LD (Yazılım + SSS Zengin Sonuç) -->
+  <!-- Google JSON-LD -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "VideoKare Videodan MP3 Dönüştürücü",
-        "url": "https://videokare.pages.dev/videodan-mp3",
+        "name": "AnyFileBox Videodan MP3 Dönüştürücü",
+        "url": "https://anyfilebox.com/videodan-mp3",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Web",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -57,7 +60,7 @@
             "name": "Çıkardığım MP3 ses dosyasını kesebilir veya zil sesi yapabilir miyim?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Evet. Videodan çıkardığınız MP3 dosyasını hemen VideoKare Ses (/ses) sayfasına atarak istediğiniz saniyeleri kesebilir, ses seviyesini artırabilir ve zil sesi oluşturabilirsiniz."
+              "text": "Evet. Videodan çıkardığınız MP3 dosyasını hemen AnyFileBox Ses (/ses) sayfasına atarak istediğiniz saniyeleri kesebilir, ses seviyesini artırabilir ve zil sesi oluşturabilirsiniz."
             }
           }
         ]
@@ -80,7 +83,7 @@
     };
   </script>
 
-  <!-- Tarayıcı İçi MP3 Kodlayıcı -->
+  <!-- Client-Side MP3 Encoder -->
   <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js" defer></script>
 
   <style>
@@ -88,17 +91,17 @@
     .drop-active { border-color: #f59e0b !important; background-color: rgba(245, 158, 11, 0.1) !important; }
   </style>
 
-  <!-- WhatsApp Paylaşım Kapağı (og:image) ve PWA -->
-  <meta property="og:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <!-- Social Share Image (og:image) & PWA -->
+  <meta property="og:image" content="https://anyfilebox.com/og-image.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta name="twitter:image" content="https://videokare.pages.dev/og-image.jpg" />
+  <meta name="twitter:image" content="https://anyfilebox.com/og-image.jpg" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-192.png" />
   <meta name="theme-color" content="#020617" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-title" content="VideoKare" />
+  <meta name="apple-mobile-web-app-title" content="AnyFileBox" />
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -109,7 +112,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors">
 
-  <!-- Üst Menü -->
+  <!-- Top Navigation -->
   <header class="sticky top-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-5xl mx-auto px-3 sm:px-4 h-16 flex items-center justify-between gap-2">
       <a href="/videodan-mp3" class="flex items-center gap-2 shrink-0">
@@ -117,7 +120,7 @@
           MP3
         </div>
         <div>
-          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">VideoKare <span class="hidden sm:inline text-amber-500">MP3</span></span>
+          <span class="font-extrabold text-sm sm:text-base tracking-tight block leading-none">AnyFileBox <span class="hidden sm:inline text-amber-500">MP3</span></span>
           <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400" data-i18n="brand_tagline">Videodan Ses Çıkarıcı</span>
         </div>
       </a>
@@ -129,13 +132,13 @@
         <a href="/qr" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-cyan-500/15 hover:bg-cyan-600 text-cyan-600 dark:text-cyan-300 hover:text-white border border-cyan-500/30 transition">QR</a>
         <a href="/ses" class="hidden sm:inline-flex px-3 py-1.5 rounded-xl text-xs font-semibold bg-pink-500/15 hover:bg-pink-600 text-pink-600 dark:text-pink-300 hover:text-white border border-pink-500/30 transition" data-i18n="nav_audio_cut">Ses Kes</a>
 
-        <!-- TR | EN Dil Seçici -->
+        <!-- EN | TR Language Switcher -->
         <div role="group" aria-label="Language Switcher" class="inline-flex items-center p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/90 dark:bg-slate-900">
-          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
           <button id="langBtnEn" type="button" data-lang="en" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">EN</button>
+          <button id="langBtnTr" type="button" data-lang="tr" class="px-1.5 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition-all cursor-pointer">TR</button>
         </div>
 
-        <button id="themeToggle" type="button" aria-label="Tema Değiştir" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm">🌙</button>
+        <button id="themeToggle" type="button" aria-label="Toggle Theme" class="p-1.5 sm:p-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 transition text-sm cursor-pointer">☀️</button>
       </div>
     </div>
   </header>
@@ -151,7 +154,7 @@
       <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="hero_desc">MP4, MOV, WebM veya telefonunuzla çektiğiniz videolardaki sesi 320 kbps MP3 veya kayıpsız WAV olarak saniyeler içinde ayırın.</p>
     </section>
 
-    <!-- Ana Dönüştürücü Paneli -->
+    <!-- Main Converter Panel -->
     <section class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 sm:p-7 shadow-sm space-y-6">
       <label id="dropZone" class="block border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-amber-500 rounded-2xl p-8 text-center cursor-pointer transition">
         <input id="videoInput" type="file" accept="video/*,.mp4,.mov,.webm,.m4v,.mkv" class="hidden" />
@@ -161,7 +164,7 @@
       </label>
 
       <div id="workspace" class="hidden space-y-5">
-        <!-- Video Önizleme & Ayarlar -->
+        <!-- Video Preview & Settings -->
         <div class="grid md:grid-cols-2 gap-5 items-center">
           <div class="bg-slate-950 rounded-2xl overflow-hidden border border-slate-800">
             <video id="videoPreview" controls playsinline class="w-full max-h-56 object-contain mx-auto"></video>
@@ -192,7 +195,7 @@
           </div>
         </div>
 
-        <!-- İlerleme Çubuğu -->
+        <!-- Progress Bar -->
         <div id="progressWrap" class="hidden space-y-2 bg-slate-50 dark:bg-slate-800/60 p-4 rounded-2xl border border-slate-200 dark:border-slate-700/70">
           <div class="flex items-center justify-between text-xs font-bold">
             <span id="progressLabel" class="text-amber-600 dark:text-amber-400">Ses ayrıştırılıyor...</span>
@@ -203,7 +206,7 @@
           </div>
         </div>
 
-        <!-- Sonuç ve İndirme Kutusu -->
+        <!-- Result & Download Box -->
         <div id="resultBox" class="hidden p-5 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
@@ -219,20 +222,20 @@
       </div>
     </section>
 
-    <!-- Reklam Alanı (Adsterra Native Banner) -->
+    <!-- Sponsored Area (Adsterra Native Banner) -->
     <div id="adsterra-slot" class="my-8">
       <script async fetchpriority="high" data-cfasync="false" src="https://bauval.org/21/725801b399a50db511dba451868a7cac"></script>
       <div id="container-725801b399a50db511dba451868a7cac"></div>
     </div>
 
-    <!-- SEO Bilgi & SSS -->
+    <!-- SEO Info & FAQ -->
     <section class="mt-10 grid md:grid-cols-2 gap-6">
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 space-y-3">
         <h2 class="text-base font-bold" data-i18n="guide_title">Hangi Ses Kalitesini Seçmelisiniz?</h2>
         <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-2 list-disc pl-5">
-          <li data-i18n="guide_1"><strong>128 kbps MP3:</strong> Ders kayıtları, konuşma notları ve WhatsApp paylaşımı için en düşük dosya boyutu.</li>
-          <li data-i18n="guide_2"><strong>192 kbps MP3:</strong> Müzik ve günlük kullanım için kalite/boyut açısından en ideal standart ayar.</li>
-          <li data-i18n="guide_3"><strong>320 kbps MP3 / WAV:</strong> Klip, podcast montajı veya kulaklıkta maksimum netlik isteyenler için.</li>
+          <li><strong>128 kbps MP3:</strong> <span data-i18n="guide_1">Ders kayıtları, konuşma notları ve WhatsApp paylaşımı için en düşük dosya boyutu.</span></li>
+          <li><strong>192 kbps MP3:</strong> <span data-i18n="guide_2">Müzik ve günlük kullanım için kalite/boyut açısından en ideal standart ayar.</span></li>
+          <li><strong>320 kbps MP3 / WAV:</strong> <span data-i18n="guide_3">Klip, podcast montajı veya kulaklıkta maksimum netlik isteyenler için.</span></li>
         </ul>
         <p class="text-xs text-slate-500 dark:text-slate-400 pt-1">
           <span data-i18n="cross_pre">Çıkardığınız MP3'ü kesmek, zil sesi yapmak veya birleştirmek için</span>
@@ -245,7 +248,7 @@
         <h2 class="text-base font-bold" data-i18n="faq_title">Sıkça Sorulan Sorular</h2>
         <details class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60" open>
           <summary class="text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="faq1_q">Büyük MP4 videoları neden bu kadar hızlı dönüşüyor?</summary>
-          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed" data-i18n="faq1_a">Klasik siteler videonuzu önce kendi sunucularına yükler ve sıraya koyar. VideoKare videoyu doğrudan cihazınızın işlemcisiyle tarayıcı içinde çözdüğü için internet hızınızdan bağımsız çalışır.</p>
+          <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed" data-i18n="faq1_a">Klasik siteler videonuzu önce kendi sunucularına yükler ve sıraya koyar. AnyFileBox videoyu doğrudan cihazınızın işlemcisiyle tarayıcı içinde çözdüğü için internet hızınızdan bağımsız çalışır.</p>
         </details>
         <details class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60">
           <summary class="text-xs sm:text-sm font-semibold cursor-pointer" data-i18n="faq2_q">iPhone (.MOV) ve Android (.MP4) videoları destekleniyor mu?</summary>
@@ -256,15 +259,15 @@
   </main>
 
   <footer class="border-t border-slate-200 dark:border-slate-800 mt-12 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-    <span data-i18n="footer_pre">VideoKare — %100 Tarayıcı İçi Ücretsiz</span>
+    <span data-i18n="footer_pre">AnyFileBox — %100 Tarayıcı İçi Ücretsiz</span>
     <a href="/" class="underline hover:text-indigo-500" data-i18n="nav_video">Video</a>,
     <a href="/pdf" class="underline hover:text-indigo-500">PDF</a>,
     <a href="/pdf-birlestirme" class="underline hover:text-indigo-500" data-i18n="nav_pdf_merge">PDF Birleştir</a>,
     <a href="/gorsel" class="underline hover:text-emerald-500" data-i18n="nav_image">Görsel</a>,
     <a href="/fotograf-kucultme" class="underline hover:text-emerald-500" data-i18n="nav_kb">KB Küçült</a>,
     <a href="/qr" class="underline hover:text-cyan-500">QR</a>,
-    <a href="/ses" class="underline hover:text-pink-500">MP3 / Ses</a> •
-    <a href="/gizlilik" class="underline hover:text-indigo-500">Gizlilik / Privacy</a>
+    <a href="/ses" class="underline hover:text-pink-500" data-i18n="nav_audio">MP3 / Ses</a> ·
+    <a href="/gizlilik" class="underline hover:text-indigo-500" data-i18n="nav_privacy">Gizlilik</a>
   </footer>
 
   <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-xl text-white bg-amber-600"></div>
@@ -273,13 +276,14 @@
     document.addEventListener('DOMContentLoaded', () => {
       const I18N = {
         tr: {
-          page_title: 'Videodan MP3 Yapma — Ücretsiz MP4\'ten Ses Çıkarma (320 kbps) | VideoKare',
+          page_title: "Videodan MP3 Yapma — Ücretsiz MP4'ten Ses Çıkarma (320 kbps) | AnyFileBox",
+          page_desc: "MP4, MOV, WebM ve telefon videolarını program indirmeden anında MP3 veya WAV ses dosyasına dönüştürün. %100 tarayıcı içi, 320 kbps kalite.",
           brand_tagline: 'Videodan Ses Çıkarıcı',
-          nav_video: 'Video', nav_image: 'Görsel', nav_audio_cut: 'Ses Kes', nav_pdf_merge: 'PDF Birleştir', nav_kb: 'KB Küçült',
+          nav_video: 'Video', nav_image: 'Görsel', nav_audio_cut: 'Ses Kes', nav_pdf_merge: 'PDF Birleştir', nav_kb: 'KB Küçült', nav_audio: 'MP3 / Ses', nav_privacy: 'Gizlilik',
           hero_badge: '%100 Tarayıcı İçi • Yükleme Beklemeden Anında MP3',
           hero_title: 'Videodan MP3 Yapma (MP4 → MP3)',
           hero_desc: 'MP4, MOV, WebM veya telefonunuzla çektiğiniz videolardaki sesi 320 kbps MP3 veya kayıpsız WAV olarak saniyeler içinde ayırın.',
-          drop_title: 'MP3\'e dönüştürülecek videoyu sürükleyin veya seçin',
+          drop_title: "MP3'e dönüştürülecek videoyu sürükleyin veya seçin",
           drop_sub: 'MP4, MOV, WebM, M4V desteklenir • Dosya boyutu sınırı yoktur',
           label_format: 'Çıktı Formatı ve Ses Kalitesi',
           opt_320: 'MP3 — 320 kbps (En Yüksek Kalite)',
@@ -297,22 +301,26 @@
           prog_encode_wav: 'WAV dosyası hazırlanıyor...',
           prog_done: 'Tamamlandı!',
           guide_title: 'Hangi Ses Kalitesini Seçmelisiniz?',
-          cross_pre: 'Çıkardığınız MP3\'ü kesmek, zil sesi yapmak veya birleştirmek için',
+          guide_1: 'Ders kayıtları, konuşma notları ve WhatsApp paylaşımı için en düşük dosya boyutu.',
+          guide_2: 'Müzik ve günlük kullanım için kalite/boyut açısından en ideal standart ayar.',
+          guide_3: 'Klip, podcast montajı veya kulaklıkta maksimum netlik isteyenler için.',
+          cross_pre: "Çıkardığınız MP3'ü kesmek, zil sesi yapmak veya birleştirmek için",
           cross_link: 'MP3 Kesici & Ses Araçları',
           cross_post: 'sayfasına geçebilirsiniz.',
           faq_title: 'Sıkça Sorulan Sorular',
           faq1_q: 'Büyük MP4 videoları neden bu kadar hızlı dönüşüyor?',
-          faq1_a: 'Klasik siteler videonuzu önce kendi sunucularına yükler ve sıraya koyar. VideoKare videoyu doğrudan cihazınızın işlemcisiyle tarayıcı içinde çözdüğü için internet hızınızdan bağımsız çalışır.',
+          faq1_a: 'Klasik siteler videonuzu önce kendi sunucularına yükler ve sıraya koyar. AnyFileBox videoyu doğrudan cihazınızın işlemcisiyle tarayıcı içinde çözdüğü için internet hızınızdan bağımsız çalışır.',
           faq2_q: 'iPhone (.MOV) ve Android (.MP4) videoları destekleniyor mu?',
           faq2_a: 'Evet. Tarayıcınızın oynatabildiği tüm MP4, MOV, M4V ve WebM videolarından tek tıkla MP3 veya WAV ses çıkarabilirsiniz.',
-          footer_pre: 'VideoKare — %100 Tarayıcı İçi Ücretsiz',
+          footer_pre: 'AnyFileBox — %100 Tarayıcı İçi Ücretsiz',
           toast_done: 'Ses başarıyla çıkarıldı! Şimdi dinleyebilir veya indirebilirsiniz.',
           toast_err: 'Bu videonun ses kanalı okunamadı. Videoda ses olduğundan veya formatın desteklendiğinden emin olun.'
         },
         en: {
-          page_title: 'Video to MP3 Converter Free — Extract Audio from MP4 (320 kbps) | VideoKare',
+          page_title: 'Video to MP3 Converter Free — Extract Audio from MP4 (320 kbps) | AnyFileBox',
+          page_desc: 'Extract audio from MP4, MOV, WebM, or phone videos into 320 kbps MP3 or lossless WAV directly inside your browser with zero uploads.',
           brand_tagline: 'Video to Audio Extractor',
-          nav_video: 'Video', nav_image: 'Image', nav_audio_cut: 'Trim Audio', nav_pdf_merge: 'Merge PDF', nav_kb: 'Resize KB',
+          nav_video: 'Video', nav_image: 'Image', nav_audio_cut: 'Trim Audio', nav_pdf_merge: 'Merge PDF', nav_kb: 'Resize KB', nav_audio: 'MP3 / Audio', nav_privacy: 'Privacy',
           hero_badge: '100% Client-Side • Instant MP3 With Zero Server Uploads',
           hero_title: 'Free Video to MP3 Converter',
           hero_desc: 'Extract audio from MP4, MOV, WebM, or phone videos into 320 kbps MP3 or lossless WAV directly inside your browser.',
@@ -334,26 +342,29 @@
           prog_encode_wav: 'Preparing WAV audio...',
           prog_done: 'Done!',
           guide_title: 'Which Audio Quality Should You Choose?',
+          guide_1: 'Smallest file size for lectures, voice notes, and messaging apps.',
+          guide_2: 'Ideal everyday balance between music quality and file size.',
+          guide_3: 'Best for podcasts, video editing, and maximum clarity on headphones.',
           cross_pre: 'Want to trim your new MP3, create a ringtone, or merge tracks? Open',
           cross_link: 'MP3 Cutter & Audio Tools',
           cross_post: '.',
           faq_title: 'Frequently Asked Questions',
           faq1_q: 'Why does converting large MP4 videos happen so fast?',
-          faq1_a: 'Traditional websites upload your entire video to remote servers and make you wait in queues. VideoKare decodes audio locally on your device, independent of upload speed.',
+          faq1_a: 'Traditional websites upload your entire video to remote servers and make you wait in queues. AnyFileBox decodes audio locally on your device, independent of upload speed.',
           faq2_q: 'Are iPhone (.MOV) and Android (.MP4) videos supported?',
           faq2_a: 'Yes. Any MP4, MOV, M4V, or WebM video playable in your browser can be converted to MP3 or WAV in one click.',
-          footer_pre: 'VideoKare — 100% Browser-Based Free',
+          footer_pre: 'AnyFileBox — 100% Browser-Based Free',
           toast_done: 'Audio extracted! Preview or download it below.',
           toast_err: 'Could not decode audio from this video. Make sure the file contains a supported audio track.'
         }
       };
 
-      const urlLang = new URLSearchParams(window.location.search).get('lang');
-      const savedLang = localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
-      const autoLang = (navigator.language || 'tr').toLowerCase().startsWith('tr') ? 'tr' : 'en';
+      const urlLang = (new URLSearchParams(window.location.search).get('lang') || '').toLowerCase();
+      const savedLang = localStorage.getItem('anyfilebox_lang') || localStorage.getItem('vk_lang') || localStorage.getItem('videokare_lang') || localStorage.getItem('lang');
+      const autoLang = (navigator.language || navigator.userLanguage || 'en').toLowerCase().startsWith('tr') ? 'tr' : 'en';
       let currentLang = (urlLang === 'tr' || urlLang === 'en') ? urlLang : ((savedLang === 'tr' || savedLang === 'en') ? savedLang : autoLang);
 
-      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.tr[k] || k;
+      const t = (k) => (I18N[currentLang] && I18N[currentLang][k]) || I18N.en[k] || k;
       const langBtnTr = document.getElementById('langBtnTr');
       const langBtnEn = document.getElementById('langBtnEn');
 
@@ -362,14 +373,18 @@
       let audioObjUrl = null;
 
       function applyLanguage(lang, persist = false) {
-        currentLang = lang === 'en' ? 'en' : 'tr';
+        currentLang = lang === 'tr' ? 'tr' : 'en';
         if (persist) {
+          localStorage.setItem('anyfilebox_lang', currentLang);
           localStorage.setItem('vk_lang', currentLang);
           localStorage.setItem('videokare_lang', currentLang);
           localStorage.setItem('lang', currentLang);
         }
         document.documentElement.lang = currentLang;
         document.title = t('page_title');
+        const descMeta = document.querySelector('meta[name="description"]');
+        if (descMeta) descMeta.setAttribute('content', t('page_desc'));
+
         document.querySelectorAll('[data-i18n]').forEach(el => {
           const k = el.getAttribute('data-i18n');
           if (el.id === 'fileMeta' && currentFile) return;
@@ -384,15 +399,19 @@
       langBtnTr.addEventListener('click', () => applyLanguage('tr', true));
       langBtnEn.addEventListener('click', () => applyLanguage('en', true));
 
-      // Tema
+      // Theme
       const htmlEl = document.documentElement;
       const themeBtn = document.getElementById('themeToggle');
-      if (localStorage.getItem('vk_theme') === 'light') htmlEl.classList.remove('dark');
+      const savedTheme = localStorage.getItem('anyfilebox_theme') || localStorage.getItem('videokare_theme') || localStorage.getItem('vk_theme');
+      if (savedTheme === 'light') htmlEl.classList.remove('dark');
       const syncTheme = () => { themeBtn.textContent = htmlEl.classList.contains('dark') ? '☀️' : '🌙'; };
       syncTheme();
       themeBtn.addEventListener('click', () => {
         htmlEl.classList.toggle('dark');
-        localStorage.setItem('vk_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+        const nextTheme = htmlEl.classList.contains('dark') ? 'dark' : 'light';
+        localStorage.setItem('anyfilebox_theme', nextTheme);
+        localStorage.setItem('videokare_theme', nextTheme);
+        localStorage.setItem('vk_theme', nextTheme);
         syncTheme();
       });
 
@@ -567,7 +586,7 @@
           if (audioObjUrl) URL.revokeObjectURL(audioObjUrl);
           audioObjUrl = URL.createObjectURL(outBlob);
 
-          const cleanBase = (outNameInput.value.trim() || 'videokare-audio').replace(/\.(mp3|wav)$/i, '');
+          const cleanBase = (outNameInput.value.trim() || 'anyfilebox-audio').replace(/\.(mp3|wav)$/i, '');
           const finalName = `${cleanBase}.${ext}`;
 
           const dl = document.getElementById('downloadLink');
